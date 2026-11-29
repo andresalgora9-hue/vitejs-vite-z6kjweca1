@@ -207,6 +207,13 @@ body.arrastre,body.arrastre *{cursor:grabbing!important}
 body.arrastre .tablero{scroll-snap-type:none}
 .quien #como-sandra{white-space:nowrap}
 @media (max-width:480px){ #quien{display:none} }
+/* Mis leads de Andrés (29/11/2026) */
+.quien #solo-mios{text-decoration:none;background:var(--naranja);border:0;border-radius:999px;padding:6px 12px;color:#fff;font-weight:700;font-size:13.5px;cursor:pointer;white-space:nowrap}
+.mio-box{display:flex;align-items:center;justify-content:space-between;gap:8px 12px;flex-wrap:wrap;background:var(--surface-2);border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:12px 0 4px;font-size:14.5px}
+.mio-box.si{border-color:var(--naranja);background:rgba(232,134,42,.08)}
+.chip.mio{background:var(--naranja);color:#fff}
+.tag-mio{color:var(--naranja);font-weight:700}
+@media (min-width:700px){.filtros.con-quien{grid-template-columns:2fr 1fr 1fr 1fr 1fr}}
 @media (max-width:699px){ body.ancho #f-orden{display:none} body.ancho .filtros{margin-bottom:10px} }
 .modal{position:fixed;inset:0;z-index:90;display:grid;place-items:center;background:rgba(0,0,0,.42);padding:20px}
 .modal .caja-m{background:var(--surface);border-radius:16px;padding:20px;width:100%;max-width:360px;box-shadow:0 20px 60px rgba(0,0,0,.35)}
@@ -339,10 +346,11 @@ body.arrastre .tablero{scroll-snap-type:none}
   <header class="barra">
     <div class="wrap">
       <div class="marca">Oficio<b>Ya</b><span>Captación</span></div>
-      <div class="quien"><button id="como-sandra" hidden></button><span id="quien"></span><button id="salir">Salir</button></div>
+      <div class="quien"><button id="solo-mios" hidden></button><button id="como-sandra" hidden></button><span id="quien"></span><button id="salir">Salir</button></div>
     </div>
   </header>
   <div class="aviso-vista" id="aviso-vista" hidden>Estás viendo el CRM como lo ve Sandra.</div>
+  <div class="aviso-vista" id="aviso-mios" hidden>Estás viendo todos los leads. Abre uno y pulsa «Me lo quedo» para pasarlo a tus leads.</div>
   <nav class="tabs" aria-label="Secciones">
     <div class="wrap" id="tabs-wrap">
       <button data-tab="metricas"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 3v18h18M7 15l4-4 3 3 6-7"/></svg>Métricas</button>
@@ -438,6 +446,7 @@ body.arrastre .tablero{scroll-snap-type:none}
         <input id="f-buscar" placeholder="Buscar nombre, teléfono o ciudad" aria-label="Buscar">
         <select id="f-oficio" aria-label="Oficio"><option value="">Todos los oficios</option><option value="fontanero">Fontanería</option><option value="pintor">Pintura</option></select>
         <select id="f-ciudad" aria-label="Ciudad"><option value="">Todas las ciudades</option></select>
+        <select id="f-quien" aria-label="Quién lo lleva" hidden><option value="">Lo lleve quien lo lleve</option><option value="mio">Los míos</option><option value="lucia">Los de Lucía</option><option value="comercial">Los del comercial</option><option value="nadie">Sin nadie</option></select>
         <select id="f-orden" aria-label="Orden"><option value="reciente">Más recientes</option><option value="antiguo">Más antiguos</option></select>
       </div>
       <div class="tablero" id="tablero" aria-label="Tablero del pipeline"></div>
@@ -522,6 +531,13 @@ var D = { rol:null, leads:[], eventos:[], documentos:[], gasto:[], plazas:[] };
 var CLAVE = null, VISTA = 'gestor', tab = 'hoy', filtroEstado = '', periodo = 30, fichaId = null, subida = null, altaAbierta = null;
 
 function esAdmin(){ return D.rol === 'admin' && VISTA === 'admin'; }
+/* 29/11/2026: «Mis leads» de Andrés (panel de admin, ?mios=1): solo las fichas que lleva él (asignado_a).
+   Con «Ver todos los leads» ve el resto para quedarse los que quiera con «Me lo quedo». */
+var MIOS = /[?&]mios=1(&|$)/.test(location.search), SOLO_MIOS = MIOS, YO = 'Andrés';
+function esMio(l){ return !!l && l.asignado_a === YO; }
+function modoMios(){ return MIOS && D.rol === 'admin'; }
+function quienLleva(l){ return esMio(l) ? 'mio' : l.asignado_a ? 'otro' : l.voz_asignado ? 'lucia' : !l.solo_admin ? 'comercial' : 'nadie'; }
+function aplicarMios(){ D.todos = D.todos || D.leads; D.leads = (modoMios() && SOLO_MIOS) ? D.todos.filter(esMio) : D.todos; }
 function esc(s){ return String(s==null?'':s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
 function oficioTxt(o){ return o==='fontanero' ? 'Fontanería' : 'Pintura'; }
 function euros(n){ return (Math.round(n*100)/100).toLocaleString('es-ES',{minimumFractionDigits:0,maximumFractionDigits:2}) + ' €'; }
@@ -594,6 +610,7 @@ function cargar(suave){
     var antes = idsVistos;
     D = d; D.documentos = D.documentos || []; D.avisos = D.avisos || []; D.precios = D.precios || []; D.altas = D.altas || []; D.textos = D.textos || {};
     D.firmas = (fi && fi.firmas) || []; D.modelos = (fi && fi.modelos) || [];
+    D.todos = D.leads; aplicarMios();
     idsVistos = {}; D.leads.forEach(function(l){ idsVistos[l.id] = 1; });
     if(antes){
       var nuevos = D.leads.filter(function(l){ return !antes[l.id]; });
@@ -639,7 +656,7 @@ function entrar(clave, recordar){
     VISTA = D.rol === 'admin' ? 'admin' : 'gestor';
     $('vista-acceso').hidden = true; $('vista-app').hidden = false;
     $('quien').textContent = D.nombre || '';
-    configurarVista(); irA(VISTA === 'admin' ? 'metricas' : 'hoy');
+    configurarVista(); irA(VISTA === 'admin' && !modoMios() ? 'metricas' : 'hoy');
     rpc('captacion_version', { p_clave: CLAVE }).then(function(v){ firma = v; }).catch(function(){});
     clearInterval(entrar._i); entrar._i = setInterval(comprobarCambios, 8000);
     comprobarAvisos(); abrirDesdeEnlace();
@@ -660,19 +677,32 @@ window.addEventListener('hashchange', abrirDesdeEnlace);
 function abrirDesdeEnlace(){
   var m = /^#lead=([0-9a-f-]{36})$/i.exec(location.hash || '');
   if(!m || !CLAVE || !D.leads) return;
-  history.replaceState(null, '', location.pathname);
+  history.replaceState(null, '', location.pathname + location.search);
   if(leadPorId(m[1])) abrirFicha(m[1]); else comprobarCambios(true);
 }
 
 /* ---------- Vista admin / vista Sandra ---------- */
 function configurarVista(){
-  var admin = esAdmin();
-  $('como-sandra').hidden = D.rol !== 'admin';
+  var admin = esAdmin(), mios = modoMios();
+  $('como-sandra').hidden = D.rol !== 'admin' || mios;
   $('como-sandra').textContent = admin ? 'Ver como Sandra' : 'Volver a mi vista';
   $('aviso-vista').hidden = !(D.rol === 'admin' && !admin);
-  document.querySelector('nav.tabs button[data-tab="metricas"]').hidden = !admin;
-  $('tabs-wrap').style.setProperty('--ntabs', admin ? 5 : 4);
+  document.querySelector('nav.tabs button[data-tab="metricas"]').hidden = !admin || mios;
+  document.querySelector('nav.tabs button[data-tab="comisiones"]').hidden = mios;
+  $('tabs-wrap').style.setProperty('--ntabs', mios ? 3 : admin ? 5 : 4);
+  // Mis leads: botón para ver todos / solo los míos, y filtro «Quién lo lleva» cuando se ven todos
+  $('solo-mios').hidden = !mios;
+  $('solo-mios').textContent = SOLO_MIOS ? 'Ver todos los leads' : '🙋 Solo los míos';
+  $('aviso-mios').hidden = !(mios && !SOLO_MIOS);
+  var conQuien = admin && !(mios && SOLO_MIOS);
+  $('f-quien').hidden = !conQuien; if(!conQuien) $('f-quien').value = '';
+  document.querySelector('.filtros').classList.toggle('con-quien', conQuien);
 }
+$('solo-mios').addEventListener('click', function(){
+  SOLO_MIOS = !SOLO_MIOS; aplicarMios();
+  idsVistos = {}; D.leads.forEach(function(l){ idsVistos[l.id] = 1; });
+  filtroEstado = ''; configurarVista(); contador(); pintar();
+});
 $('como-sandra').addEventListener('click', function(){
   VISTA = VISTA === 'admin' ? 'gestor' : 'admin';
   configurarVista(); irA(VISTA === 'admin' ? 'metricas' : 'hoy');
@@ -684,6 +714,7 @@ Array.prototype.forEach.call(document.querySelectorAll('nav.tabs button'), funct
 });
 function irA(t){
   if(t === 'metricas' && !esAdmin()) t = 'hoy';
+  if((t === 'metricas' || t === 'comisiones') && modoMios()) t = 'hoy';
   tab = t;
   Array.prototype.forEach.call(document.querySelectorAll('nav.tabs button'), function(b){
     if(b.getAttribute('data-tab')===t) b.setAttribute('aria-current','page'); else b.removeAttribute('aria-current');
@@ -703,7 +734,8 @@ function tarjeta(l, extra){
     + '<span class="nom">' + esc(l.nombre) + '</span>'
     + '<span class="der">' + der + '</span>'
     + '<span class="meta"><span class="of"><i></i>' + oficioTxt(l.oficio) + '</span> · ' + esc(l.ciudad || 'Sin ciudad')
-    + ' · ' + (urgente ? '<span class="rojo">' + hace(l.created_at) + '</span>' : hace(l.created_at)) + '</span>'
+    + ' · ' + (urgente ? '<span class="rojo">' + hace(l.created_at) + '</span>' : hace(l.created_at))
+    + (esAdmin() && !SOLO_MIOS && esMio(l) ? ' · <span class="tag-mio">🙋 Tuyo</span>' : '') + '</span>'
     + '</button>';
 }
 function pintarLista(el, lista, vacio, extraFn){
@@ -742,7 +774,9 @@ function pintarHoy(){
       '<div class="cifra' + (urg?' alerta':'') + '"><strong>' + nuevos.length + '</strong><span>Nuevos sin llamar' + (urg ? ' · ' + urg + ' con más de 24 h' : '') + '</span></div>'
     + '<div class="cifra"><strong>' + (hoy.length + reint.length + contratos.length + sinAlta.length) + '</strong><span>Seguimientos pendientes</span></div>'
     + '<div class="cifra verde"><strong>' + cerradosMes.length + '</strong><span>Cerrados este mes</span></div>'
-    + '<div class="cifra verde"><strong>' + euros(sum(cerradosMes)) + '</strong><span>Comisión del mes</span></div>';
+    + (modoMios()
+      ? '<div class="cifra verde"><strong>' + L.filter(function(l){ return l.estado === 'pagado' && l.pagado_at && new Date(l.pagado_at) >= mes; }).length + '</strong><span>Activaciones cobradas este mes</span></div>'
+      : '<div class="cifra verde"><strong>' + euros(sum(cerradosMes)) + '</strong><span>Comisión del mes</span></div>');
   pintarLista('l-nuevos', nuevos, 'No hay profesionales nuevos por llamar.');
   pintarLista('l-hoy', hoy, 'No tienes llamadas programadas para hoy.', function(l){ return '<span class="estado ' + l.estado + '">' + esc(NOMBRE_ESTADO[l.estado]) + '</span><br>' + fecha(l.proxima_llamada, true); });
   pintarLista('l-contratos', contratos, 'No hay contratos pendientes de firma.', function(l){
@@ -778,7 +812,7 @@ function calcularEtapas(){
   });
 }
 function enEtapa(l){ return desdeEtapa[l.id + '|' + l.estado] || l.created_at; }
-function leadPorId(id){ return D.leads.filter(function(x){ return x.id===id; })[0] || null; }
+function leadPorId(id){ return (D.todos || D.leads).filter(function(x){ return x.id===id; })[0] || null; }
 function tituloEstado(e){ return TITULO_COL[e] || NOMBRE_ESTADO[e]; }
 function cuandoLlamar(d){
   var hoy = new Date(); hoy.setHours(0,0,0,0);
@@ -792,7 +826,9 @@ function cuandoLlamar(d){
 
 function filtrarBase(){
   var q = $('f-buscar').value.trim().toLowerCase(), of = $('f-oficio').value, ci = $('f-ciudad').value, ord = $('f-orden').value;
+  var qu = $('f-quien').hidden ? '' : $('f-quien').value;
   return D.leads.filter(function(l){
+    if(qu && quienLleva(l) !== qu) return false;
     if(of && l.oficio !== of) return false;
     if(ci && l.ciudad !== ci) return false;
     if(q && (l.nombre + ' ' + l.telefono + ' ' + (l.ciudad||'')).toLowerCase().indexOf(q) < 0) return false;
@@ -839,6 +875,7 @@ function tarjetaK(l){
   else if(l.estado === 'contrato_enviado') chips.push('<span class="chip ambar">Sin enlace para firmar</span>');
   if(CERRADO.indexOf(l.estado) > -1) chips.push(l.pro_user_id ? '<span class="chip ok">Alta hecha</span>' : '<span class="chip ambar">Falta el alta</span>');
   if(iaPendiente(l)) chips.unshift('<span class="chip ia">🤖 Mandar contrato</span>');
+  if(esAdmin() && !SOLO_MIOS){ var ql = quienLleva(l); if(ql === 'mio') chips.unshift('<span class="chip mio">🙋 Tuyo</span>'); else if(ql === 'lucia') chips.push('<span class="chip">🤖 Lucía</span>'); }
   if(l.estado==='no_interesado' && l.motivo) chips.push('<span class="chip">' + esc(l.motivo) + '</span>');
   return '<div class="tarjeta ' + (l.oficio==='fontanero' ? 'f' : 'p') + (urg ? ' urgente' : '') + (iaPendiente(l) ? ' ia-pend' : '') + '" data-id="' + l.id + '" tabindex="0" role="button" aria-label="' + esc(l.nombre) + ', ' + esc(tituloEstado(l.estado)) + '">'
     + '<b>' + esc(l.nombre) + '</b>'
@@ -1021,7 +1058,7 @@ Array.prototype.forEach.call(document.querySelectorAll('.vista-sel button'), fun
   });
 });
 $('chips-estado').addEventListener('click', function(e){ var b=e.target.closest('button'); if(!b) return; filtroEstado=b.getAttribute('data-e'); pintarTodos(); });
-['f-buscar','f-oficio','f-ciudad','f-orden'].forEach(function(id){ $(id).addEventListener('input', pintarTodos); });
+['f-buscar','f-oficio','f-ciudad','f-orden','f-quien'].forEach(function(id){ $(id).addEventListener('input', pintarTodos); });
 
 /* ---------- Documentos ---------- */
 function plantilla(oficio){
@@ -1900,7 +1937,7 @@ function localInput(iso){
 }
 
 function abrirFicha(id, refrescar){
-  var l = D.leads.filter(function(x){ return x.id===id; })[0]; if(!l) return;
+  var l = leadPorId(id); if(!l) return;
   fichaId = id;
   var admin = esAdmin(), cerrado = CERRADO.indexOf(l.estado) > -1;
   var ev = D.eventos.filter(function(e){ return e.lead_id===id; });
@@ -1975,10 +2012,23 @@ function abrirFicha(id, refrescar){
     + '<label class="lbl" for="fi-nota">Nota</label><textarea id="fi-nota" placeholder="Qué te ha dicho, dudas, cuándo prefiere que le llames…"></textarea>'
     + '<button class="btn full" id="fi-guardar" style="margin-top:10px">Guardar</button></div>';
 
+  // 29/11/2026: Mis leads de Andrés. «Me lo quedo» / «Devolver» (solo admin)
+  var bloqueMio = '';
+  if(admin){
+    var ql = quienLleva(l);
+    if(ql === 'mio'){
+      bloqueMio = '<div class="mio-box si"><span>🙋 <b>La llevas tú.</b> Lucía no le llama y solo la ves tú.</span><button class="link" id="fi-devolver">' + esc(textoDevolver(l)) + '</button></div>';
+    } else if(ql !== 'otro'){
+      bloqueMio = '<div class="mio-box"><span>' + (ql === 'lucia' ? '🤖 La lleva Lucía' + (l.solo_admin ? '' : ' (y la ve el comercial)') : ql === 'comercial' ? '👤 La ve el comercial' : 'Sin nadie que la lleve') + '</span>'
+        + '<button class="btn sec" id="fi-mio">🙋 Me lo quedo</button></div>';
+    }
+  }
+
   $('ficha').innerHTML =
     '<div class="cab"><div><h2 id="fi-nombre">' + esc(l.nombre) + '</h2><span class="estado ' + l.estado + '">' + esc(NOMBRE_ESTADO[l.estado]) + '</span></div>'
     + '<button class="cerrar" id="fi-cerrar" aria-label="Cerrar">×</button></div>'
     + '<div class="acciones"><a class="btn" href="tel:+34' + esc(l.telefono) + '">Llamar</a><a class="btn sec" href="' + wa(l, saludo) + '" target="_blank" rel="noopener">WhatsApp</a></div>'
+    + bloqueMio
     + etapasFicha
     + '<dl class="datos"><dt>Teléfono</dt><dd>' + telBonito(l.telefono) + '</dd><dt>Oficio</dt><dd>' + oficioTxt(l.oficio) + '</dd>'
     + '<dt>Ciudad</dt><dd>' + esc(l.ciudad || '—') + '</dd><dt>Autónomo</dt><dd>' + (l.autonomo ? 'Sí' : 'No') + '</dd>'
@@ -1998,6 +2048,11 @@ function abrirFicha(id, refrescar){
   Array.prototype.forEach.call($('ficha').querySelectorAll('[data-desc]'), function(b){ b.addEventListener('click', function(){ descargar(b.getAttribute('data-desc')); }); });
   Array.prototype.forEach.call($('ficha').querySelectorAll('[data-ver]'), function(b){ b.addEventListener('click', function(){ verDocumento(b.getAttribute('data-ver')); }); });
   $('fi-cerrar').addEventListener('click', cerrarFicha);
+  if($('fi-mio')) $('fi-mio').addEventListener('click', function(){ asignar(l, true); });
+  if($('fi-devolver')) $('fi-devolver').addEventListener('click', function(){
+    if(!confirm('¿' + textoDevolver(l) + '? ' + (aLucia(l) ? 'Lucía le llamará desde mañana.' : 'Sale de tus leads.'))) return;
+    asignar(l, false);
+  });
   if($('fi-sin-proxima')) $('fi-sin-proxima').addEventListener('click', function(){ $('fi-proxima').value = ''; });
   if($('fi-guardar')) $('fi-guardar').addEventListener('click', function(){
     var cambios = { nota: $('fi-nota').value, proxima_llamada: $('fi-proxima').value ? new Date($('fi-proxima').value).toISOString() : '' };
@@ -2048,6 +2103,20 @@ function guardar(id, cambios, ok){
   rpc('captacion_actualizar', { p_clave: CLAVE, p_id: id, p_cambios: cambios })
     .then(function(){ toast(ok); return cargar(); })
     .catch(function(e){ toast('No se ha guardado: ' + e.message); abrirFicha(id, true); });
+}
+/* Mis leads: a quién vuelve una ficha que devuelve Andrés (igual que captacion_asignar en la base de datos) */
+function aLucia(l){
+  var p = l.asignado_prev || null;
+  return (!p || p.voz_asignado !== false) && ['pagado','no_interesado','lista_espera'].indexOf(l.estado) < 0;
+}
+function textoDevolver(l){ return aLucia(l) ? 'Pasársela a Lucía' : 'Devolver a Captación'; }
+function asignar(l, mio){
+  Array.prototype.forEach.call($('ficha').querySelectorAll('button'), function(b){ b.disabled = true; });
+  rpc('captacion_asignar', { p_clave: CLAVE, p_lead: l.id, p_mio: mio }).then(function(r){
+    toast(mio ? (r && r.en_llamada ? '🙋 Ya es tuya. Ojo: Lucía está hablando con él ahora mismo' : '🙋 Ya es tuya: está en Mis leads')
+              : (r && r.a_lucia ? 'Se la pasas a Lucía: le llama desde mañana' : 'Devuelta a Captación'), 4000);
+    return cargar();
+  }).catch(function(e){ toast('No se ha podido: ' + e.message); abrirFicha(l.id, true); });
 }
 function cerrarFicha(){ fichaId = null; altaAbierta = null; $('velo').hidden = true; $('ficha').hidden = true; document.body.style.overflow = ''; }
 $('velo').addEventListener('click', cerrarFicha);
