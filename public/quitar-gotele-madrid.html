@@ -4,6 +4,27 @@
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
   <!-- ── CONSENTIMIENTO Y COOKIES ── -->
+<script>
+/* TEST A/B/C pm_3v_v1 (29/11/2026, revisar el 20/12/2026). Lo pide Andrés: que entren clientes de calidad y no por precio.
+   A = esta página (como estaba) · B = /quitar-gotele-madrid-b.html (mismos textos, precios un 35 % más altos)
+   C = /quitar-gotele-madrid-c.html (precios un 35 % más altos y portada profesional, sin hablar de precio)
+   Solo entran las visitas de Google Ads (gclid/gbraid/wbraid) sin #ancla, a partes iguales por visitante (se guarda en su navegador;
+   la misma versión en las tres landings del test). Forzar una versión: ?ab=a, ?ab=b o ?ab=c. Para cerrar el test, borra este bloque <script> entero. */
+(function(){
+  try{
+    var CLAVE = "oy_ab_pm_3v", q = location.search || "";
+    var forz = (q.match(/[?&]ab=([abc])(&|$)/i) || [])[1];
+    if (!forz && (!/[?&](gclid|gbraid|wbraid)=/.test(q) || location.hash || /bot|crawl|spider|google-|lighthouse/i.test(navigator.userAgent))) return;
+    var v = forz ? forz.toUpperCase() : "";
+    if (!v) { try { v = localStorage.getItem(CLAVE) || ""; } catch(e){} }
+    if (v !== "A" && v !== "B" && v !== "C") { v = "ABC".charAt(Math.floor(Math.random() * 3)); }
+    try { localStorage.setItem(CLAVE, v); } catch(e){}
+    window.OYAB = { test: "pm_3v_v1", variante: v };
+    var DEST = { B: "/quitar-gotele-madrid-b.html", C: "/quitar-gotele-madrid-c.html" };
+    if (DEST[v]) location.replace(DEST[v] + q + location.hash);
+  }catch(e){}
+})();
+</script>
 <script src="/oy-consent.js"></script>
 <title>Quitar gotelé en Madrid: precio orientativo y presupuesto | OficioYa</title>
 <meta name="description" content="Quitar gotelé, alisar y pintar en Madrid. Mira el antes y el después, calcula el precio orientativo y te llama un pintor de tu zona. Gratis."/>
