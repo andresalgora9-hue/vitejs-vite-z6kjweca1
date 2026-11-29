@@ -361,7 +361,7 @@
      pintura con calculadora, también Córdoba y Madrid (antes fuera). Ya no se reparte
      ni se mide: no se marcan visitas ni leads.
      Fuera: fachadas y locales (un interior no pega) y la versión C de Madrid
-     (…-madrid-c.html), que tiene su propio diseño.
+     (…-madrid-c.html) y las páginas con <html data-diseno-propio>, que tienen su propio diseño.
      La clase se pone aquí, antes de pintar la página (sin parpadeo), y
      /oy-ab-fondo.js monta la foto y lo deshace si la página no es una landing de
      pintura con calculadora. Para volver a la cabecera de siempre: borrar este bloque. */
@@ -370,6 +370,8 @@
       if (BASICO) return;   // modo básico: estas páginas no llevan el fondo
       var ruta = location.pathname || "";
       if (!/pint|gotele|alisar|moho|humedad/i.test(ruta) || /fachada|local|baratos|carpinter|admin|captacion|panel/i.test(ruta) || /-c(\.html)?\/?$/i.test(ruta)) return;
+      // 29/11/2026: páginas con el diseño de la home (<html data-diseno-propio>), como pintor-urgente-madrid: llevan su propia foto.
+      if (document.documentElement.hasAttribute("data-diseno-propio")) return;
       var v = "C";
       window.OY_FONDO = { test: "", variante: v };
       var raiz = document.documentElement, cab = document.head || raiz;
