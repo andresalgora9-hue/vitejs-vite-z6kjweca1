@@ -354,32 +354,24 @@
     if (inicio) fl.insertBefore(a, inicio); else fl.appendChild(a);
   }
 
-  /* ---------- TEST A/B/C «fondo del hero» (fondo_hero_v1) ----------
+  /* ---------- FONDO DE SALÓN EN LA CABECERA (landings de pintura) ----------
+     Fue el test A/B/C «fondo del hero» (fondo_hero_v1), del 06/11 al 29/11/2026:
      A = cabecera de siempre · B = pared que pinta un rodillo · C = salón de fondo.
-     La versión se elige aquí, antes de pintar la página (sin parpadeo), y
-     /oy-ab-fondo.js monta el fondo, marca visitas y leads, y lo deshace si la
-     página no es una landing de pintura con calculadora.
-     Reparto 1/3 por visitante (localStorage); forzar con ?ab=a, ?ab=b o ?ab=c. */
-  /* 09/11/2026: Córdoba fuera del test (ahí va solo la cabecera de siempre). */
-  /* 10/11/2026: Madrid también fuera (Andrés: sin test A/B, solo lo que funciona). */
+     29/11/2026 · Andrés lo cierra: el salón (C) queda fijo en todas las landings de
+     pintura con calculadora, también Córdoba y Madrid (antes fuera). Ya no se reparte
+     ni se mide: no se marcan visitas ni leads.
+     Fuera: fachadas y locales (un interior no pega) y la versión C de Madrid
+     (…-madrid-c.html), que tiene su propio diseño.
+     La clase se pone aquí, antes de pintar la página (sin parpadeo), y
+     /oy-ab-fondo.js monta la foto y lo deshace si la página no es una landing de
+     pintura con calculadora. Para volver a la cabecera de siempre: borrar este bloque. */
   try {
     (function () {
-      if (BASICO) return;   // modo básico: estas páginas no entran en el test
+      if (BASICO) return;   // modo básico: estas páginas no llevan el fondo
       var ruta = location.pathname || "";
-      if (!/pint|gotele|alisar|moho|humedad/i.test(ruta) || /fachada|local|baratos|carpinter|admin|captacion|panel|cordoba|madrid/i.test(ruta)) return;
-      var TEST = "fondo_hero_v1", CLAVE = "oy_ab_" + TEST, v = "";
-      try { v = (new URLSearchParams(location.search).get("ab") || "").toUpperCase(); } catch (e) {}
-      if (v === "A" || v === "B" || v === "C") {
-        try { localStorage.setItem(CLAVE, v); } catch (e) {}
-      } else {
-        try { v = localStorage.getItem(CLAVE) || ""; } catch (e) { v = ""; }
-        if (v !== "A" && v !== "B" && v !== "C") {
-          var r = Math.random();
-          v = r < 1 / 3 ? "A" : r < 2 / 3 ? "B" : "C";
-          try { localStorage.setItem(CLAVE, v); } catch (e) {}
-        }
-      }
-      window.OY_FONDO = { test: TEST, variante: v };
+      if (!/pint|gotele|alisar|moho|humedad/i.test(ruta) || /fachada|local|baratos|carpinter|admin|captacion|panel/i.test(ruta) || /-c(\.html)?\/?$/i.test(ruta)) return;
+      var v = "C";
+      window.OY_FONDO = { test: "", variante: v };
       var raiz = document.documentElement, cab = document.head || raiz;
       raiz.classList.add("ab-fondo-" + v.toLowerCase());
       if (v !== "A") {
@@ -393,7 +385,7 @@
         cab.appendChild(pc);
       }
       var sc = document.createElement("script");
-      sc.src = "/oy-ab-fondo.js?v=1";
+      sc.src = "/oy-ab-fondo.js?v=2";
       sc.async = false;
       cab.appendChild(sc);
     })();

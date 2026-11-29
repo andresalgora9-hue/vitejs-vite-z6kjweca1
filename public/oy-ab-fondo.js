@@ -1,5 +1,8 @@
 /* ============================================================
-   OficioYa · oy-ab-fondo.js · Test A/B/C «fondo del hero» (fondo_hero_v1)
+   OficioYa · oy-ab-fondo.js · Fondo de salón en la cabecera (landings de pintura)
+   29/11/2026: el test A/B/C «fondo del hero» (fondo_hero_v1) se cierra y el salón (C)
+   queda fijo. Este archivo ya solo monta el fondo: no marca visitas ni leads.
+   Lo que sigue es la descripción del test, por si se retoma:
    Lo carga /oy-consent.js, que ya ha elegido la versión y ha puesto la clase
    ab-fondo-a|b|c en <html> antes de pintar la página.
    A = la cabecera de siempre.
@@ -15,7 +18,7 @@
 (function () {
   "use strict";
   var F = window.OY_FONDO;
-  if (!F || !F.variante || window.OYAB) return;
+  if (!F || !F.variante) return;
   var TEST = F.test, V = F.variante, raiz = document.documentElement;
   var PARED = "1643699302640-e8dd689194f4", SALON = "1762529716272-b316f61502e7";
   var ROD = '<svg viewBox="0 0 152 130" aria-hidden="true" focusable="false"><rect x="6" y="6" width="132" height="34" rx="15" fill="#FBFAF6" stroke="#CFC8B8" stroke-width="2"/><path d="M22 13h100M16 20h112M14 27h116M16 34h112" stroke="#E4DED0" stroke-width="2" stroke-linecap="round"/><path d="M138 23h4c4 0 6 2 6 6v24c0 4-2 6-6 6H104c-5 0-8 3-8 8v9" fill="none" stroke="#6B7383" stroke-width="5" stroke-linecap="round"/><rect x="85" y="74" width="22" height="52" rx="11" fill="#10182C"/><rect x="94" y="82" width="4" height="34" rx="2" fill="#B7860F" opacity=".9"/></svg>';
@@ -81,7 +84,10 @@
     function medir() {
       if (!col) return;
       var hr = hero.getBoundingClientRect(), cr = col.getBoundingClientRect();
-      var h = window.innerWidth <= 900 ? Math.round(cr.bottom - hr.top + 34) : Math.round(hr.height);
+      // En Madrid y Córdoba la columna de texto es display:contents en móvil (la calculadora va arriba): el fondo cubre toda la cabecera.
+      var suelta = false;
+      try { suelta = window.getComputedStyle(col).display === "contents"; } catch (e) {}
+      var h = (window.innerWidth <= 900 && !suelta) ? Math.round(cr.bottom - hr.top + 34) : Math.round(hr.height);
       if (h > 0) hero.style.setProperty("--bg-h", h + "px");
     }
     function parar() {
@@ -152,10 +158,9 @@
   /* ---------- Arranque ---------- */
   function arrancar() {
     if (!apta()) { deshacer(); return; }
-    window.OYAB = { test: TEST, variante: V };
-    marcarLeads(V);
+    // Con test (TEST con nombre) se marcarían visitas y leads; con el fondo fijo, no.
+    if (TEST && !window.OYAB) { window.OYAB = { test: TEST, variante: V }; marcarLeads(V); g("event", "ab_fondo_" + V.toLowerCase(), { test: TEST, variante: V, landing: (window.ORIGEN && window.ORIGEN.landing) || location.pathname }); }
     if (V === "B" || V === "C") { try { montar(); } catch (e) {} }
-    g("event", "ab_fondo_" + V.toLowerCase(), { test: TEST, variante: V, landing: (window.ORIGEN && window.ORIGEN.landing) || location.pathname });
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", arrancar);
   else arrancar();
