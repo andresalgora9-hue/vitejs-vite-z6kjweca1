@@ -5,7 +5,8 @@
 <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
   <!-- ── CONSENTIMIENTO Y COOKIES ── -->
 <!-- Test A/B/C pm_3v_v1 (29/11/2026): versión C de /quitar-gotele-madrid.html. El reparto lo hace el script del principio de esa página. -->
-<script>window.OYAB = { test: "pm_3v_v1", variante: "C" };</script>
+<!-- 29/11/2026: los grupos de anuncios «de confianza» (utm_content=confianza) entran directos a esta página y no cuentan en el test pm_3v_v1. -->
+<script>window.OYAB = /[?&]utm_content=confianza(&|$)/.test(location.search) ? { test: "pm_confianza_v1", variante: "C" } : { test: "pm_3v_v1", variante: "C" };</script>
 <meta name="robots" content="noindex, follow">
 <script src="/oy-consent.js"></script>
 <title>Quitar gotelé en Madrid: precio orientativo y presupuesto | OficioYa</title>
