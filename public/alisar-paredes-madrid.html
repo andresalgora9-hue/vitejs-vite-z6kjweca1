@@ -461,7 +461,7 @@ section[id],div[id]{scroll-margin-top:90px}
         <div class="trust-row">
           <div class="trust-chip">🧹 Emplastecido y lijado</div>
           <div class="trust-chip">💰 Precio orientativo al momento</div>
-          <div class="trust-chip">🛏️ Desde una sola habitación</div>
+          <div class="trust-chip">🛏️ Desde 2 habitaciones</div>
           <div class="trust-chip">📞 Te llama un solo pintor</div>
         </div>
         <div class="hero-ctas">
@@ -596,7 +596,6 @@ section[id],div[id]{scroll-margin-top:90px}
       <div class="compare-row"><div class="compare-cell">Alisar el piso</div><div class="compare-cell">− de 60 m²</div><div class="compare-cell">800 &ndash; 1.600 &euro;</div></div>
       <div class="compare-row"><div class="compare-cell">Alisar el piso</div><div class="compare-cell">60–100 m²</div><div class="compare-cell">1.400 &ndash; 2.800 &euro;</div></div>
       <div class="compare-row"><div class="compare-cell">Alisar el piso</div><div class="compare-cell">+ de 100 m²</div><div class="compare-cell">2.400 &ndash; 4.500 &euro;</div></div>
-      <div class="compare-row"><div class="compare-cell">Por habitaciones</div><div class="compare-cell">1 habitación</div><div class="compare-cell">250 &ndash; 450 &euro;</div></div>
       <div class="compare-row"><div class="compare-cell">Por habitaciones</div><div class="compare-cell">2-3 habitaciones</div><div class="compare-cell">500 &ndash; 1.100 &euro;</div></div>
       <div class="compare-row"><div class="compare-cell">Por habitaciones</div><div class="compare-cell">4 o más</div><div class="compare-cell">900 &ndash; 1.800 &euro;</div></div>
     </div>
@@ -633,9 +632,9 @@ section[id],div[id]{scroll-margin-top:90px}
         <button type="button" class="tw-cta" onclick="irAPresupuesto('gotele_hab')">Calcular precio de quitar gotelé &rarr;</button>
       </div>
       <div class="tw" id="habitacion">
-        <h3>🛏️ Una sola habitación</h3>
-        <p>También trabajos pequeños: un dormitorio, el salón, el pasillo o solo los techos. Mismo presupuesto gratis y el mismo pintor.</p>
-        <ul><li>Dormitorio</li><li>Salón</li><li>Pasillo y entrada</li><li>Solo techos</li></ul>
+        <h3>🛏️ Varias habitaciones</h3>
+        <p>Desde 2 habitaciones: dormitorios, salón y pasillo, sin pintar el piso entero. Mismo presupuesto gratis y el mismo pintor.</p>
+        <ul><li>Dormitorios</li><li>Salón</li><li>Pasillo y entrada</li><li>Paredes y techos</li></ul>
         <button type="button" class="tw-cta" onclick="irAPresupuesto('gotele_piso')">Calcular precio por habitaciones &rarr;</button>
       </div>
     </div>
@@ -709,7 +708,7 @@ section[id],div[id]{scroll-margin-top:90px}
       <a class="ilink" href="/empresa-pintores-madrid.html">Empresa de pintores</a>
       <a class="ilink" href="/pintar-piso-madrid.html">Pintar piso</a>
       <a class="ilink" href="/precio-pintar-piso-madrid.html">Cuánto cuesta pintar un piso</a>
-      <a class="ilink" href="/pintar-habitacion-madrid.html">Pintar una habitación</a>
+      <a class="ilink" href="/pintar-habitacion-madrid.html">Pintar habitaciones</a>
       <a class="ilink" href="/pintar-piso-alquilar-madrid.html">Pintar piso para alquilar</a>
       <a class="ilink" href="/quitar-gotele-madrid.html">Quitar gotelé</a>
       <a class="ilink" href="/pintura-antihumedad-madrid.html">Pintura antihumedad</a>
@@ -773,11 +772,11 @@ section[id],div[id]{scroll-margin-top:90px}
      CALCULADORA · PRECIOS ORIENTATIVOS
      ============================================================ */
   var RANGOS   = {"gotele_piso": {"p1": [800, 1600], "p2": [1400, 2800], "p3": [2400, 4500]}, "gotele_hab": {"p1": [250, 450], "p2": [500, 1100], "p3": [900, 1800]}};
-  var TAMANOS  = {"gotele_piso": {"titulo": "¿De qué tamaño es el piso?", "opts": [["p1", "− de 60 m²"], ["p2", "60–100 m²"], ["p3", "+ de 100 m²"]]}, "gotele_hab": {"titulo": "¿Cuántas habitaciones?", "opts": [["p1", "1 habitación"], ["p2", "2-3 habitaciones"], ["p3", "4 o más"]]}};
+  var TAMANOS  = {"gotele_piso": {"titulo": "¿De qué tamaño es el piso?", "opts": [["p1", "− de 60 m²"], ["p2", "60–100 m²"], ["p3", "+ de 100 m²"]]}, "gotele_hab": {"titulo": "¿Cuántas habitaciones?", "opts": [["p2", "2-3 habitaciones"], ["p3", "4 o más"]]}};
   var DESC_TIPO= {"gotele_piso": "Quitar gotelé, alisar y pintar el piso completo", "gotele_hab": "Quitar gotelé, alisar y pintar habitaciones"};
   var HINTS    = {"gotele_piso": "Quitar o tapar el gotelé, alisar y pintar", "gotele_hab": "Quitar o tapar el gotelé, alisar y pintar"};
   var TIPO_INICIAL = 'gotele_piso';
-  var seleccion = { tipo:TIPO_INICIAL, tamano:'p2', tamanoLabel:TAMANOS[TIPO_INICIAL].opts[1][1] };
+  var seleccion = { tipo:TIPO_INICIAL, tamano:'p2', tamanoLabel:(TAMANOS[TIPO_INICIAL].opts.filter(function(o){return o[0]==='p2';})[0]||TAMANOS[TIPO_INICIAL].opts[0])[1] };
 
   function fmt(n){ return String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, '.'); }
 
@@ -802,7 +801,7 @@ section[id],div[id]{scroll-margin-top:90px}
   function elegirTipo(valor, btn){
     document.querySelectorAll('#tipoOpts .opt').forEach(function(o){ o.classList.remove('sel'); });
     btn.classList.add('sel');
-    seleccion.tipo = valor; seleccion.tamano = 'p2'; seleccion.tamanoLabel = TAMANOS[valor].opts[1][1];
+    seleccion.tipo = valor; seleccion.tamano = 'p2'; seleccion.tamanoLabel = (TAMANOS[valor].opts.filter(function(o){return o[0]==='p2';})[0]||TAMANOS[valor].opts[0])[1];
     pintarTamanos(); actualizarPrecio();
     if (typeof gtag === 'function'){ gtag('event','view_item',{'event_category':'calc_pintor','event_label':'tipo_'+valor}); }
   }

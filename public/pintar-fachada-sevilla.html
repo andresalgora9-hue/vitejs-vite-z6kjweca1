@@ -687,7 +687,7 @@ section[id],div[id]{scroll-margin-top:90px}
       <a class="ilink" href="/pintor-sevilla.html">Empresa de pintores</a>
       <a class="ilink" href="/pintar-piso-sevilla.html">Pintar piso</a>
       <a class="ilink" href="/precio-pintar-piso-sevilla.html">Cuánto cuesta pintar un piso</a>
-      <a class="ilink" href="/pintar-habitacion-sevilla.html">Pintar una habitación</a>
+      <a class="ilink" href="/pintar-habitacion-sevilla.html">Pintar habitaciones</a>
       <a class="ilink" href="/quitar-gotele-sevilla.html">Quitar gotelé</a>
       <a class="ilink" href="/alisar-paredes-sevilla.html">Alisar paredes</a>
       <a class="ilink" href="/pintura-antihumedad-sevilla.html">Pintura antihumedad</a>
@@ -752,7 +752,7 @@ section[id],div[id]{scroll-margin-top:90px}
   var DESC_TIPO= {"fachada": "Pintar fachada o exterior", "escalera": "Pintar escalera y portal de comunidad"};
   var HINTS    = {"fachada": "Varía según altura y estado de la pared", "escalera": "Paredes, techos y barandillas de la escalera"};
   var TIPO_INICIAL = 'fachada';
-  var seleccion = { tipo:TIPO_INICIAL, tamano:'p2', tamanoLabel:TAMANOS[TIPO_INICIAL].opts[1][1] };
+  var seleccion = { tipo:TIPO_INICIAL, tamano:'p2', tamanoLabel:(TAMANOS[TIPO_INICIAL].opts.filter(function(o){return o[0]==='p2';})[0]||TAMANOS[TIPO_INICIAL].opts[0])[1] };
 
   function fmt(n){ return String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, '.'); }
 
@@ -777,7 +777,7 @@ section[id],div[id]{scroll-margin-top:90px}
   function elegirTipo(valor, btn){
     document.querySelectorAll('#tipoOpts .opt').forEach(function(o){ o.classList.remove('sel'); });
     btn.classList.add('sel');
-    seleccion.tipo = valor; seleccion.tamano = 'p2'; seleccion.tamanoLabel = TAMANOS[valor].opts[1][1];
+    seleccion.tipo = valor; seleccion.tamano = 'p2'; seleccion.tamanoLabel = (TAMANOS[valor].opts.filter(function(o){return o[0]==='p2';})[0]||TAMANOS[valor].opts[0])[1];
     pintarTamanos(); actualizarPrecio();
     if (typeof gtag === 'function'){ gtag('event','view_item',{'event_category':'calc_pintor','event_label':'tipo_'+valor}); }
   }
