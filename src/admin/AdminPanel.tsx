@@ -21,7 +21,7 @@ import Archivos from "./apArchivos";
 import Impuestos from "./apImpuestos";
 import CreceYa from "./apCreceYa";
 
-type Seccion = "resumen" | "analisis" | "equipo" | "agente" | "chats" | "leads" | "facturas" | "impuestos" | "archivos" | "profesionales" | "captacion" | "mensajes" | "marketing" | "ajustes" | "antiguo" | "creceya";
+type Seccion = "resumen" | "analisis" | "equipo" | "agente" | "chats" | "leads" | "facturas" | "impuestos" | "archivos" | "profesionales" | "captacion" | "mios" | "mensajes" | "marketing" | "ajustes" | "antiguo" | "creceya";
 
 const NAV: { id: Seccion; label: string; icono: string }[] = [
   { id: "resumen", label: "Resumen", icono: "M4 13h4v7H4zM10 8h4v12h-4zM16 4h4v16h-4z" },
@@ -34,6 +34,7 @@ const NAV: { id: Seccion; label: string; icono: string }[] = [
   { id: "impuestos", label: "Impuestos", icono: "M6 3.5h12v17l-3-1.6-3 1.6-3-1.6-3 1.6zM9.5 14.5l5-5M9.6 9.6h.01M14.4 14.4h.01" },
   { id: "archivos", label: "Archivos", icono: "M3.5 7a2 2 0 0 1 2-2h4.2l2 2.3h6.8a2 2 0 0 1 2 2V17a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2z" },
   { id: "profesionales", label: "Profesionales", icono: "M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4.5 20c.7-3.7 3.7-5.8 7.5-5.8s6.8 2.1 7.5 5.8" },
+  { id: "mios", label: "Mis leads", icono: "M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.5c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z" },
   { id: "captacion", label: "Captación", icono: "M10 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM3 20c.6-3.5 3.4-5.6 7-5.6 1.3 0 2.5.3 3.5.8M18 14v6M15 17h6" },
   { id: "mensajes", label: "Mensajes", icono: "M20.5 12.2c0 3.9-3.8 7-8.5 7a10 10 0 0 1-2.6-.34L4.2 20.5l1.5-3.7A6.7 6.7 0 0 1 3.5 12.2c0-3.9 3.8-7 8.5-7s8.5 3.1 8.5 7z" },
   { id: "marketing", label: "Marketing", icono: "M4 18l5-6 4 3 7-9M15 6h5v5" },
@@ -45,7 +46,7 @@ const NAV: { id: Seccion; label: string; icono: string }[] = [
 // Menú ordenado por bloques
 const GRUPOS: { t: string; ids: Seccion[] }[] = [
   { t: "Negocio", ids: ["resumen", "marketing", "analisis"] },
-  { t: "Clientes y profesionales", ids: ["leads", "profesionales", "captacion", "agente", "chats", "mensajes"] },
+  { t: "Clientes y profesionales", ids: ["leads", "profesionales", "mios", "captacion", "agente", "chats", "mensajes"] },
   { t: "Agencia", ids: ["creceya"] },
   { t: "Dinero y papeles", ids: ["facturas", "impuestos", "archivos"] },
   { t: "Equipo", ids: ["equipo"] },
@@ -57,14 +58,15 @@ function Icono({ d, size = 18 }: { d: string; size?: number }) {
   return <svg viewBox="0 0 24 24" width={size} height={size} fill="none" stroke="currentColor" strokeWidth={1.9} strokeLinecap="round" strokeLinejoin="round"><path d={d} /></svg>;
 }
 
-// CreceYa (agencia de redes) es solo del admin: el gestor no lo ve
+// CreceYa (agencia de redes) y Mis leads (los profesionales que llama Andrés, 29/11/2026) son solo del admin: el gestor no los ve
+const SOLO_ADMIN: Seccion[] = ["creceya", "mios"];
 const esAdminLocal = () => { try { return JSON.parse(localStorage.getItem("oy_user") || "{}").type === "admin"; } catch { return false; } };
 
 export default function AdminPanel({ onLogout, nombre }: { onLogout: () => void; nombre?: string }) {
   const ancho = useAncho();
   const movil = ancho < 900;
   const [esAdmin] = useState(esAdminLocal);
-  const navVisible = esAdmin ? NAV_ORDEN : NAV_ORDEN.filter((n) => n.id !== "creceya");
+  const navVisible = esAdmin ? NAV_ORDEN : NAV_ORDEN.filter((n) => !SOLO_ADMIN.includes(n.id));
   const [sec, setSec] = useState<Seccion>(() => {
     try {
       const q = new URLSearchParams(window.location.search).get("panel");
@@ -72,6 +74,8 @@ export default function AdminPanel({ onLogout, nombre }: { onLogout: () => void;
       return (sessionStorage.getItem("oy_admin_sec") as Seccion) || "resumen";
     } catch { return "resumen"; }
   });
+  // Enlace directo a una ficha (/?panel=mios#lead=<id>): se le pasa al CRM de captación
+  const [hashLead] = useState(() => { try { return /^#lead=[0-9a-f-]{36}$/i.test(window.location.hash) ? window.location.hash : ""; } catch { return ""; } });
   const [d, setD] = useState<Datos | null>(null);
   const [error, setError] = useState("");
   const [toast, setToast] = useState("");
@@ -123,13 +127,14 @@ export default function AdminPanel({ onLogout, nombre }: { onLogout: () => void;
 
   // Captación de profesionales: atascados para el aviso del menú (usa la clave guardada del CRM de captación)
   const [captAtascados, setCaptAtascados] = useState(0);
+  const [misLeads, setMisLeads] = useState(0); // Mis leads: nuevos sin llamar + llamadas que ya tocan
   useEffect(() => {
     const leer = async () => {
       let clave: string | null = null;
       try { clave = localStorage.getItem("oy_captacion_clave"); } catch { /* nada */ }
-      if (!clave) { setCaptAtascados(0); return; }
+      if (!clave) { setCaptAtascados(0); setMisLeads(0); return; }
       const { data, error } = await db.rpc("captacion_contadores", { p_clave: clave });
-      if (!error && data) setCaptAtascados(Number((data as any).atascados) || 0);
+      if (!error && data) { setCaptAtascados(Number((data as any).atascados) || 0); setMisLeads(Number((data as any).mios) || 0); }
     };
     leer();
     const t = setInterval(() => { if (document.visibilityState === "visible") leer(); }, 30000);
@@ -168,16 +173,24 @@ export default function AdminPanel({ onLogout, nombre }: { onLogout: () => void;
   const sinAsignar = d ? d.solicitudes.filter((s) => ts(s.created_at) >= ts(INICIO_PAGO_POR_LEAD) && !usados.has(s.id) && s.status !== "descartado" && s.status !== "cancelled").length : 0;
   const vencidas = d ? d.facturas.filter((f) => f.status === "pendiente" && ts(f.due_at) < Date.now()).length : 0;
   const altas = d ? d.pros.filter((p) => (ts(p.joined_at || p.created_at) >= ts(INICIO_ALTAS) && !["pagada", "exento"].includes(p.activacion_estado || "")) || (p as any).alta_estado === "pendiente").length : 0;
-  const globo: Partial<Record<Seccion, number>> = { leads: sinAsignar, facturas: vencidas, profesionales: altas, captacion: captAtascados, creceya: cyNuevos };
+  const globo: Partial<Record<Seccion, number>> = { leads: sinAsignar, facturas: vencidas, profesionales: altas, captacion: captAtascados, mios: esAdmin ? misLeads : 0, creceya: cyNuevos };
+  const aPantalla = sec === "captacion" || sec === "mios"; // los CRM de captación van a lo ancho
 
   const contenido = () => {
     // Captación: el CRM de Sandra con la vista de admin (gestión comercial, pipeline, comisiones), dentro del panel
     if (sec === "captacion") return (
-      <iframe title="Captación de profesionales" src="/captacion.html?embed=1" style={{
+      <iframe key="captacion" title="Captación de profesionales" src={"/captacion.html?embed=1" + hashLead} style={{
         display: "block", width: "100%", border: "1px solid " + C.border, borderRadius: 12, background: C.bg,
         height: movil ? "calc(100vh - 128px)" : "calc(100vh - 96px)",
       }} />
     );
+    // Mis leads (29/11/2026): el mismo CRM de captación, solo con los profesionales que llama Andrés
+    if (sec === "mios") return esAdmin ? (
+      <iframe key="mios" title="Mis leads" src={"/captacion.html?embed=1&mios=1" + hashLead} style={{
+        display: "block", width: "100%", border: "1px solid " + C.border, borderRadius: 12, background: C.bg,
+        height: movil ? "calc(100vh - 128px)" : "calc(100vh - 96px)",
+      }} />
+    ) : <div style={{ color: C.mutedL, padding: 30 }}>Esta sección es solo del admin.</div>;
     // CreceYa: no depende de los datos de OficioYa
     if (sec === "creceya") return esAdmin ? <CreceYa aviso={aviso} /> : <div style={{ color: C.mutedL, padding: 30 }}>Esta sección es solo del admin.</div>;
     if (error) return <div style={{ color: C.red, padding: 30 }}>{error}</div>;
@@ -214,7 +227,7 @@ export default function AdminPanel({ onLogout, nombre }: { onLogout: () => void;
       }}>
         <Icono d={n.icono} />
         <span style={{ flex: horizontal ? undefined : 1 }}>{n.label}</span>
-        {g > 0 && <span style={{ background: n.id === "facturas" || n.id === "captacion" || n.id === "creceya" ? C.red : C.orange, color: "#fff", borderRadius: 99, minWidth: 18, height: 18, fontSize: 10.5, fontWeight: 800, display: "inline-flex", alignItems: "center", justifyContent: "center", padding: "0 5px" }}>{g > 99 ? "99+" : g}</span>}
+        {g > 0 && <span style={{ background: n.id === "facturas" || n.id === "captacion" || n.id === "creceya" || n.id === "mios" ? C.red : C.orange, color: "#fff", borderRadius: 99, minWidth: 18, height: 18, fontSize: 10.5, fontWeight: 800, display: "inline-flex", alignItems: "center", justifyContent: "center", padding: "0 5px" }}>{g > 99 ? "99+" : g}</span>}
       </button>
     );
   };
@@ -253,7 +266,7 @@ export default function AdminPanel({ onLogout, nombre }: { onLogout: () => void;
             ))}
           </aside>
         )}
-        <main style={{ flex: 1, minWidth: 0, padding: sec === "captacion" ? (movil ? "8px 8px 8px" : "16px 20px 16px") : (movil ? "14px 14px 60px" : "20px 28px 60px"), maxWidth: sec === "captacion" ? undefined : 1240, boxSizing: "border-box" }}>
+        <main style={{ flex: 1, minWidth: 0, padding: aPantalla ? (movil ? "8px 8px 8px" : "16px 20px 16px") : (movil ? "14px 14px 60px" : "20px 28px 60px"), maxWidth: aPantalla ? undefined : 1240, boxSizing: "border-box" }}>
           {contenido()}
         </main>
       </div>

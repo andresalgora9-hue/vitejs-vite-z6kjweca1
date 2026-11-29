@@ -83,6 +83,15 @@ export default function AgenteIA(_props: J) {
     if (e) { setAviso(e.message); return; }
     setLlamada({ ...l, ...(data || {}), cargando: false });
   };
+  // 29/11/2026: «Me lo quedo» / «Devolver» (Mis leads de Andrés)
+  const quedarme = async (id: string, mio: boolean) => {
+    const { data, error: e } = await db.rpc("captacion_asignar", { p_clave: clave, p_lead: id, p_mio: mio });
+    if (e) { setAviso("No se ha podido: " + e.message); return; }
+    setFicha(null); setLlamada(null);
+    setAviso(mio ? ((data as J)?.en_llamada ? "🙋 Ya es tuya. Ojo: Lucía está hablando con él ahora mismo." : "🙋 Ya es tuya: la tienes en Mis leads y Lucía deja de llamarle.")
+      : (data as J)?.a_lucia ? "Devuelta a Lucía: le llama desde mañana." : "Devuelta a Captación.");
+    cargar();
+  };
   const lanzarDirector = async () => {
     const { error: e } = await db.rpc("ia_lanzar_manual", { p_clave: clave, p_dep: "captacion", p_modo: "diario" });
     setAviso(e ? e.message : "El director comercial está revisando a Lucía: el informe tarda uno o dos minutos.");
@@ -157,8 +166,8 @@ export default function AgenteIA(_props: J) {
       {pest === "guion" && <Guion d={d} />}
       {pest === "director" && <Director dir={dir} onLanzar={lanzarDirector} />}
 
-      {llamada && <DetalleLlamada l={llamada} onClose={() => setLlamada(null)} />}
-      {ficha && <DetalleFicha f={ficha} llamadas={(d.ultimas_llamadas || []).filter((x: J) => x.lead_id === ficha.id)} onLlamada={(l: J) => { setFicha(null); abrirLlamada(l); }} onClose={() => setFicha(null)} />}
+      {llamada && <DetalleLlamada l={llamada} ficha={fichas.find((x) => x.id === llamada.lead_id)} onMio={(mio: boolean) => quedarme(llamada.lead_id, mio)} onClose={() => setLlamada(null)} />}
+      {ficha && <DetalleFicha f={ficha} llamadas={(d.ultimas_llamadas || []).filter((x: J) => x.lead_id === ficha.id)} onLlamada={(l: J) => { setFicha(null); abrirLlamada(l); }} onMio={(mio: boolean) => quedarme(ficha.id, mio)} onClose={() => setFicha(null)} />}
     </div>
   );
 }
@@ -368,7 +377,7 @@ function Pipeline({ d, fichas, movil, onFicha }: J) {
                   <div key={f.id} onClick={() => onFicha(f)} style={{ background: C.card, border: "1px solid " + (f.en_curso ? C.green : f.cerrado_ia ? C.accent + "88" : C.border), borderRadius: 9, padding: "9px 10px", cursor: "pointer" }}>
                     <div style={{ display: "flex", justifyContent: "space-between", gap: 6 }}>
                       <b style={{ fontSize: 13, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{f.nombre || "Sin nombre"}</b>
-                      {f.en_curso ? <Pill texto="● En llamada" color={C.green} /> : f.cerrado_ia ? <Pill texto="🤖 Cierre IA" color={C.accent} /> : null}
+                      {f.en_curso ? <Pill texto="● En llamada" color={C.green} /> : f.asignado_a ? <Pill texto="🙋 Tuyo" color={C.accent} /> : f.cerrado_ia ? <Pill texto="🤖 Cierre IA" color={C.accent} /> : null}
                     </div>
                     <div style={{ fontSize: 11.5, color: C.mutedL, marginTop: 2 }}>{oficio(f.oficio)} · {f.ciudad || "—"}</div>
                     <div style={{ fontSize: 11.5, color: C.mutedL, marginTop: 4, display: "flex", gap: 6, flexWrap: "wrap" }}>
@@ -391,10 +400,11 @@ function Pipeline({ d, fichas, movil, onFicha }: J) {
   );
 }
 
-function DetalleFicha({ f, llamadas, onLlamada, onClose }: J) {
+function DetalleFicha({ f, llamadas, onLlamada, onMio, onClose }: J) {
   return (
     <Modal titulo={f.nombre || "Ficha"} onClose={onClose} ancho={620}>
       <div style={{ display: "flex", gap: 6, flexWrap: "wrap", marginBottom: 12 }}>
+        {f.asignado_a && <Pill texto="🙋 La llevas tú · Lucía no le llama" color={C.accent} />}
         <Pill texto={EST[f.estado]?.l || f.estado} color={EST[f.estado]?.c || C.mutedL} />
         {f.etapa && <Pill texto={ETAPA[f.etapa] || f.etapa} color={C.blue} />}
         {f.perfil && <Pill texto={"Perfil: " + f.perfil} color={C.purple} />}
@@ -414,7 +424,7 @@ function DetalleFicha({ f, llamadas, onLlamada, onClose }: J) {
           <span>{fechaHora(l.fecha)} · {seg(l.duracion_s)}</span><Pill texto={l.contestada ? res(l.resultado).l : l.buzon ? "Buzón" : "No contesta"} color={l.contestada ? res(l.resultado).c : C.muted} />
         </div>
       ))}
-      <div style={{ marginTop: 14 }}><Btn small outline href={`/captacion.html#lead=${f.id}`}>Abrir la ficha en Captación</Btn></div>
+      <BotonesMio id={f.id} mio={!!f.asignado_a} onMio={onMio} />
     </Modal>
   );
 }
@@ -441,7 +451,7 @@ function Llamadas({ d, dias, onLlamada }: J) {
   );
 }
 
-function DetalleLlamada({ l, onClose }: J) {
+function DetalleLlamada({ l, ficha, onMio, onClose }: J) {
   const [verTr, setVerTr] = useState(false);
   return (
     <Modal titulo={`${l.nombre || "Llamada"} · ${fechaHora(l.fecha)}`} onClose={onClose} ancho={720}>
@@ -471,8 +481,28 @@ function DetalleLlamada({ l, onClose }: J) {
           {verTr && <pre style={{ whiteSpace: "pre-wrap", fontFamily: F, fontSize: 13, lineHeight: 1.55, background: C.bg, border: "1px solid " + C.border, borderRadius: 10, padding: 12, marginTop: 10, maxHeight: 420, overflowY: "auto" }}>{l.transcripcion}</pre>}
         </>
       ) : null}
-      {l.lead_id && <div style={{ marginTop: 12 }}><Btn small outline href={`/captacion.html#lead=${l.lead_id}`}>Abrir la ficha en Captación</Btn></div>}
+      {l.lead_id && <BotonesMio id={l.lead_id} mio={!!ficha?.asignado_a} onMio={onMio} />}
     </Modal>
+  );
+}
+
+// 29/11/2026 (Andrés): «Me lo quedo» → pasa a Mis leads (la llama él; Lucía deja de llamarle y solo la ve el admin)
+function BotonesMio({ id, mio, onMio }: J) {
+  return (
+    <div style={{ marginTop: 14, display: "flex", gap: 8, flexWrap: "wrap", alignItems: "center" }}>
+      {mio ? (
+        <>
+          <Pill texto="🙋 La llevas tú" color={C.accent} />
+          <Btn small href={`/?panel=mios#lead=${id}`}>Abrir en Mis leads</Btn>
+          <Btn small outline onClick={() => { if (window.confirm("¿Devolver esta ficha? Si era de Lucía, le vuelve a llamar desde mañana.")) onMio(false); }}>Devolver</Btn>
+        </>
+      ) : (
+        <>
+          <Btn small onClick={() => onMio(true)}>🙋 Me lo quedo</Btn>
+          <Btn small outline href={`/captacion.html#lead=${id}`}>Abrir la ficha en Captación</Btn>
+        </>
+      )}
+    </div>
   );
 }
 
