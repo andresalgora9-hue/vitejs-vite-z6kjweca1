@@ -86,6 +86,7 @@ function FichaPro({ p, d, onClose, onHecho }: { p: Pro; d: SeccionProps["d"]; on
       <div style={{ display: "flex", gap: 6, flexWrap: "wrap", marginBottom: 12 }}>
         <Pill texto={oficioDe(p.trade)} color={C.accent} />
         {p.baja_at && <Pill texto="Dado de baja" color={C.red} />}
+        {p.es_prueba && <Pill texto={"🧪 Cuenta de prueba (no se cobra)" + (nuevo && !p.activacion_estado ? " · ✍️ falta firma y pago" : "")} color={C.orange} />}
         {reparto.length ? <Pill texto="Recibe leads" color={C.green} /> : <Pill texto="Sin reparto" color={C.muted} />}
         {alta && <Pill texto={alta.t} color={alta.c} />}
         {fichaDe(p) && <Pill texto={fichaDe(p)!.t} color={fichaDe(p)!.c} />}
@@ -189,7 +190,7 @@ function FichaPro({ p, d, onClose, onHecho }: { p: Pro; d: SeccionProps["d"]; on
         {nuevo ? "Se registró después del " + fecha(INICIO_ALTAS) + ": le corresponde pagar el alta." : "Registro anterior al " + fecha(INICIO_ALTAS) + ": no paga alta salvo que tú quieras."}
       </div>
       <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
-        {p.activacion_estado !== "pagada" && p.activacion_estado !== "pendiente" && (
+        {!p.es_prueba && p.activacion_estado !== "pagada" && p.activacion_estado !== "pendiente" && (
           <Btn disabled={ocupado} onClick={() => confirm("¿Emitir la factura de alta a " + p.name + "?") && rpc("oy_emitir_activacion", { p_admin: claveCapt, p_pro: p.id }, "Factura de alta emitida y avisado el profesional")}>Emitir factura de alta</Btn>
         )}
         {p.activacion_estado !== "exento" && p.activacion_estado !== "pagada" && (
@@ -336,7 +337,8 @@ export default function Profesionales({ d, recargar, aviso, irA }: SeccionProps)
             return <span style={{ color: C.muted }}>Sin tarjeta</span>;
           })(),
           precio: x.p.precio_lead != null ? eur(Number(x.p.precio_lead)) : <span>{eur(precioLeadDe(d, x.p.trade, x.p.city_slug || "sevilla", null))} <span style={{ color: C.muted, fontSize: 11 }}>ciudad</span></span>,
-          alta: x.p.activacion_estado ? <Pill texto={ALTA[x.p.activacion_estado]?.t || x.p.activacion_estado} color={ALTA[x.p.activacion_estado]?.c || C.muted} />
+          alta: x.p.es_prueba && !x.p.activacion_estado ? <Pill texto={esNuevo(x.p) ? "🧪 Prueba · ✍️ falta firma y pago" : "🧪 Prueba"} color={C.orange} />
+            : x.p.activacion_estado ? <Pill texto={ALTA[x.p.activacion_estado]?.t || x.p.activacion_estado} color={ALTA[x.p.activacion_estado]?.c || C.muted} />
             : esNuevo(x.p) ? <Pill texto="Sin emitir" color={C.orange} /> : <span style={{ color: C.muted }}>—</span>,
           ficha: fichaDe(x.p) ? <Pill texto={fichaDe(x.p)!.t} color={fichaDe(x.p)!.c} /> : <span style={{ color: C.muted }}>—</span>,
           mes: num(x.lm), sin: x.sinLlamar ? <span style={{ color: C.orange, fontWeight: 800 }}>{x.sinLlamar}</span> : "0",
