@@ -415,26 +415,26 @@ section[id],div[id]{scroll-margin-top:90px}
       <div>
         <div class="eyebrow">🖌️ Valencia · Alisado de paredes</div>
         <h1>Alisar paredes en <em>Valencia</em>, listas para pintar</h1>
-        <p class="hero-sub">Con gotelé, irregulares o con grietas finas. Mira el <strong>precio orientativo</strong> y te llama un pintor de tu zona para verlas.</p>
+        <p class="hero-sub">Con gotelé, irregulares o con grietas finas. Dinos para cuándo lo quieres: <strong>un pintor de tu zona va a verlo</strong> y te da el presupuesto cerrado por escrito.</p>
         <div class="trust-row">
           <div class="trust-chip">🧹 Emplastecido y lijado</div>
-          <div class="trust-chip">💰 Precio orientativo al momento</div>
+          <div class="trust-chip">📝 Presupuesto cerrado por escrito</div>
           <div class="trust-chip">🛏️ Desde 2 habitaciones</div>
           <div class="trust-chip">📞 Te llama un solo pintor</div>
         </div>
         <div class="hero-ctas">
-          <a href="#presupuesto" class="btn-main" onclick="event.preventDefault();irAPresupuesto();">Ver mi precio orientativo &rarr;</a>
+          <a href="#presupuesto" class="btn-main" onclick="event.preventDefault();irAPresupuesto();">Pedir visita y presupuesto &rarr;</a>
         </div>
-        <p class="hero-note">Gratis y sin compromiso &middot; No hace falta registrarse para ver el precio</p>
+        <p class="hero-note">Visita y presupuesto gratis &middot; Solo pagas si contratas al pintor</p>
       </div>
 
       <div class="ticket-shell" id="presupuesto">
         <div class="ticket">
           <div class="ticket-head">
-            <span class="ticket-title">Presupuesto orientativo</span>
-            <span class="ticket-badge">20 seg</span>
+            <span class="ticket-title">Pide presupuesto a un pintor</span>
+            <span class="ticket-badge">30 seg</span>
           </div>
-          <p class="ticket-sub">El precio final lo confirma el pintor al verlo. Sin compromiso.</p>
+          <p class="ticket-sub">Un pintor de tu zona va a verlo y te da el precio cerrado por escrito.</p>
 
           <p class="quiz-q">&iquest;Qu&eacute; necesitas?</p>
           <div class="opts" id="tipoOpts">
@@ -455,6 +455,14 @@ section[id],div[id]{scroll-margin-top:90px}
           <div class="ticket-color" id="ticketColor"><i></i><span></span></div>
 
           <div id="leadForm">
+          <div class="field" id="plazoField">
+            <label id="plazoLabel">&iquest;Para cu&aacute;ndo lo quieres?</label>
+            <div class="size-row" id="plazoOpts" role="group" aria-labelledby="plazoLabel">
+              <button type="button" class="size-pill" data-plazo="cuanto antes" data-clave="ya" aria-pressed="false" onclick="elegirPlazo(this)">Cuanto antes</button>
+              <button type="button" class="size-pill" data-plazo="en 2-4 semanas" data-clave="semanas" aria-pressed="false" onclick="elegirPlazo(this)">En 2-4 semanas</button>
+              <button type="button" class="size-pill" data-plazo="m&aacute;s adelante" data-clave="mas_adelante" aria-pressed="false" onclick="elegirPlazo(this)">M&aacute;s adelante</button>
+            </div>
+          </div>
           <div class="field">
             <label for="leadNombre">Tu nombre</label>
             <input id="leadNombre" type="text" placeholder="&iquest;C&oacute;mo te llamas?" autocomplete="name" maxlength="60">
@@ -638,7 +646,7 @@ section[id],div[id]{scroll-margin-top:90px}
     <div class="cta-box">
       <h2>Tu presupuesto en Valencia, <em>sin compromiso</em></h2>
       <p>Precio orientativo al momento y un solo pintor de tu zona que te llama para verlo.</p>
-      <a href="#presupuesto" class="cta-btn" onclick="event.preventDefault();irAPresupuesto();">Ver mi precio orientativo &rarr;</a>
+      <a href="#presupuesto" class="cta-btn" onclick="event.preventDefault();irAPresupuesto();">Pedir visita y presupuesto &rarr;</a>
       <p class="cta-note">Gratis y sin compromiso para el cliente</p>
     </div>
   </section>
@@ -670,7 +678,7 @@ section[id],div[id]{scroll-margin-top:90px}
 
 <div class="sticky-cta" id="stickyCta">
   <div class="sticky-price"><span>Desde</span><b id="stickyPrice">1.090 &euro;</b></div>
-  <button type="button" onclick="irAPresupuesto()">Ver mi precio orientativo</button>
+  <button type="button" onclick="irAPresupuesto()">Pedir visita y presupuesto</button>
 </div>
 
 <footer>
@@ -765,6 +773,15 @@ section[id],div[id]{scroll-margin-top:90px}
   var OY_RPC = 'https://rjwojxwrsbvwwshwwpvq.supabase.co/rest/v1/rpc/oy_lead_contacto';
   var OY_KEY = 'sb_publishable_ReA-g1IhCfbhwMfkei7naw_BgtOs9nv';
   var enviando = false;
+  /* 01/12/2026 · Para cuándo quiere el trabajo: obligatorio. Va al final de la descripción como «Lo quiere: …» */
+  var plazoElegido = '', plazoClave = '';
+  function elegirPlazo(btn){
+    document.querySelectorAll('#plazoOpts .size-pill').forEach(function(o){ o.classList.remove('sel'); o.setAttribute('aria-pressed','false'); });
+    btn.classList.add('sel'); btn.setAttribute('aria-pressed','true');
+    plazoElegido = btn.getAttribute('data-plazo'); plazoClave = btn.getAttribute('data-clave');
+    var e = document.getElementById('leadErr'); if(e && e.getAttribute('data-plazo')){ e.textContent = ''; e.removeAttribute('data-plazo'); }
+    if (typeof gtag === 'function'){ gtag('event','view_item',{'event_category':'calc_pintor','event_label':'plazo_'+plazoClave}); }
+  }
 
   function gclidGuardado(){
     try{ var raw = JSON.parse(localStorage.getItem('oy_gclid') || 'null'); if(raw && raw.v && Date.now() - (raw.t || 0) < 90 * 864e5) return raw.v; }catch(e){}
@@ -787,6 +804,13 @@ section[id],div[id]{scroll-margin-top:90px}
     var inNombre = document.getElementById('leadNombre'), inTel = document.getElementById('leadTelefono'), btn = document.getElementById('leadBtn');
     var nombre = inNombre.value.trim(), tel = inTel.value.replace(/\D/g,'').slice(-9);
     errorForm('', null);
+    document.getElementById('leadErr').removeAttribute('data-plazo');
+    if(!plazoElegido){
+      errorForm('Dinos para cu\u00e1ndo lo quieres y el pintor sabr\u00e1 cu\u00e1ndo llamarte.', null);
+      document.getElementById('leadErr').setAttribute('data-plazo','1');
+      var pf = document.getElementById('plazoField'); if(pf && pf.scrollIntoView){ try{ pf.scrollIntoView({block:'center', behavior:'smooth'}); }catch(e){ pf.scrollIntoView(); } }
+      return;
+    }
     if(nombre.length < 2){ errorForm('Escribe tu nombre para que el pintor sepa a qui\u00e9n llamar.', inNombre); return; }
     if(!/^[6789]\d{8}$/.test(tel)){ errorForm('Escribe un tel\u00e9fono de 9 cifras, por ejemplo 600 000 000.', inTel); return; }
     if(document.getElementById('leadWeb').value) return;
@@ -796,6 +820,7 @@ section[id],div[id]{scroll-margin-top:90px}
     var desc = DESC_TIPO[seleccion.tipo] + ' (' + seleccion.tamanoLabel + '). Rango orientativo mostrado: ' + fmt(r[0]) + '-' + fmt(r[1]) + ' EUR.';
     if(typeof m2Elegido !== 'undefined' && m2Elegido) desc += ' Metros indicados: ' + m2Elegido + ' m2.';
     if(typeof colorElegido !== 'undefined' && colorElegido) desc += ' Color que le gusta: ' + colorElegido + '.';
+    desc += ' Lo quiere: ' + plazoElegido + '.';
     var gclid = ORIGEN.gclid || gclidGuardado();
     try{ localStorage.setItem('oy_contacto_datos', JSON.stringify({nombre:nombre, telefono:inTel.value.trim()})); }catch(e){}
 
@@ -804,7 +829,7 @@ section[id],div[id]{scroll-margin-top:90px}
       city_slug: ORIGEN.city_slug, zona: bonitoZona(ORIGEN.zona || ORIGEN.city_slug),
       landing: ORIGEN.landing, gclid: gclid,
       utm_source: ORIGEN.utm_source || '', utm_campaign: ORIGEN.utm_campaign || '', utm_content: ORIGEN.utm_content || '',
-      descripcion: desc
+      descripcion: desc, plazo: plazoClave
     };
     var terminado = false;
     function respaldo(){
