@@ -59,6 +59,16 @@
     return [r10(p[0]), r10(p[1])];
   }
   function tamano(m) { return m < 60 ? "p1" : m <= 100 ? "p2" : "p3"; }
+  // Pintura en Valencia y Córdoba: precios un 15 % más altos desde el 01/12/2026 (Andrés), los mismos que sus landings.
+  if (/^(valencia|cordoba)$/.test(G.city || "")) {
+    P.piso = { p1: [440, 780], p2: [780, 1380], p3: [1380, 2240] };
+    P.hab = { h1: [110, 190], h23: [230, 480], h4: [480, 870] };
+    P.gotPiso = { p1: [610, 1330], p2: [1090, 2350], p3: [1930, 3820] };
+    P.gotHab = { h1: [160, 320], h23: [320, 820], h4: [680, 1480] };
+    P.fachada = { f1: [1040, 1720], f2: [1720, 2990], f3: [2990, 6040] };
+    P.escalera = { e1: [1040, 2070], e2: [2070, 4020], e3: [4020, 6900] };
+    M2 = [[30, 350, 620], [45, 440, 780], [80, 780, 1380], [130, 1380, 2240], [200, 2130, 3450]];
+  }
 
   // Utilidades que reciben calcular() y despues(): definidas antes de pintar la herramienta
   var api = { P: P, fmt: fmt, r10: r10, rango: rango, esc: esc, porMetros: porMetros, tamano: tamano,
