@@ -4308,6 +4308,8 @@ const [chatUser,setChatUser]=useState<UserRow|null>(null);
   const showToast=(m:string)=>{setToast(m);setTimeout(()=>setToast(null),3000);};
   useEffect(()=>{
     if(!deepLinkChatWith)return;
+    // 01/12/2026: /?with=<id de Soporte> (avisos de OficioYa) abre el chat con Soporte. La fila de admin no se puede leer como profesional.
+    if(deepLinkChatWith===ADMIN_USER.id){setTab("chats");setChatUser(ADMIN_USER);return;}
     db.from("users").select("id,name,trade,zone,rating,reviews,jobs,verified,available,plan,bio,price,phone,whatsapp,type,photos,specialties,experience_years,free_quote,schedule,response_time,company_name,joined_at,trial_end").eq("id",deepLinkChatWith).single().then(({data})=>{
       if(data){setTab("chats");setChatUser(data as UserRow);}
     });
