@@ -142,7 +142,7 @@ export default function AdminPanel({ onLogout, nombre }: { onLogout: () => void;
     return () => clearInterval(t);
   }, [sec]);
 
-  // CreceYa: clínicas sin llamar, para el aviso del menú
+  // CreceYa: leads sin llamar (abogados y clínicas), para el aviso del menú
   const [cyNuevos, setCyNuevos] = useState(0);
   useEffect(() => {
     if (!esAdmin) return;
