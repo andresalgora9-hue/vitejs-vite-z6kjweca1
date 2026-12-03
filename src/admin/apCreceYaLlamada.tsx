@@ -21,7 +21,7 @@ export const PLANES = {
   Completo: {
     precio: 450,
     lema: "Para llenar la agenda de consultas",
-    items: ["15 reels al mes", "2 carruseles y 15 historias", "Creación de marca del despacho", "Grabación en tu despacho y edición", "Comentarios y mensajes", "Informe mensual con datos", "CRM de consultas con datos de ventas cada semana", "Garantía de resultados"],
+    items: ["15 reels al mes", "2 carruseles y 15 historias", "Creación de marca del despacho", "Grabación en tu despacho y edición", "Comentarios y mensajes", "Informe semanal con datos", "CRM de consultas con datos de ventas cada semana", "Garantía de resultados"],
   },
 } as const;
 export type PlanId = keyof typeof PLANES;
@@ -48,7 +48,7 @@ export const DOLORES: { id: string; l: string; p: string; s: [string, string] }[
   { id: "origen", l: "No sabe de dónde vienen sus clientes", p: "No sabes de dónde viene cada cliente ni qué te funciona.", s: ["Sabrás qué funciona", "CRM de consultas: cada consulta con su origen y si acaba siendo cliente."] },
   { id: "tiempo", l: "No tiene tiempo para redes ni para grabar", p: "Entre juicios y clientes, no queda tiempo para las redes.", s: ["Una mañana al mes", "Grabamos en tu despacho, editamos, publicamos y respondemos. Tú solo revisas."] },
   { id: "serio", l: "Miedo a quedar poco serio (deontología, Colegio)", p: "Te preocupa que las redes le resten seriedad al despacho.", s: ["Serio y dentro de las normas", "Tono profesional y contenido informativo, respetando las normas de publicidad de la abogacía."] },
-  { id: "agencia", l: "Pagó a una agencia y no vio consultas", p: "Ya pagaste por redes y no viste consultas.", s: ["Datos claros, sin adornos", "Cada mes, un informe con lo que se ha publicado, cuánta gente lo ha visto y cuántas consultas han entrado."] },
+  { id: "agencia", l: "Pagó a una agencia y no vio consultas", p: "Ya pagaste por redes y no viste consultas.", s: ["Datos claros, sin adornos", "Un informe con lo que se ha publicado, cuánta gente lo ha visto y cuántas consultas han entrado."] },
   { id: "competencia", l: "La competencia se ve más que él", p: "Otros despachos, con menos experiencia, se ven más que tú.", s: ["Que piensen en ti primero", "Una marca de despacho reconocible para que, cuando alguien necesite abogado, te tenga en mente."] },
   { id: "malas", l: "Le llegan consultas que no le interesan", p: "Te llegan consultas que no son de lo tuyo o no salen rentables.", s: ["Los casos que te interesan", "Contenido enfocado al tipo de caso que quieres atraer, para que las consultas encajen."] },
   { id: "crecer", l: "Quiere crecer, contratar o abrir otra área", p: "Quieres crecer y te falta volumen para dar el paso.", s: ["Volumen para crecer", "Un flujo estable de consultas que te permita contratar o abrir otra área."] },
@@ -58,7 +58,7 @@ const DOLOR: Record<string, (typeof DOLORES)[number]> = Object.fromEntries(DOLOR
 export const OBJECIONES: { id: string; l: string; r: (x: Calc) => string }[] = [
   { id: "precio", l: "Le parece caro", r: (x) => x.pagaCon ? `Con ${x.pagaCon} cliente${x.pagaCon === 1 ? "" : "s"} nuevo${x.pagaCon === 1 ? "" : "s"} al mes el plan está pagado. Pregúntale: «¿cuánto te deja un cliente?»` : "Pregúntale cuánto le deja un cliente de media: casi siempre con uno nuevo al mes el plan está pagado." },
   { id: "tiempo", l: "No tiene tiempo", r: () => "Solo le pedimos una mañana al mes para grabar en su despacho. Guion, edición, publicación y mensajes los hacemos nosotros." },
-  { id: "intento", l: "Ya lo intentó y no funcionó", r: (x) => x.plan === "Completo" ? `Por eso lleva el CRM con los datos de ventas cada semana y la garantía: si en los ${GARANTIA.dias} días desde su primer vídeo publicado no le llegan ${GARANTIA.consultas} consultas, el mes siguiente es gratis.` : "Por eso cada mes le enseñamos con datos qué ha funcionado. Y si quiere garantía, el plan Completo la lleva." },
+  { id: "intento", l: "Ya lo intentó y no funcionó", r: (x) => x.plan === "Completo" ? `Por eso lleva informe y datos de ventas cada semana y la garantía: si en los ${GARANTIA.dias} días desde su primer vídeo publicado no le llegan ${GARANTIA.consultas} consultas, el mes siguiente es gratis.` : "Por eso cada mes le enseñamos con datos qué ha funcionado. Y si quiere garantía, el plan Completo la lleva." },
   { id: "serio", l: "Deontología o el Colegio", r: () => "El contenido es informativo y profesional: sin promesas de resultados ni captación agresiva. Lo revisa antes de que se publique." },
   { id: "pensar", l: "Lo tiene que pensar", r: () => "«Claro. Para pensarlo bien, ¿qué te falta ver: el precio, el tiempo que te va a llevar o si va a funcionar?» Resuelve eso y vuelve a cerrar." },
   { id: "socio", l: "Lo tiene que hablar con su socio", r: () => "Propón 15 minutos con el socio esta misma semana y preséntaselo tú. Deja la fecha puesta antes de colgar." },
@@ -158,7 +158,7 @@ const PASOS: { id: string; t: string; guion: Guion }[] = [
     const quiere = n(d.objetivo) ? `quieres llegar a unas ${n(d.objetivo)} consultas al mes de forma constante` : "quieres más clientes de forma constante";
     const p = PLANES[x.plan];
     return x.plan === "Completo"
-      ? [`«Por lo que me dices, ${quiere}. Para eso te recomiendo el plan Completo, de ${p.precio} € más IVA: el doble de contenido, la grabación, el CRM con los datos de ventas cada semana, el informe cada mes y la garantía: si en los ${GARANTIA.dias} días desde tu primer vídeo publicado no te llegan ${GARANTIA.consultas} consultas, el mes siguiente es gratis.`, `Si prefieres empezar más tranquilo, tienes el de ${PLANES.Presencia.precio}, pero ese no lleva ni el CRM ni la garantía.»`, "Y te callas: espera a que hable él."]
+      ? [`«Por lo que me dices, ${quiere}. Para eso te recomiendo el plan Completo, de ${p.precio} € más IVA: el doble de contenido, la grabación, el CRM con tus consultas, el informe y los datos de ventas cada semana, y la garantía: si en los ${GARANTIA.dias} días desde tu primer vídeo publicado no te llegan ${GARANTIA.consultas} consultas, el mes siguiente es gratis.`, `Si prefieres empezar más tranquilo, tienes el de ${PLANES.Presencia.precio}, pero ese no lleva ni el CRM ni la garantía.»`, "Y te callas: espera a que hable él."]
       : [`«Por lo que me dices, ${quiere}. Para empezar te recomiendo el plan Presencia, de ${p.precio} € más IVA: 8 reels al mes, la grabación en tu despacho, comentarios y mensajes e informe cada mes.`, `Si quieres ir a por más consultas, el Completo, de ${PLANES.Completo.precio}, lleva el doble de contenido, el CRM y la garantía.»`, "Y te callas: espera a que hable él."];
   } },
   { id: "objeciones", t: "Objeciones", guion: () => ["Si duda, pregunta directamente: «¿Qué te frena?». Marca lo que diga y usa la respuesta."] },
