@@ -1,8 +1,8 @@
 // ============================================================
-// CreceYa · by OficioYa — CRM de la agencia de redes sociales (clínicas estéticas, Sevilla) · 28/11/2026
-// Leads de /creceya (tabla creceya_leads) + historial (creceya_eventos). Solo admin.
+// CreceYa · by OficioYa — CRM de la agencia de redes sociales (clínicas estéticas y despachos de abogados, Sevilla) · 28/11/2026
+// Leads de /creceya y /creceya-abogados (tabla creceya_leads, campo sector) + historial (creceya_eventos). Solo admin.
 // Etapas: Nuevo → Contactado → Reunión → Propuesta → Ganado / Perdido.
-// Avisos: push + email al entrar un lead y recordatorio si sigue en Nuevo a los 30 min (función creceya-aviso).
+// Avisos: push + email al entrar un lead y recordatorio si sigue en Nuevo: al empezar su franja o a los 30 min (función creceya-aviso).
 // ============================================================
 import React, { useCallback, useEffect, useMemo, useState } from "react";
 import { db } from "../supabase";
@@ -16,6 +16,7 @@ interface CyLead {
   cuota_mensual: number | null; reunion_at: string | null; proxima_accion: string | null; proxima_accion_at: string | null;
   notas: string | null; primer_contacto_at: string | null; ganado_at: string | null; origen: Record<string, string>;
   duplicado_de: string | null;
+  especialidad?: string | null; reuniones_mes?: string | null; plan_recomendado?: string | null; franja?: string | null; llamar_desde?: string | null;
 }
 interface CyEvento { id: number; lead_id: string; created_at: string; tipo: string; de: string | null; a: string | null; detalle: string | null; }
 
@@ -32,8 +33,16 @@ const ACTIVAS: Estado[] = ["nuevo", "contactado", "reunion", "propuesta"];
 const PRES: Record<string, string> = { menos_200: "< 200 €", "200_400": "200–400 €", "400_700": "400–700 €", mas_700: "> 700 €" };
 const PRES_LARGO: Record<string, string> = { menos_200: "Menos de 200 €/mes", "200_400": "200–400 €/mes", "400_700": "400–700 €/mes", mas_700: "Más de 700 €/mes" };
 const presColor = (p: string | null) => (p === "400_700" || p === "mas_700" ? C.green : p === "200_400" ? C.orange : C.mutedL);
-const cualificado = (p: string | null) => p === "400_700" || p === "mas_700";
-const GEST: Record<string, string> = { nadie: "Nadie, las tienen paradas", equipo: "Alguien de la clínica", agencia: "Agencia o freelance" };
+const esAbogado = (l: CyLead) => l.sector === "despacho_abogados";
+// Cualificado: clínicas con 400 € o más; abogados con plan Completo recomendado
+const cualificado = (l: CyLead) => (esAbogado(l) ? l.plan_recomendado === "Completo" : l.presupuesto === "400_700" || l.presupuesto === "mas_700");
+const SECTOR: Record<string, string> = { clinica_estetica: "Clínica estética", clinica_dental: "Clínica dental", despacho_abogados: "Abogado" };
+// Etiqueta principal de la tarjeta: presupuesto (clínicas) o plan recomendado (abogados)
+const etiqueta = (l: CyLead) => esAbogado(l)
+  ? { texto: l.plan_recomendado ? "Plan " + l.plan_recomendado : "Abogado", color: l.plan_recomendado === "Completo" ? C.green : l.plan_recomendado ? C.orange : C.mutedL }
+  : { texto: PRES[l.presupuesto || ""] || "¿€?", color: presColor(l.presupuesto) };
+const conFranja = (l: CyLead) => !!l.franja && l.franja !== "Cuanto antes";
+const GEST: Record<string, string> = { nadie: "Nadie, las tienen paradas", equipo: "Alguien del negocio", agencia: "Agencia o freelance" };
 const MOTIVOS: Record<string, string> = {
   no_contesta: "No contesta", caro: "Le parece caro", ya_tiene_agencia: "Se queda con su agencia",
   no_es_momento: "No es el momento", no_encaja: "No encaja (presupuesto o tipo de negocio)", otros: "Otros",
@@ -53,7 +62,9 @@ const waHref = (l: CyLead) => {
 // ISO <-> valor de <input type="datetime-local"> en la hora del dispositivo
 const aLocal = (iso: string | null) => { if (!iso) return ""; const t = new Date(ts(iso)); return new Date(t.getTime() - t.getTimezoneOffset() * 60000).toISOString().slice(0, 16); };
 const deLocal = (v: string) => (v ? new Date(v).toISOString() : null);
-const llegoTarde = (l: CyLead) => l.estado === "nuevo" && Date.now() - ts(l.created_at) > 60 * 60000;
+// Tarde: sigue en Nuevo 1 h después de entrar o de empezar la franja que pidió
+const llegoTarde = (l: CyLead) => l.estado === "nuevo" && Date.now() - ts(l.llamar_desde || l.created_at) > 60 * 60000;
+const aunNoToca = (l: CyLead) => l.estado === "nuevo" && !!l.llamar_desde && ts(l.llamar_desde) > Date.now();
 const vencida = (l: CyLead) => !!l.proxima_accion_at && ACTIVAS.includes(l.estado) && ts(l.proxima_accion_at) < Date.now();
 
 // Botón que es un enlace (tel:, WhatsApp) y además apunta el contacto en el historial
@@ -113,7 +124,7 @@ function Ficha({ lead, onClose, onCambio, aviso }: { lead: CyLead; onClose: () =
     } else if (pidiendo === "ganado") {
       const n = Number(String(cuota).replace(",", "."));
       if (!(n > 0)) { setErr("Pon la cuota mensual"); return; }
-      if (await guardar({ estado: "ganado", cuota_mensual: n }, "¡Clínica ganada! " + eur(n) + "/mes")) setPidiendo(null);
+      if (await guardar({ estado: "ganado", cuota_mensual: n }, "¡Cliente ganado! " + eur(n) + "/mes")) setPidiendo(null);
     }
   };
   const borrar = async () => {
@@ -137,7 +148,7 @@ function Ficha({ lead, onClose, onCambio, aviso }: { lead: CyLead; onClose: () =
     if (e.tipo === "whatsapp") return "WhatsApp";
     if (e.tipo === "reunion") return "Reunión fijada: " + (e.detalle || "");
     if (e.tipo === "aviso") return "Aviso enviado al móvil y al email";
-    if (e.tipo === "recordatorio") return "Recordatorio: seguía en Nuevo";
+    if (e.tipo === "recordatorio") return e.detalle === "empieza su franja" ? "Recordatorio: empezaba su franja para llamar" : "Recordatorio: seguía en Nuevo";
     return e.detalle || e.tipo;
   };
 
@@ -145,7 +156,8 @@ function Ficha({ lead, onClose, onCambio, aviso }: { lead: CyLead; onClose: () =
     <Modal titulo={lead.negocio || lead.nombre} onClose={onClose} ancho={640}>
       <div style={{ display: "flex", gap: 8, flexWrap: "wrap", alignItems: "center", marginTop: -6, marginBottom: 14 }}>
         {lead.negocio && <span style={{ color: C.mutedL, fontSize: 14 }}>{lead.nombre}</span>}
-        <Pill texto={PRES[lead.presupuesto || ""] || "Sin presupuesto"} color={presColor(lead.presupuesto)} />
+        <Pill texto={SECTOR[lead.sector] || lead.sector} color={esAbogado(lead) ? C.orange : C.purple} />
+        <Pill texto={etiqueta(lead).texto} color={etiqueta(lead).color} />
         <Pill texto={ETAPA[lead.estado].label} color={ETAPA[lead.estado].color} />
         {lead.duplicado_de && <Pill texto="Ya había escrito" color={C.orange} />}
       </div>
@@ -197,7 +209,11 @@ function Ficha({ lead, onClose, onCambio, aviso }: { lead: CyLead; onClose: () =
       {fila("Email", lead.email)}
       {fila("Instagram", lead.instagram)}
       {fila("Zona", lead.zona)}
-      {fila("Inversión", PRES_LARGO[lead.presupuesto || ""] || "Sin indicar")}
+      {fila("Llamar", lead.franja ? (conFranja(lead) && lead.llamar_desde ? lead.franja + " · desde " + fechaHora(lead.llamar_desde) : lead.franja) : null)}
+      {fila("Especialidad", lead.especialidad)}
+      {fila("Reuniones/mes", lead.reuniones_mes)}
+      {fila("Plan recomendado", lead.plan_recomendado)}
+      {!esAbogado(lead) && fila("Inversión", PRES_LARGO[lead.presupuesto || ""] || "Sin indicar")}
       {fila("Redes hoy", GEST[lead.gestion_actual || ""])}
       {fila("Mensaje", lead.mensaje)}
       {fila("Origen", origenTxt)}
@@ -205,7 +221,7 @@ function Ficha({ lead, onClose, onCambio, aviso }: { lead: CyLead; onClose: () =
       {fila("Primer contacto", lead.primer_contacto_at ? fechaHora(lead.primer_contacto_at) : null)}
 
       <Titulo>Notas e historial</Titulo>
-      <Campo value={nota} onChange={setNota} multilinea placeholder="Qué te ha dicho, qué tratamientos hace, objeciones…" />
+      <Campo value={nota} onChange={setNota} multilinea placeholder="Qué te ha dicho, a qué se dedica, objeciones…" />
       <div style={{ marginBottom: 12 }}>
         <Btn small disabled={!nota.trim()} onClick={async () => { if (await apuntar("nota", nota.trim())) { setNota(""); aviso("Nota guardada"); } }}>Guardar nota</Btn>
       </div>
@@ -233,30 +249,33 @@ function Nuevo({ onClose, onHecho }: { onClose: () => void; onHecho: (l: CyLead)
   const [tel, setTel] = useState("");
   const [ig, setIg] = useState("");
   const [pres, setPres] = useState("");
+  const [sector, setSector] = useState("clinica_estetica");
   const [nota, setNota] = useState("");
   const [err, setErr] = useState("");
   const [guardando, setGuardando] = useState(false);
   const guardar = async () => {
     let d = digitos(tel);
     if (d.length === 11 && d.startsWith("34")) d = d.slice(2);
-    if (nombre.trim().length < 2 && negocio.trim().length < 2) { setErr("Pon el nombre o la clínica"); return; }
+    if (nombre.trim().length < 2 && negocio.trim().length < 2) { setErr("Pon el nombre o el negocio"); return; }
     if (!/^[6789]\d{8}$/.test(d)) { setErr("Teléfono de 9 cifras"); return; }
     setGuardando(true); setErr("");
     const { data, error } = await db.from("creceya_leads").insert({
       nombre: nombre.trim() || negocio.trim(), negocio: negocio.trim() || null, telefono: d, instagram: ig.trim() || null,
-      presupuesto: pres || null, mensaje: nota.trim() || null, origen: { canal: "manual" },
+      presupuesto: pres || null, sector, mensaje: nota.trim() || null, origen: { canal: "manual" },
     }).select("*").single();
     setGuardando(false);
     if (error || !data) { setErr("No se ha podido guardar: " + (error?.message || "")); return; }
     onHecho(data as CyLead);
   };
   return (
-    <Modal titulo="Añadir clínica a mano" onClose={onClose}>
+    <Modal titulo="Añadir lead a mano" onClose={onClose}>
       <div style={{ fontSize: 13, color: C.mutedL, marginBottom: 14 }}>Para las que consigas por WhatsApp, en persona o por recomendación. No manda avisos.</div>
-      <Campo label="Clínica" value={negocio} onChange={setNegocio} />
+      <label style={{ display: "block", fontSize: 12, color: C.mutedL, marginBottom: 5, fontWeight: 700 }}>Tipo de negocio</label>
+      <Sel value={sector} onChange={setSector} style={{ width: "100%", marginBottom: 12 }} options={Object.entries(SECTOR).map(([v, l]) => ({ v, l: v === "despacho_abogados" ? "Despacho o abogado" : l }))} />
+      <Campo label="Negocio" value={negocio} onChange={setNegocio} />
       <Campo label="Persona de contacto" value={nombre} onChange={setNombre} />
       <Campo label="Teléfono" value={tel} onChange={setTel} inputMode="tel" />
-      <Campo label="Instagram (opcional)" value={ig} onChange={setIg} placeholder="@clinica" />
+      <Campo label="Instagram (opcional)" value={ig} onChange={setIg} placeholder="@negocio" />
       <label style={{ display: "block", fontSize: 12, color: C.mutedL, marginBottom: 5, fontWeight: 700 }}>Inversión al mes</label>
       <Sel value={pres} onChange={setPres} style={{ width: "100%", marginBottom: 12 }} options={[{ v: "", l: "Sin saber" }, ...Object.entries(PRES_LARGO).map(([v, l]) => ({ v, l }))]} />
       <Campo label="Nota (opcional)" value={nota} onChange={setNota} multilinea />
@@ -273,6 +292,7 @@ export default function CreceYa({ aviso }: { aviso: (m: string) => void }) {
   const [leads, setLeads] = useState<CyLead[] | null>(null);
   const [error, setError] = useState("");
   const [filtro, setFiltro] = useState<"activos" | Estado>("activos");
+  const [sector, setSector] = useState<"todos" | "clinicas" | "abogados">("todos");
   const [buscar, setBuscar] = useState("");
   const [abierto, setAbierto] = useState<string | null>(null);
   const [nuevo, setNuevo] = useState(false);
@@ -305,10 +325,11 @@ export default function CreceYa({ aviso }: { aviso: (m: string) => void }) {
   };
 
   const mes = mesHoy();
+  const enSector = (x: CyLead) => sector === "todos" || (sector === "abogados" ? esAbogado(x) : !esAbogado(x));
   const k = useMemo(() => {
-    const l = leads || [];
+    const l = (leads || []).filter(enSector);
     const delMes = l.filter((x) => mesDe(x.created_at) === mes);
-    const cual = delMes.filter((x) => cualificado(x.presupuesto));
+    const cual = delMes.filter(cualificado);
     const ganadosMes = l.filter((x) => x.estado === "ganado" && x.ganado_at && mesDe(x.ganado_at) === mes);
     const activos = l.filter((x) => x.estado === "ganado");
     const cuota = activos.reduce((s, x) => s + Number(x.cuota_mensual || 0), 0);
@@ -318,17 +339,18 @@ export default function CreceYa({ aviso }: { aviso: (m: string) => void }) {
     const conContacto = l.filter((x) => x.primer_contacto_at && x.origen?.canal !== "manual");
     const minContacto = conContacto.length ? conContacto.map((x) => (ts(x.primer_contacto_at) - ts(x.created_at)) / 60000).sort((a, b) => a - b)[Math.floor(conContacto.length / 2)] : null;
     return { delMes, cual, ganadosMes, activos, cuota, reunionesMes, sinLlamar, tarde, minContacto };
-  }, [leads, mes]);
+  }, [leads, mes, sector]);
 
-  const cuenta = (e: Estado) => (leads || []).filter((x) => x.estado === e).length;
+  const cuenta = (e: Estado) => (leads || []).filter(enSector).filter((x) => x.estado === e).length;
   const lista = useMemo(() => {
     const q = buscar.trim().toLowerCase();
     const orden = (x: CyLead) => (x.estado === "nuevo" ? 0 : vencida(x) ? 1 : 2);
     return (leads || [])
+      .filter(enSector)
       .filter((x) => (filtro === "activos" ? ACTIVAS.includes(x.estado) : x.estado === filtro))
       .filter((x) => !q || [x.nombre, x.negocio, x.telefono, x.instagram].some((v) => String(v || "").toLowerCase().includes(q)))
       .sort((a, b) => orden(a) - orden(b) || ts(b.created_at) - ts(a.created_at));
-  }, [leads, filtro, buscar]);
+  }, [leads, filtro, buscar, sector]);
 
   const contacto = (id: string, tipo: "llamada" | "whatsapp") => {
     db.from("creceya_eventos").insert({ lead_id: id, tipo }).then(({ error }) => {
@@ -359,25 +381,38 @@ export default function CreceYa({ aviso }: { aviso: (m: string) => void }) {
 
   return (
     <div style={{ fontFamily: F }}>
-      <Cabecera titulo="CreceYa · Clínicas" sub="Redes sociales para clínicas estéticas de Sevilla. Leads de aficioya.com/creceya.">
-        <Btn outline color={C.mutedL} small href="/creceya">Ver landing</Btn>
+      <Cabecera titulo="CreceYa" sub="Redes sociales para clínicas y despachos de Sevilla. Leads de aficioya.com/creceya y /creceya-abogados.">
+        <Btn outline color={C.mutedL} small href="/creceya">Landing clínicas</Btn>
+        <Btn outline color={C.mutedL} small href="/creceya-abogados">Landing abogados</Btn>
         <Btn small onClick={() => setNuevo(true)}>+ Añadir a mano</Btn>
       </Cabecera>
 
       <Grid min={movil ? 150 : 170}>
         <Kpi label="Sin llamar" valor={String(k.sinLlamar)} color={k.sinLlamar ? C.accent : C.text} alerta={k.tarde > 0} sub={k.tarde ? `${k.tarde} llevan más de 1 h` : "Llama en menos de 1 h"} />
-        <Kpi label="Leads este mes" valor={String(k.delMes.length)} sub={`${k.cual.length} con 400 € o más (${pct(k.cual.length, k.delMes.length)})`} />
+        <Kpi label="Leads este mes" valor={String(k.delMes.length)} sub={`${k.cual.length} cualificados (${pct(k.cual.length, k.delMes.length)}): 400 € o más o plan Completo`} />
         <Kpi label="Reuniones este mes" valor={String(k.reunionesMes)} />
-        <Kpi label="Ganadas este mes" valor={`${k.ganadosMes.length} / ${OBJETIVO_MES}`} color={k.ganadosMes.length >= OBJETIVO_MES ? C.green : C.text} sub={`Objetivo: ${OBJETIVO_MES} clínicas al mes`} />
-        <Kpi label="Facturación mensual" valor={eur(k.cuota)} color={k.cuota ? C.green : C.text} sub={`${k.activos.length} clínica${k.activos.length === 1 ? "" : "s"} activa${k.activos.length === 1 ? "" : "s"}`} />
+        <Kpi label="Ganadas este mes" valor={`${k.ganadosMes.length} / ${OBJETIVO_MES}`} color={k.ganadosMes.length >= OBJETIVO_MES ? C.green : C.text} sub={`Objetivo: ${OBJETIVO_MES} clientes al mes`} />
+        <Kpi label="Facturación mensual" valor={eur(k.cuota)} color={k.cuota ? C.green : C.text} sub={`${k.activos.length} cliente${k.activos.length === 1 ? "" : "s"} activo${k.activos.length === 1 ? "" : "s"}`} />
         <Kpi label="Tiempo hasta 1.er contacto" valor={k.minContacto == null ? "—" : k.minContacto < 60 ? Math.max(1, Math.round(k.minContacto)) + " min" : (k.minContacto / 60).toLocaleString("es-ES", { maximumFractionDigits: 1 }) + " h"} sub="Mediana de los leads web" />
       </Grid>
 
+      <div style={{ display: "flex", gap: 6, flexWrap: "wrap", padding: "4px 0 8px" }}>
+        {([["todos", "Todos"], ["clinicas", "Clínicas"], ["abogados", "Abogados"]] as const).map(([id, label]) => {
+          const act = sector === id;
+          const n = (leads || []).filter((x) => id === "todos" || (id === "abogados" ? esAbogado(x) : !esAbogado(x))).filter((x) => ACTIVAS.includes(x.estado)).length;
+          return (
+            <button key={id} onClick={() => setSector(id)} style={{
+              fontFamily: F, fontSize: 13, fontWeight: 800, padding: "7px 12px", borderRadius: 8, cursor: "pointer",
+              border: "1px solid " + (act ? C.text : C.border), background: act ? C.text + "18" : "transparent", color: act ? C.text : C.mutedL,
+            }}>{label} <span style={{ opacity: .7 }}>{n}</span></button>
+          );
+        })}
+      </div>
       <div style={{ display: "flex", gap: 6, overflowX: "auto", padding: "4px 0 10px", WebkitOverflowScrolling: "touch" as any }}>
-        {chip("activos", "En curso", leads.filter((x) => ACTIVAS.includes(x.estado)).length, C.text)}
+        {chip("activos", "En curso", leads.filter(enSector).filter((x) => ACTIVAS.includes(x.estado)).length, C.text)}
         {ETAPAS.map((e) => chip(e.id, e.label, cuenta(e.id), e.color))}
       </div>
-      <input value={buscar} onChange={(e) => setBuscar(e.target.value)} placeholder="Buscar por clínica, nombre, teléfono o Instagram" style={{
+      <input value={buscar} onChange={(e) => setBuscar(e.target.value)} placeholder="Buscar por negocio, nombre, teléfono o Instagram" style={{
         width: "100%", boxSizing: "border-box", padding: "10px 12px", background: C.card, border: "1px solid " + C.border,
         borderRadius: 8, color: C.text, fontSize: 14, fontFamily: F, outline: "none", marginBottom: 12,
       }} />
@@ -385,7 +420,7 @@ export default function CreceYa({ aviso }: { aviso: (m: string) => void }) {
       {lista.length === 0 && (
         <div style={{ background: C.card, border: "1px dashed " + C.border, borderRadius: 12, padding: 24, color: C.mutedL, fontSize: 14, lineHeight: 1.6 }}>
           {leads.length === 0
-            ? <>Aún no ha entrado ninguna clínica. Cuando alguien pida propuesta en <a href="/creceya" style={{ color: C.accent }}>aficioya.com/creceya</a> te llegará un aviso al móvil y un email, y aparecerá aquí.</>
+            ? <>Aún no ha entrado ningún lead. Cuando alguien pida propuesta en <a href="/creceya" style={{ color: C.accent }}>aficioya.com/creceya</a> o <a href="/creceya-abogados" style={{ color: C.accent }}>/creceya-abogados</a> te llegará un aviso al móvil y un email, y aparecerá aquí.</>
             : "No hay leads en esta etapa."}
         </div>
       )}
@@ -404,15 +439,21 @@ export default function CreceYa({ aviso }: { aviso: (m: string) => void }) {
                   <div style={{ fontWeight: 800, fontSize: 15.5, color: C.text, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{l.negocio || l.nombre}</div>
                   {l.negocio && <div style={{ fontSize: 13, color: C.mutedL, marginTop: 2 }}>{l.nombre}</div>}
                 </div>
-                <Pill texto={PRES[l.presupuesto || ""] || "¿€?"} color={presColor(l.presupuesto)} />
+                <Pill texto={etiqueta(l).texto} color={etiqueta(l).color} />
               </div>
               <div style={{ display: "flex", gap: 8, flexWrap: "wrap", alignItems: "center", marginTop: 10, fontSize: 12.5, color: C.mutedL }}>
                 <Pill texto={e.label} color={e.color} />
                 <span style={{ color: tarde ? C.red : C.mutedL, fontWeight: tarde ? 800 : 400 }}>hace {hace(l.created_at)}</span>
+                {esAbogado(l) && <span>· ⚖️ {l.especialidad || "Abogado"}</span>}
                 {l.origen?.canal === "manual" && <span>· a mano</span>}
                 {l.duplicado_de && <span style={{ color: C.orange }}>· ya había escrito</span>}
                 {(toques[l.id] || 0) > 0 && <span>· {toques[l.id]} contacto{toques[l.id] === 1 ? "" : "s"}</span>}
               </div>
+              {l.estado === "nuevo" && l.franja && (
+                <div style={{ fontSize: 12.5, marginTop: 8, fontWeight: 800, color: aunNoToca(l) ? C.mutedL : C.accent }}>
+                  ⏰ {conFranja(l) ? "Llamar de " + l.franja + (aunNoToca(l) && l.llamar_desde ? " (" + fechaHora(l.llamar_desde) + ")" : " · ahora") : "Llamar cuanto antes"}
+                </div>
+              )}
               {(l.reunion_at || l.proxima_accion) && (
                 <div style={{ fontSize: 12.5, color: vencida(l) ? C.orange : C.mutedL, marginTop: 8 }}>
                   {l.reunion_at && <>📅 Reunión {fechaHora(l.reunion_at)}{l.proxima_accion ? " · " : ""}</>}
@@ -431,7 +472,7 @@ export default function CreceYa({ aviso }: { aviso: (m: string) => void }) {
       </div>
 
       {leadAbierto && <Ficha key={leadAbierto.id} lead={leadAbierto} onClose={cerrar} aviso={aviso} onCambio={(l) => actualizarUno(l, leadAbierto.id)} />}
-      {nuevo && <Nuevo onClose={() => setNuevo(false)} onHecho={(l) => { setNuevo(false); actualizarUno(l); aviso("Clínica añadida"); setAbierto(l.id); }} />}
+      {nuevo && <Nuevo onClose={() => setNuevo(false)} onHecho={(l) => { setNuevo(false); actualizarUno(l); aviso("Lead añadido"); setAbierto(l.id); }} />}
     </div>
   );
 }
