@@ -19,13 +19,24 @@
           "value": "creceya.aficioya.com"
         }
       ],
-      "destination": "/inicio",
+      "destination": "/agencia",
+      "permanent": false
+    },
+    {
+      "source": "/inicio",
+      "has": [
+        {
+          "type": "host",
+          "value": "creceya.aficioya.com"
+        }
+      ],
+      "destination": "/agencia",
       "permanent": false
     }
   ],
   "rewrites": [
     {
-      "source": "/inicio",
+      "source": "/agencia",
       "has": [
         {
           "type": "host",
