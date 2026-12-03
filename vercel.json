@@ -10,7 +10,70 @@
       ]
     }
   ],
+  "redirects": [
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "host",
+          "value": "creceya.aficioya.com"
+        }
+      ],
+      "destination": "/inicio",
+      "permanent": false
+    }
+  ],
   "rewrites": [
+    {
+      "source": "/inicio",
+      "has": [
+        {
+          "type": "host",
+          "value": "creceya.aficioya.com"
+        }
+      ],
+      "destination": "/creceya-agencia.html"
+    },
+    {
+      "source": "/abogados",
+      "has": [
+        {
+          "type": "host",
+          "value": "creceya.aficioya.com"
+        }
+      ],
+      "destination": "/creceya-abogados.html"
+    },
+    {
+      "source": "/clinicas",
+      "has": [
+        {
+          "type": "host",
+          "value": "creceya.aficioya.com"
+        }
+      ],
+      "destination": "/creceya.html"
+    },
+    {
+      "source": "/legal",
+      "has": [
+        {
+          "type": "host",
+          "value": "creceya.aficioya.com"
+        }
+      ],
+      "destination": "/creceya-legal.html"
+    },
+    {
+      "source": "/((?!creceya).*)",
+      "has": [
+        {
+          "type": "host",
+          "value": "creceya.aficioya.com"
+        }
+      ],
+      "destination": "/creceya-agencia.html"
+    },
     {
       "source": "/creceya",
       "destination": "/creceya.html"
@@ -18,6 +81,14 @@
     {
       "source": "/creceya-abogados",
       "destination": "/creceya-abogados.html"
+    },
+    {
+      "source": "/creceya-agencia",
+      "destination": "/creceya-agencia.html"
+    },
+    {
+      "source": "/creceya-legal",
+      "destination": "/creceya-legal.html"
     },
     {
       "source": "/albanil-alcala-de-guadaira",
