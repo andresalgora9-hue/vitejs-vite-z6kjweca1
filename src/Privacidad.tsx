@@ -1,8 +1,8 @@
 import React from "react";
 const C = { bg:"#0A0A0F", text:"#F0F0FA", muted:"#7777AA", border:"#1E1E30", accent:"#FFD700" };
 
-export const PRIVACIDAD_VERSION = "v2.1";
-export const PRIVACIDAD_FECHA = "14 de noviembre de 2026";
+export const PRIVACIDAD_VERSION = "v2.2";
+export const PRIVACIDAD_FECHA = "3 de diciembre de 2026";
 
 export default function Privacidad() {
   return (
@@ -29,12 +29,14 @@ export default function Privacidad() {
         <P>El Profesional al que se entrega tu solicitud puede anotar en la plataforma su estado (contactado, presupuestado, contratado o descartado) y el importe aproximado del trabajo. OficioYa utiliza esa información para comprobar que has sido atendido y para medir y mejorar sus campañas y su servicio.</P>
         <Sub>2.4 Datos de pago</Sub>
         <P>Los Clientes no realizan pagos a través de OficioYa. Los pagos de los Profesionales a OficioYa se gestionan íntegramente por Stripe. OficioYa no almacena ni tiene acceso a números completos de tarjeta.</P>
-        <Sub>2.5 Datos recogidos automáticamente</Sub>
+        <Sub>2.5 Solicitudes de propuesta de CreceYa</Sub>
+        <P>CreceYa es el servicio de gestión de redes sociales para negocios y profesionales de OficioYa. Si pides una propuesta (por ejemplo, en aficioya.com/creceya o aficioya.com/creceya-abogados), tratamos tu nombre, tu teléfono, el nombre de tu negocio o despacho y la cuenta de Instagram que nos indiques, tu especialidad, el número de reuniones que te gustaría gestionar, el plan que te interesa, la franja en la que prefieres que te llamemos y el origen de la visita.</P>
+        <Sub>2.6 Datos recogidos automáticamente</Sub>
         <P>Dirección IP, tipo de dispositivo y navegador, sistema operativo, páginas visitadas, origen de la visita (campaña, medio, término de búsqueda e identificadores publicitarios), identificadores de cookies y datos de sesión. Si activas las notificaciones, el identificador técnico de tu suscripción push.</P>
       </Section>
 
       <Section title="3. Finalidades y Bases Jurídicas">
-        <P>• <B>Ejecución del contrato o medidas precontractuales (art. 6.1.b RGPD):</B> gestión de tu solicitud de presupuesto y su comunicación al Profesional asignado para que te contacte y te presupueste, creación y gestión de tu área de cliente, mensajería y, respecto de los Profesionales, gestión de su contrato y facturación y cobro de las solicitudes.</P>
+        <P>• <B>Ejecución del contrato o medidas precontractuales (art. 6.1.b RGPD):</B> gestión de tu solicitud de presupuesto y su comunicación al Profesional asignado para que te contacte y te presupueste, creación y gestión de tu área de cliente, mensajería y, respecto de los Profesionales, gestión de su contrato y facturación y cobro de las solicitudes. En CreceYa, llamarte en la franja que elijas, prepararte y enviarte la propuesta que pides y hacer su seguimiento.</P>
         <P>• <B>Interés legítimo (art. 6.1.f RGPD):</B> seguridad de la plataforma, prevención del fraude, conservación de evidencias de firma y aceptación con finalidad probatoria, análisis estadístico agregado, defensa frente a reclamaciones y mejora del servicio.</P>
         <P>• <B>Consentimiento (art. 6.1.a RGPD):</B> cookies y tecnologías similares no necesarias, comunicaciones comerciales, notificaciones push y cualquier tratamiento para el que se te solicite de forma expresa y separada. Puedes retirarlo en cualquier momento sin que ello afecte a la licitud del tratamiento previo.</P>
         <P>• <B>Cumplimiento de obligaciones legales (art. 6.1.c RGPD):</B> obligaciones fiscales, contables y de conservación de facturación.</P>
@@ -43,6 +45,7 @@ export default function Privacidad() {
 
       <Section title="4. Plazos de Conservación">
         <P>• Solicitudes de presupuesto no convertidas: 2 años.</P>
+        <P>• Solicitudes de propuesta de CreceYa que no se convierten en contrato: 2 años.</P>
         <P>• Datos de cuenta: 5 años desde la cancelación.</P>
         <P>• Contratos con Profesionales, firmas y evidencias asociadas: durante la vigencia del contrato y 5 años más (plazo general de prescripción de acciones personales, art. 1964 del Código Civil).</P>
         <P>• Registros de aceptación de documentos legales: 5 años.</P>

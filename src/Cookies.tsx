@@ -1,8 +1,8 @@
 import React from "react";
 const C = { bg:"#0A0A0F", text:"#F0F0FA", muted:"#7777AA", border:"#1E1E30", accent:"#FFD700" };
 
-export const COOKIES_VERSION = "v1.0";
-export const COOKIES_FECHA = "4 de septiembre de 2026";
+export const COOKIES_VERSION = "v1.1";
+export const COOKIES_FECHA = "3 de diciembre de 2026";
 
 export default function Cookies() {
   const abrirPanel = () => {
@@ -25,7 +25,7 @@ export default function Cookies() {
 
       <Section title="1. Responsable">
         <P>Andrés Algora Marín, empresario individual (nombre comercial OficioYa), NIF 77860535S, con domicilio en C/ Condes de Bustillo 5, Bajo D, 41010 Sevilla, España. Contacto: admin@algoracompound.com</P>
-        <P>Esta Política de Cookies se aplica al sitio web www.aficioya.com, a sus páginas de destino y a la aplicación web progresiva (PWA) de OficioYa.</P>
+        <P>Esta Política de Cookies se aplica al sitio web www.aficioya.com, a sus páginas de destino (incluidas las de CreceYa, el servicio de gestión de redes sociales de OficioYa, como aficioya.com/creceya y aficioya.com/creceya-abogados) y a la aplicación web progresiva (PWA) de OficioYa.</P>
       </Section>
 
       <Section title="2. Qué son las Cookies">
@@ -43,6 +43,7 @@ export default function Cookies() {
           ["sb-refresh-token","Propia (Supabase)","Renovar la sesión sin volver a introducir credenciales.","Hasta 30 días"],
           ["oy_consent","Propia","Almacenar tus preferencias de consentimiento de cookies.","6 meses"],
           ["oy_lead_ctx","Propia","Conservar la ciudad, la zona y el origen de la solicitud durante el proceso de presupuesto.","Sesión"],
+          ["cy_origen","Propia (CreceYa)","Conservar durante la visita el origen de la solicitud de propuesta (campaña o anuncio).","Sesión"],
           ["localStorage / sessionStorage","Propia","Estado de la aplicación, borradores de formulario y preferencias de interfaz.","Hasta borrado manual"],
         ]}/>
       </Section>
@@ -63,6 +64,7 @@ export default function Cookies() {
           ["_gcl_aw","Google Ads","Registrar la llegada desde un anuncio (parámetro gclid).","90 días"],
           ["_fbp","Meta (Píxel 2460836967768276)","Medir y atribuir campañas en Facebook e Instagram.","90 días"],
           ["_fbc","Meta","Registrar la llegada desde un anuncio de Meta.","90 días"],
+          ["_fbp / _fbc","Meta (Píxel de CreceYa 2204646790140842)","Medir y atribuir las campañas de CreceYa en Facebook e Instagram, solo en sus páginas.","90 días"],
         ]}/>
         <P>Prestadores: Google Ireland Limited y Meta Platforms Ireland Limited.</P>
       </Section>
