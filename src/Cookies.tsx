@@ -43,7 +43,7 @@ export default function Cookies() {
           ["sb-refresh-token","Propia (Supabase)","Renovar la sesión sin volver a introducir credenciales.","Hasta 30 días"],
           ["oy_consent","Propia","Almacenar tus preferencias de consentimiento de cookies.","6 meses"],
           ["oy_lead_ctx","Propia","Conservar la ciudad, la zona y el origen de la solicitud durante el proceso de presupuesto.","Sesión"],
-          ["cy_origen","Propia (CreceYa)","Conservar durante la visita el origen de la solicitud de propuesta (campaña o anuncio).","Sesión"],
+          ["cy_origen / cy_v","Propia (CreceYa)","Conservar durante la visita el origen de la solicitud (campaña o anuncio) y la versión de la página que corresponde a ese anuncio.","Sesión"],
           ["localStorage / sessionStorage","Propia","Estado de la aplicación, borradores de formulario y preferencias de interfaz.","Hasta borrado manual"],
         ]}/>
       </Section>
