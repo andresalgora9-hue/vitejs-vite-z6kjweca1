@@ -102,6 +102,10 @@
       "destination": "/creceya-legal.html"
     },
     {
+      "source": "/creceya-firmar",
+      "destination": "/creceya-firmar.html"
+    },
+    {
       "source": "/albanil-alcala-de-guadaira",
       "destination": "/albanil-alcala-de-guadaira.html"
     },
