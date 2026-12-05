@@ -29,6 +29,7 @@ interface Lead {
   estado: Estado;
   estado_at: string;
   motivo_perdido: string | null;
+  motivo_perdido_detalle?: string | null;
   presupuesto_eur: number | null;
   client_name: string | null;
   client_phone: string | null;
@@ -259,6 +260,7 @@ function FichaLead({ lead, userId, onClose, onGuardado, onPresupuesto, hecho }: 
 }) {
   const [estado, setEstado] = useState<Estado>(lead.estado);
   const [motivo, setMotivo] = useState(lead.motivo_perdido || "");
+  const [detalle, setDetalle] = useState(lead.motivo_perdido_detalle || "");
   const [presupuesto, setPresupuesto] = useState(lead.presupuesto_eur != null ? String(lead.presupuesto_eur).replace(".", ",") : "");
   const [nombre, setNombre] = useState(lead.client_name || "");
   const [telefono, setTelefono] = useState(lead.client_phone || "");
@@ -278,6 +280,7 @@ function FichaLead({ lead, userId, onClose, onGuardado, onPresupuesto, hecho }: 
     zona: lead.zona || "", direccion: lead.direccion || "", descripcion: lead.descripcion || "", notas: lead.notas || "",
   }).current;
   const sucio = estado !== lead.estado || (estado === "perdido" && motivo !== (lead.motivo_perdido || ""))
+    || (estado === "perdido" && motivo === "otros" && detalle !== (lead.motivo_perdido_detalle || ""))
     || presupuesto !== de.presupuesto || nombre !== de.nombre || telefono !== de.telefono || email !== de.email
     || zona !== de.zona || direccion !== de.direccion || descripcion !== de.descripcion || notas !== de.notas;
 
@@ -290,12 +293,17 @@ function FichaLead({ lead, userId, onClose, onGuardado, onPresupuesto, hecho }: 
   const guardar = async () => {
     if (guardando) return;
     if (estado === "perdido" && !motivo) { setErr("Elige por qué se ha perdido."); return; }
+    // «Otros» pide una frase. Los perdidos antiguos con «Otros» sin frase se pueden seguir editando (notas, teléfono...)
+    const otrosNuevo = estado === "perdido" && motivo === "otros"
+      && (lead.estado !== "perdido" || lead.motivo_perdido !== "otros" || detalle !== (lead.motivo_perdido_detalle || ""));
+    if (otrosNuevo && detalle.trim().length < 5) { setErr("Escribe en una frase por qué se ha perdido."); return; }
     const importe = presupuesto.trim() === "" ? null : aNumero(presupuesto);
     if (importe != null && (isNaN(importe) || importe < 0)) { setErr("El importe del presupuesto no es válido."); return; }
     setGuardando(true); setErr("");
-    const { error } = await db.from("pro_leads").update({
+    const { data: filas, error } = await db.from("pro_leads").update({
       estado,
       motivo_perdido: estado === "perdido" ? motivo : null,
+      motivo_perdido_detalle: estado === "perdido" && motivo === "otros" ? (detalle.trim() || null) : null,
       presupuesto_eur: importe,
       client_name: nombre.trim() || null,
       client_phone: telefono.trim() || null,
@@ -304,9 +312,14 @@ function FichaLead({ lead, userId, onClose, onGuardado, onPresupuesto, hecho }: 
       direccion: direccion.trim() || null,
       descripcion: descripcion.trim() || null,
       notas: notas.trim() || null,
-    }).eq("id", lead.id).eq("pro_id", userId);
+    }).eq("id", lead.id).eq("pro_id", userId).select("id");
     setGuardando(false);
-    if (error) { setErr("No se ha podido guardar. Inténtalo de nuevo."); return; }
+    if (error) {
+      if (/Explica/.test(error.message || "")) { setErr("Escribe en una frase por qué se ha perdido."); return; }
+      setErr("No se ha podido guardar. Revisa la conexión e inténtalo de nuevo."); return;
+    }
+    // Sin error pero sin ninguna fila cambiada: no se ha guardado (sesión caducada). Antes decía «Lead guardado» igual.
+    if (!filas || !filas.length) { setErr("No se ha guardado: tu sesión ha caducado. Cierra la app, vuelve a entrar y guárdalo otra vez."); return; }
     onGuardado("Lead guardado");
   };
 
@@ -430,6 +443,10 @@ function FichaLead({ lead, userId, onClose, onGuardado, onPresupuesto, hecho }: 
                 </button>
               );
             })}
+            {motivo === "otros" && (
+              <Campo label="¿Qué ha pasado? (obligatorio)" value={detalle} onChange={(v: string) => { setDetalle(v); setErr(""); }}
+                multilinea placeholder="Ej. Quería instalar gas, no lo hago" />
+            )}
           </div>
         )}
       </Seccion>

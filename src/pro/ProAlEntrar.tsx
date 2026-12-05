@@ -195,16 +195,24 @@ function VentanaCliente({ lead, n, de, onHecho, onSaltar }: {
   const [paso, setPaso] = useState<"elegir" | "ganado" | "perdido">(soloImporte ? "ganado" : "elegir");
   const [importe, setImporte] = useState("");
   const [motivo, setMotivo] = useState("");
+  const [detalle, setDetalle] = useState("");
   const [guardando, setGuardando] = useState(false);
   const [error, setError] = useState("");
   const [fallos, setFallos] = useState(0);
 
-  const guardar = async (estado: string, imp: number | null = null, mot: string | null = null) => {
+  const guardar = async (estado: string, imp: number | null = null, mot: string | null = null, det: string | null = null) => {
     if (guardando) return;
     setGuardando(true); setError("");
-    const { error: e } = await db.rpc("oy_lead_etapa", { p_lead: lead.id, p_estado: estado, p_importe: imp, p_motivo: mot });
+    const { error: e } = await db.rpc("oy_lead_etapa", { p_lead: lead.id, p_estado: estado, p_importe: imp, p_motivo: mot, p_detalle: det });
     setGuardando(false);
-    if (e) { setError("No se ha podido guardar. Revisa la conexión e inténtalo otra vez."); setFallos((f) => f + 1); return; }
+    if (e) {
+      // Lo que falta por rellenar se dice tal cual: no es un fallo de conexión
+      if (/Explica/.test(e.message || "")) { setError("Escribe en una frase por qué no ha salido."); return; }
+      if (/Falta el importe/.test(e.message || "")) { setError("Pon el importe aproximado del trabajo, en euros."); return; }
+      if (/Falta el motivo/.test(e.message || "")) { setError("Elige por qué no ha salido."); return; }
+      if (/Importe no v/.test(e.message || "")) { setError("Revisa el importe: no es válido."); return; }
+      setError("No se ha podido guardar. Revisa la conexión e inténtalo otra vez."); setFallos((f) => f + 1); return;
+    }
     onHecho();
   };
 
@@ -216,7 +224,8 @@ function VentanaCliente({ lead, n, de, onHecho, onSaltar }: {
   };
   const guardarPerdido = () => {
     if (!motivo) { setError("Elige por qué no ha salido."); return; }
-    guardar("perdido", null, motivo);
+    if (motivo === "otros" && detalle.trim().length < 5) { setError("Escribe en una frase por qué no ha salido."); return; }
+    guardar("perdido", null, motivo, motivo === "otros" ? detalle.trim() : null);
   };
 
   const nombre = (lead.client_name || "").trim() || (lead.canal === "llamada" ? "Llamada sin nombre" : "Cliente sin nombre");
@@ -374,6 +383,20 @@ function VentanaCliente({ lead, n, de, onHecho, onSaltar }: {
               );
             })}
           </div>
+          {motivo === "otros" && (
+            <div style={{ marginTop: 10 }}>
+              <label htmlFor="oy-detalle" style={{ display: "block", fontSize: 14, color: C.mutedL, marginBottom: 6, fontWeight: 700 }}>
+                ¿Qué ha pasado? <span style={{ color: C.red }}>*</span>
+              </label>
+              <textarea id="oy-detalle" value={detalle} onChange={(e) => { setDetalle(e.target.value); setError(""); }}
+                rows={3} maxLength={500} autoFocus placeholder="Ej. Quería instalar gas, no lo hago" style={{
+                  width: "100%", boxSizing: "border-box", padding: "11px 12px", background: C.bg, resize: "vertical",
+                  border: "1px solid " + (error ? C.red : C.border), borderRadius: 12, color: C.text, fontSize: 16,
+                  fontFamily: F, outline: "none",
+                }} />
+              <div style={{ fontSize: 12.5, color: C.muted, marginTop: 4 }}>Obligatorio: nos ayuda a mandarte mejores clientes.</div>
+            </div>
+          )}
         </>
       )}
 
