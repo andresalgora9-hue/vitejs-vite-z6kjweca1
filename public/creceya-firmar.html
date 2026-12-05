@@ -1,0 +1,618 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>CreceYa · Firma tu contrato</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#1A110B">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231A110B'/%3E%3Cpath d='M9 21l5-5 3 3 6-7' stroke='%23C9CED6' stroke-width='3' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<style>
+/* CreceYa · firma del contrato y alta del pago mensual (05/12/2026).
+   El abogado la abre en su móvil durante la videollamada: una hoja de papel marfil sobre el escritorio de cuero,
+   cinco pasos, un solo botón por paso. Función: supabase/functions/creceya-contrato. Sin cookies ni píxeles. */
+@font-face{font-family:"DM Sans";src:url("cy-fuentes/dm-sans.woff2") format("woff2");font-weight:100 1000;font-style:normal;font-display:swap}
+@font-face{font-family:"Instrument Serif";src:url("cy-fuentes/instrument-serif-italic.woff2") format("woff2");font-weight:400;font-style:italic;font-display:swap}
+:root{color-scheme:light;--esp:#1A110B;--cafe:#3A2518;--conac:#C08A62;--conac-hondo:#7A4529;--plata:#C9CED6;--plata-clara:#E9EBEE;--marfil:#F4F1EC;--papel:#FBF9F6;--tinta:#23160E;--tinta-2:#5A4A3F;--linea:rgba(35,22,14,.14);--error:#B3261E;--ok:#2E6B45;--metal:linear-gradient(135deg,#F4F5F7 0%,#C3C7CD 48%,#EEF0F2 70%,#A9AEB6 100%)}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--esp);color:var(--tinta);font:17px/1.55 "DM Sans",system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+a{color:var(--conac-hondo)}
+:focus-visible{outline:3px solid var(--conac-hondo);outline-offset:2px}
+.env{width:100%;max-width:680px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+header{padding:calc(env(safe-area-inset-top,0px) + 18px) 0 16px;color:var(--marfil)}
+header .env{display:flex;align-items:flex-end;justify-content:space-between;gap:12px}
+.marca{display:flex;flex-direction:column;line-height:1;text-decoration:none;color:var(--marfil)}
+.marca b{font-size:24px;font-weight:900;letter-spacing:-.02em}
+.marca b i,.marca small u{font-style:normal;text-decoration:none;color:var(--conac)}
+.marca small{margin-top:4px;font-size:12.5px;font-weight:500;color:#CFC9C2}
+.marca small i{font-style:normal;font-weight:900;color:var(--marfil)}
+.plan-c{text-align:right;font-size:13.5px;color:#CFC9C2;line-height:1.3}
+.plan-c b{display:block;color:var(--marfil);font-size:15px}
+main{padding-bottom:calc(env(safe-area-inset-bottom,0px) + 40px)}
+.hoja{background:var(--papel);border-radius:18px;padding:22px 20px 24px;box-shadow:0 24px 60px rgba(0,0,0,.45)}
+@media (min-width:560px){.hoja{padding:30px 34px 32px}}
+.pasos{display:flex;gap:6px;margin:0 0 18px;padding:0;list-style:none}
+.pasos li{flex:1;height:5px;border-radius:99px;background:var(--linea)}
+.pasos li.hecho{background:var(--conac)}
+.pasos li.ahora{background:var(--tinta)}
+.paso-n{margin:0 0 4px;font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--conac-hondo)}
+h1{margin:0 0 6px;font-size:clamp(26px,6.4vw,32px);line-height:1.12;letter-spacing:-.025em}
+h1:focus{outline:none}
+h1 em{font-family:"Instrument Serif",Georgia,serif;font-style:italic;font-weight:400}
+.sub{margin:0 0 18px;color:var(--tinta-2)}
+label.c{display:block;margin:0 0 14px}
+label.c>span{display:block;margin-bottom:5px;font-size:14px;font-weight:700}
+label.c>span small{font-weight:500;color:var(--tinta-2)}
+input[type=text],input[type=tel],input[type=email],select{width:100%;min-height:50px;padding:11px 13px;border:1.5px solid var(--linea);border-radius:12px;background:#fff;color:var(--tinta);font:500 17px "DM Sans",system-ui,sans-serif}
+input:focus,select:focus{outline:none;border-color:var(--tinta)}
+.mal input,.mal select{border-color:var(--error)}
+.msg{display:block;margin-top:4px;font-size:13.5px;font-weight:600;color:var(--error)}
+.dos{display:grid;grid-template-columns:1fr 1.6fr;gap:10px}
+.opciones{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 0 14px}
+.opciones label{display:flex;align-items:center;gap:9px;min-height:50px;padding:10px 12px;border:1.5px solid var(--linea);border-radius:12px;background:#fff;font-weight:600;font-size:15.5px;cursor:pointer}
+.opciones input{width:19px;height:19px;accent-color:var(--tinta);flex:none}
+.opciones label:has(input:checked){border-color:var(--tinta)}
+h2.sec{margin:22px 0 12px;padding-top:16px;border-top:1px solid var(--linea);font-size:17px;letter-spacing:-.01em}
+.btn{display:flex;align-items:center;justify-content:center;width:100%;min-height:54px;padding:14px 20px;border:0;border-radius:999px;background:var(--tinta);color:var(--plata-clara);font:700 17px/1.2 "DM Sans",system-ui,sans-serif;cursor:pointer;text-decoration:none}
+.btn[disabled]{opacity:.5;cursor:not-allowed}
+.btn.sec{background:transparent;color:var(--tinta);border:1.5px solid var(--linea);min-height:48px;font-size:15.5px}
+.botones{display:flex;flex-direction:column;gap:10px;margin-top:18px}
+.err{min-height:0;margin:12px 0 0;font-size:15px;font-weight:700;color:var(--error)}
+.err:empty{display:none}
+.nota{font-size:14px;color:var(--tinta-2)}
+.link{background:none;border:0;padding:8px 0;font:600 15px "DM Sans",sans-serif;color:var(--conac-hondo);text-decoration:underline;cursor:pointer}
+/* Contrato */
+.contrato{margin:0 -6px;padding:18px 16px;border:1px solid var(--linea);border-radius:14px;background:#fff;font-size:15.5px;line-height:1.6}
+.contrato h3{margin:0 0 12px;font-size:19px;line-height:1.25;letter-spacing:-.01em}
+.contrato h4{margin:20px 0 8px;font-size:16px;color:var(--conac-hondo)}
+.contrato p{margin:0 0 10px}
+.contrato ul{margin:0 0 10px;padding-left:1.2em}
+.contrato .t{overflow-x:auto;margin:8px 0 14px;border:1px solid var(--linea);border-radius:10px}
+.contrato table{width:100%;border-collapse:collapse;font-size:14px}
+.contrato th,.contrato td{text-align:left;vertical-align:top;padding:8px 10px;border-bottom:1px solid var(--linea)}
+.contrato th{background:var(--marfil)}
+.contrato tr:last-child td{border-bottom:0}
+.barra{position:sticky;bottom:0;margin:16px -20px -24px;padding:12px 20px calc(env(safe-area-inset-bottom,0px) + 14px);background:linear-gradient(to top,var(--papel) 78%,rgba(251,249,246,0));border-radius:0 0 18px 18px}
+@media (min-width:560px){.barra{margin:16px -34px -32px;padding-left:34px;padding-right:34px}}
+/* Código */
+#codigo{font-size:28px;font-weight:800;letter-spacing:.32em;text-align:center}
+/* Firma */
+.resumen{margin:0 0 16px;padding:0;border:1px solid var(--linea);border-radius:14px;background:#fff;overflow:hidden}
+.resumen div{display:flex;gap:12px;justify-content:space-between;padding:11px 14px;border-bottom:1px solid var(--linea);font-size:15px}
+.resumen div:last-child{border-bottom:0}
+.resumen dt{color:var(--tinta-2);flex:none}
+.resumen dd{margin:0;text-align:right;font-weight:700;overflow-wrap:anywhere}
+.acepta{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-top:1px solid var(--linea);font-size:15px;cursor:pointer}
+.acepta input{flex:none;width:24px;height:24px;margin-top:1px;accent-color:var(--tinta)}
+.pad-caja{position:relative;margin-top:14px;border:2px dashed rgba(35,22,14,.35);border-radius:14px;background:#fff;height:190px;touch-action:none;overflow:hidden}
+.pad{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:crosshair}
+.pad-linea{position:absolute;left:18px;right:18px;bottom:44px;border-bottom:1.5px solid rgba(35,22,14,.3);pointer-events:none}
+.pad-texto{position:absolute;left:0;right:0;bottom:56px;text-align:center;color:rgba(35,22,14,.38);font-size:17px;pointer-events:none}
+.pad-acc{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:4px}
+/* Pago y final */
+.precio{margin:0 0 16px;padding:18px;border-radius:14px;background:var(--esp);color:var(--marfil)}
+.precio small{display:block;color:#CFC9C2;font-size:14px}
+.precio b{display:block;margin:2px 0;font-size:32px;letter-spacing:-.02em}
+.sello{display:inline-flex;align-items:center;gap:8px;margin:0 0 12px;padding:6px 12px;border-radius:99px;background:rgba(46,107,69,.12);color:var(--ok);font-weight:700;font-size:14.5px}
+ol.sig{margin:0 0 6px;padding-left:1.3em}
+ol.sig li{margin-bottom:8px}
+.centro{text-align:center;padding:34px 8px}
+.gira{width:34px;height:34px;margin:0 auto 14px;border-radius:50%;border:3px solid var(--linea);border-top-color:var(--tinta);animation:g 0.9s linear infinite}
+@keyframes g{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.gira{animation-duration:2.4s}}
+footer{padding:18px 0 0;text-align:center;font-size:13px;color:#A99F96}
+footer a{color:#CFC9C2}
+</style>
+</head>
+<body>
+<header>
+  <div class="env">
+    <a class="marca" href="https://creceya.aficioya.com" aria-label="CreceYa by OficioYa"><b>Crece<i>Ya</i></b><small>by <i>Oficio<u>Ya</u></i></small></a>
+    <div class="plan-c" id="cab-plan" hidden></div>
+  </div>
+</header>
+
+<main class="env">
+  <div class="hoja">
+
+    <section id="v-carga" class="centro" aria-live="polite"><div class="gira"></div><p class="sub" id="carga-txt">Abriendo tu contrato...</p></section>
+
+    <section id="v-error" class="centro" hidden>
+      <h1 id="error-t" tabindex="-1">Este enlace no es válido</h1>
+      <p class="sub" id="error-s">Pide a CreceYa que te mande un enlace nuevo.</p>
+      <a class="btn" href="https://wa.me/34656398014">Escribir por WhatsApp</a>
+    </section>
+
+    <section id="v-pasos" hidden>
+      <ol class="pasos" id="pasos" aria-hidden="true"><li></li><li></li><li></li><li></li><li></li></ol>
+
+      <!-- 1 · Datos -->
+      <form id="p1" hidden novalidate>
+        <p class="paso-n">Paso 1 de 5</p>
+        <h1 tabindex="-1">Tus <em>datos</em> para el contrato</h1>
+        <p class="sub">Los escribimos en el contrato tal cual los pongas. Luego lo lees entero antes de firmar.</p>
+
+        <label class="c" data-c="nombre"><span>Nombre y apellidos</span><input type="text" id="nombre" autocomplete="name" maxlength="90"></label>
+        <label class="c" data-c="nif"><span>NIF</span><input type="text" id="nif" autocapitalize="characters" autocomplete="off" maxlength="12" placeholder="12345678Z"></label>
+
+        <div class="opciones" role="radiogroup" aria-label="¿Quién contrata?">
+          <label><input type="radio" name="como" value="yo" checked> Yo, a mi nombre</label>
+          <label><input type="radio" name="como" value="sociedad"> Una sociedad</label>
+        </div>
+        <div id="soc" hidden>
+          <label class="c" data-c="sociedad"><span>Nombre de la sociedad</span><input type="text" id="sociedad" autocomplete="organization" maxlength="120"></label>
+          <label class="c" data-c="cif"><span>CIF de la sociedad</span><input type="text" id="cif" autocapitalize="characters" autocomplete="off" maxlength="12" placeholder="B12345678"></label>
+        </div>
+
+        <label class="c" data-c="direccion"><span>Dirección del despacho</span><input type="text" id="direccion" autocomplete="street-address" maxlength="140"></label>
+        <div class="dos">
+          <label class="c" data-c="cp"><span>Código postal</span><input type="text" id="cp" inputmode="numeric" autocomplete="postal-code" maxlength="5"></label>
+          <label class="c" data-c="localidad"><span>Localidad</span><input type="text" id="localidad" autocomplete="address-level2" maxlength="60"></label>
+        </div>
+        <label class="c" data-c="telefono"><span>Teléfono y WhatsApp</span><input type="tel" id="telefono" inputmode="tel" autocomplete="tel" maxlength="16"></label>
+        <label class="c" data-c="email"><span>Email <small>· aquí te llega el contrato firmado</small></span><input type="email" id="email" inputmode="email" autocomplete="email" autocapitalize="none" maxlength="120"></label>
+
+        <h2 class="sec">Tu despacho en redes</h2>
+        <label class="c" data-c="instagram"><span>Cuenta de Instagram <small>· si aún no tienes, déjalo vacío</small></span><input type="text" id="instagram" autocapitalize="none" autocomplete="off" maxlength="80" placeholder="@tudespacho"></label>
+        <label class="c" data-c="facebook"><span>Página de Facebook <small>· opcional</small></span><input type="text" id="facebook" autocomplete="off" maxlength="120"></label>
+        <label class="c" data-c="especialidad"><span>Especialidad <small>· opcional</small></span><input type="text" id="especialidad" autocomplete="off" maxlength="60" placeholder="Ej. Derecho de familia"></label>
+
+        <p class="err" id="e1" role="alert"></p>
+        <div class="botones"><button class="btn" type="submit" id="b1">Preparar mi contrato</button></div>
+      </form>
+
+      <!-- 2 · Leer -->
+      <div id="p2" hidden>
+        <p class="paso-n">Paso 2 de 5</p>
+        <h1 tabindex="-1">Lee tu <em>contrato</em></h1>
+        <p class="sub">Es este, con tus datos ya escritos. Léelo entero; si algo no te cuadra, dínoslo antes de firmar.</p>
+        <div class="contrato" id="contrato"></div>
+        <div id="fin-contrato" style="height:1px"></div>
+        <div class="barra">
+          <p class="err" id="e2" role="alert"></p>
+          <button class="btn" id="b2" disabled>Baja hasta el final para continuar</button>
+          <div style="text-align:center"><button class="link" type="button" data-volver="1">Cambiar mis datos</button></div>
+        </div>
+      </div>
+
+      <!-- 3 · Email -->
+      <div id="p3" hidden>
+        <p class="paso-n">Paso 3 de 5</p>
+        <h1 tabindex="-1">Confirma tu <em>email</em></h1>
+        <p class="sub">Te mandamos un código de 6 cifras a <b id="email-oculto"></b>. Sirve para comprobar que eres tú quien firma.</p>
+        <div id="cod-pedir"><div class="botones"><button class="btn" id="b3a">Enviarme el código</button></div></div>
+        <div id="cod-poner" hidden>
+          <label class="c" data-c="codigo"><span>Código de 6 cifras</span><input type="text" id="codigo" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="······"></label>
+          <div class="botones"><button class="btn" id="b3b">Confirmar</button></div>
+          <p class="nota" style="margin-top:12px">¿No te llega? Mira en correo no deseado. <button class="link" type="button" id="b3c">Enviar otro código</button></p>
+        </div>
+        <p class="err" id="e3" role="alert"></p>
+        <div style="text-align:center"><button class="link" type="button" data-volver="1">Mi email no es ese: cambiarlo</button></div>
+      </div>
+
+      <!-- 4 · Firma -->
+      <div id="p4" hidden>
+        <p class="paso-n">Paso 4 de 5</p>
+        <h1 tabindex="-1">Firma el <em>contrato</em></h1>
+        <dl class="resumen" id="resumen"></dl>
+        <div id="aceptaciones"></div>
+        <div class="pad-caja">
+          <canvas class="pad" id="pad" role="img" aria-label="Recuadro para firmar con el dedo"></canvas>
+          <span class="pad-linea" aria-hidden="true"></span>
+          <span class="pad-texto" id="pad-texto" aria-hidden="true">Firma aquí con el dedo</span>
+        </div>
+        <div class="pad-acc"><span class="nota">Como en tu DNI.</span><button class="link" type="button" id="pad-borrar">Borrar la firma</button></div>
+        <p class="nota" style="margin-top:10px">Firma electrónica con validez legal (Reglamento UE 910/2014, art. 25). Guardamos la fecha, tu email confirmado y la huella del documento como prueba, y te mandamos una copia en PDF.</p>
+        <p class="err" id="e4" role="alert"></p>
+        <div class="botones"><button class="btn" id="b4">Firmar el contrato</button><button class="btn sec" type="button" data-volver="2">Volver a leerlo</button></div>
+      </div>
+
+      <!-- 5 · Pago -->
+      <div id="p5" hidden>
+        <p class="paso-n">Paso 5 de 5</p>
+        <p class="sello">✓ Contrato firmado</p>
+        <h1 tabindex="-1">Activa el pago <em>mensual</em></h1>
+        <p class="sub">Te hemos mandado el contrato firmado a tu email. Con el primer pago empieza tu servicio.</p>
+        <div class="precio"><small id="pago-plan"></small><b id="pago-total"></b><small id="pago-base"></small></div>
+        <p class="nota">Pago seguro con tarjeta en Stripe. Se cobra el mismo día de cada mes. Sin permanencia: te das de baja avisando por escrito 7 días antes del siguiente cobro.</p>
+        <p class="err" id="e5" role="alert"></p>
+        <div class="botones"><button class="btn" id="b5">Pagar la primera cuota</button></div>
+      </div>
+    </section>
+
+    <section id="v-hecho" hidden>
+      <p class="sello">✓ Firmado y pagado</p>
+      <h1 tabindex="-1">Bienvenido a <em>CreceYa</em></h1>
+      <p class="sub">Tu plan <b id="hecho-plan"></b> ya está en marcha. Tienes el contrato firmado en tu email.</p>
+      <h2 class="sec">Lo siguiente</h2>
+      <ol class="sig">
+        <li>Te escribimos por WhatsApp para que nos des acceso a la cuenta, sin compartir tu contraseña.</li>
+        <li>Fijamos la mañana de grabación en tu despacho.</li>
+        <li>Preparamos la marca del despacho y los primeros contenidos.</li>
+      </ol>
+      <div class="botones"><a class="btn sec" href="https://wa.me/34656398014">Escribirnos por WhatsApp</a></div>
+    </section>
+
+  </div>
+  <footer>CreceYa · by OficioYa · Andrés Algora Marín · <a href="https://creceya.aficioya.com/legal">Textos legales</a> · WhatsApp <a href="https://wa.me/34656398014">656 39 80 14</a></footer>
+</main>
+
+<script>
+(function () {
+  "use strict";
+  var FN_URL = "https://rjwojxwrsbvwwshwwpvq.supabase.co/functions/v1/creceya-contrato";
+  var KEY = "sb_publishable_ReA-g1IhCfbhwMfkei7naw_BgtOs9nv";
+  var Q = new URLSearchParams(location.search);
+  var T = (Q.get("t") || "").trim();
+  var $ = function (id) { return document.getElementById(id); };
+  var E = null;            // lo último que ha dicho el servidor (estado)
+  var paso = 0, sha = "", leyendoDesde = 0, finVisto = false;
+  var CAMPOS = ["nombre", "nif", "sociedad", "cif", "direccion", "cp", "localidad", "telefono", "email", "instagram", "facebook", "especialidad"];
+
+  function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
+  function eur(n) { n = Math.round(Number(n) * 100) / 100; return n.toLocaleString("es-ES", { minimumFractionDigits: n % 1 ? 2 : 0, maximumFractionDigits: 2 }) + " €"; }
+
+  function api(accion, datos) {
+    var cuerpo = { accion: accion, t: T };
+    for (var k in (datos || {})) cuerpo[k] = datos[k];
+    return fetch(FN_URL, {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "apikey": KEY, "Authorization": "Bearer " + KEY },
+      body: JSON.stringify(cuerpo)
+    }).catch(function () {
+      var e = new Error("No hay conexión. Comprueba tu cobertura o tu wifi y vuelve a intentarlo."); e.red = true; throw e;
+    }).then(function (r) {
+      return r.json().catch(function () { return {}; }).then(function (j) {
+        if (!r.ok) { var e = new Error(j.error || "Ha habido un problema. Inténtalo de nuevo en un momento."); e.status = r.status; e.code = j.code; e.errores = j.errores; throw e; }
+        return j;
+      });
+    });
+  }
+  function huella(texto) {
+    return crypto.subtle.digest("SHA-256", new TextEncoder().encode(texto)).then(function (b) {
+      return Array.prototype.map.call(new Uint8Array(b), function (x) { return ("0" + x.toString(16)).slice(-2); }).join("");
+    });
+  }
+
+  /* ---------- Vistas y pasos ---------- */
+  function vista(id) {
+    ["v-carga", "v-error", "v-pasos", "v-hecho"].forEach(function (v) { $(v).hidden = v !== id; });
+    var h = $(id).querySelector("h1"); if (h) { try { h.focus({ preventScroll: true }); } catch (x) {} }
+    window.scrollTo(0, 0);
+  }
+  function fallo(titulo, texto) { $("error-t").textContent = titulo; $("error-s").textContent = texto; vista("v-error"); }
+  function ir(n) {
+    paso = n;
+    vista("v-pasos");
+    for (var i = 1; i <= 5; i++) $("p" + i).hidden = i !== n;
+    Array.prototype.forEach.call($("pasos").children, function (li, i) { li.className = i + 1 < n ? "hecho" : i + 1 === n ? "ahora" : ""; });
+    var h = $("p" + n).querySelector("h1"); if (h) { try { h.focus({ preventScroll: true }); } catch (x) {} }
+    window.scrollTo(0, 0);
+    if (n === 2) entrarLeer();
+    if (n === 3) entrarEmail();
+    if (n === 4) entrarFirma();
+    if (n === 5) entrarPago();
+  }
+  function ocupado(boton, si, texto) {
+    var b = $(boton);
+    if (si) { b.dataset.txt = b.dataset.txt || b.textContent; b.textContent = texto || "Un momento..."; b.disabled = true; }
+    else { if (b.dataset.txt) b.textContent = b.dataset.txt; b.disabled = false; }
+  }
+  function cabecera() {
+    if (!E || !E.plan) return;
+    $("cab-plan").innerHTML = "<b>Plan " + esc(E.plan) + "</b>" + esc(eur(E.precio)) + " + IVA al mes";
+    $("cab-plan").hidden = false;
+  }
+
+  /* ---------- 1 · Datos ---------- */
+  function borrador(guardar) {
+    try {
+      if (guardar) { var o = { como: comoVal() }; CAMPOS.forEach(function (c) { o[c] = $(c).value; }); sessionStorage.setItem("cy_firma_" + T.slice(0, 12), JSON.stringify(o)); return null; }
+      return JSON.parse(sessionStorage.getItem("cy_firma_" + T.slice(0, 12)) || "null");
+    } catch (x) { return null; }
+  }
+  function comoVal() { var r = document.querySelector('input[name="como"]:checked'); return r ? r.value : "yo"; }
+  function ponerComo(v) {
+    Array.prototype.forEach.call(document.querySelectorAll('input[name="como"]'), function (r) { r.checked = r.value === v; });
+    $("soc").hidden = v !== "sociedad";
+  }
+  function rellenar() {
+    var d = E.datos || borrador(false) || {}, s = E.sugerido || {};
+    // El nombre del negocio de la ficha no se propone como sociedad: puede no ser una sociedad
+    CAMPOS.forEach(function (c) { $(c).value = d[c] != null ? d[c] : (c === "sociedad" ? "" : (s[c] || "")); });
+    ponerComo(d.como || (d.sociedad ? "sociedad" : "yo"));
+  }
+  function marcar(errores) {
+    Array.prototype.forEach.call(document.querySelectorAll("#p1 label.c"), function (l) {
+      var c = l.getAttribute("data-c"), m = l.querySelector(".msg");
+      if (m) m.remove();
+      l.classList.toggle("mal", !!(errores && errores[c]));
+      if (errores && errores[c]) { var s = document.createElement("span"); s.className = "msg"; s.textContent = errores[c]; l.appendChild(s); }
+    });
+    var primero = document.querySelector("#p1 label.c.mal input");
+    if (primero) { primero.focus(); primero.scrollIntoView({ block: "center" }); }
+  }
+  Array.prototype.forEach.call(document.querySelectorAll('input[name="como"]'), function (r) {
+    r.addEventListener("change", function () { $("soc").hidden = comoVal() !== "sociedad"; });
+  });
+  $("p1").addEventListener("input", function () { borrador(true); });
+  $("p1").addEventListener("submit", function (ev) {
+    ev.preventDefault();
+    var d = {}; CAMPOS.forEach(function (c) { d[c] = $(c).value.trim(); });
+    if (comoVal() !== "sociedad") { d.sociedad = ""; d.cif = ""; }
+    else if (!d.sociedad) { marcar({ sociedad: "Escribe el nombre de la sociedad." }); return; }
+    $("e1").textContent = ""; marcar(null); ocupado("b1", true, "Preparando tu contrato...");
+    api("datos", { datos: d }).then(function (r) {
+      ocupado("b1", false);
+      E.datos = d; E.texto = r.texto; E.hoy = true; E.leido = false; E.email_verificado = !!r.email_verificado; E.email_oculto = r.email_oculto;
+      sha = r.sha; finVisto = false;
+      ir(2);
+    }).catch(function (e) {
+      ocupado("b1", false);
+      if (e.errores) marcar(e.errores);
+      if (e.code === "firmado" || e.code === "anulado" || e.code === "caducado") { iniciar(); return; }
+      $("e1").textContent = e.message;
+    });
+  });
+
+  /* ---------- 2 · Leer ---------- */
+  function pintarContrato(md) {
+    var out = [], lineas = String(md || "").replace(/\r/g, "").split("\n"), lista = false;
+    function cerrar() { if (lista) { out.push("</ul>"); lista = false; } }
+    for (var i = 0; i < lineas.length; i++) {
+      var l = lineas[i].trim();
+      if (!l) { cerrar(); continue; }
+      if (l.indexOf("# ") === 0) { cerrar(); out.push("<h3>" + esc(l.slice(2)) + "</h3>"); continue; }
+      if (l.indexOf("## ") === 0) { cerrar(); out.push("<h4>" + esc(l.slice(3)) + "</h4>"); continue; }
+      if (l.indexOf("- ") === 0) { if (!lista) { out.push("<ul>"); lista = true; } out.push("<li>" + esc(l.slice(2)) + "</li>"); continue; }
+      if (l.charAt(0) === "|") {
+        cerrar();
+        var filas = [];
+        while (i < lineas.length && lineas[i].trim().charAt(0) === "|") {
+          var f = lineas[i].trim().replace(/^\||\|$/g, "").split("|").map(function (x) { return x.trim(); });
+          if (!f.every(function (c) { return /^:?-{2,}:?$/.test(c); })) filas.push(f);
+          i++;
+        }
+        i--;
+        out.push('<div class="t"><table>' + filas.map(function (f, k) {
+          return "<tr>" + f.map(function (c) { return (k === 0 ? "<th>" : "<td>") + esc(c) + (k === 0 ? "</th>" : "</td>"); }).join("") + "</tr>";
+        }).join("") + "</table></div>");
+        continue;
+      }
+      cerrar(); out.push("<p>" + esc(l) + "</p>");
+    }
+    cerrar();
+    $("contrato").innerHTML = out.join("");
+  }
+  function finAlcanzado() {
+    if (finVisto || paso !== 2) return;
+    finVisto = true;
+    var b = $("b2"); b.disabled = false; b.textContent = "Lo he leído · Continuar"; b.dataset.txt = b.textContent;
+  }
+  function entrarLeer() {
+    pintarContrato(E.texto);
+    leyendoDesde = Date.now();
+    var b = $("b2");
+    if (finVisto) { b.disabled = false; b.textContent = "Lo he leído · Continuar"; }
+    else { b.disabled = true; b.textContent = "Baja hasta el final para continuar"; }
+    b.dataset.txt = b.textContent;
+  }
+  if ("IntersectionObserver" in window) {
+    new IntersectionObserver(function (es) { if (es[0].isIntersecting) finAlcanzado(); }, { threshold: 0 }).observe($("fin-contrato"));
+  } else {
+    window.addEventListener("scroll", function () { var r = $("fin-contrato").getBoundingClientRect(); if (r.top < window.innerHeight) finAlcanzado(); });
+  }
+  $("b2").addEventListener("click", function () {
+    $("e2").textContent = ""; ocupado("b2", true);
+    (sha ? Promise.resolve(sha) : huella(E.texto)).then(function (h) {
+      sha = h;
+      return api("leido", { sha: h, segundos: Math.round((Date.now() - leyendoDesde) / 1000) });
+    }).then(function () {
+      ocupado("b2", false); E.leido = true; ir(E.email_verificado ? 4 : 3);
+    }).catch(function (e) {
+      ocupado("b2", false);
+      if (e.code === "cambiado") { iniciar(); return; }
+      $("e2").textContent = e.message;
+    });
+  });
+
+  /* ---------- 3 · Email ---------- */
+  function entrarEmail() {
+    $("email-oculto").textContent = E.email_oculto || (E.datos && E.datos.email) || "tu email";
+    $("e3").textContent = "";
+  }
+  function enviarCodigo(boton) {
+    $("e3").textContent = ""; ocupado(boton, true, "Enviando...");
+    api("enviar_codigo").then(function (r) {
+      ocupado(boton, false);
+      $("cod-pedir").hidden = true; $("cod-poner").hidden = false;
+      if (r.email_oculto) $("email-oculto").textContent = r.email_oculto;
+      $("codigo").value = ""; $("codigo").focus();
+    }).catch(function (e) { ocupado(boton, false); $("e3").textContent = e.message; });
+  }
+  $("b3a").addEventListener("click", function () { enviarCodigo("b3a"); });
+  $("b3c").addEventListener("click", function () { enviarCodigo("b3c"); });
+  function verificar() {
+    var c = $("codigo").value.replace(/\D/g, "");
+    if (c.length !== 6) { $("e3").textContent = "Escribe las 6 cifras del código."; return; }
+    $("e3").textContent = ""; ocupado("b3b", true, "Comprobando...");
+    api("verificar_codigo", { codigo: c }).then(function () {
+      ocupado("b3b", false); E.email_verificado = true; ir(4);
+    }).catch(function (e) { ocupado("b3b", false); $("e3").textContent = e.message; });
+  }
+  $("b3b").addEventListener("click", verificar);
+  $("codigo").addEventListener("input", function () { this.value = this.value.replace(/\D/g, "").slice(0, 6); if (this.value.length === 6) verificar(); });
+
+  /* ---------- 4 · Firma ---------- */
+  var pad = { cv: null, ctx: null, w: 0, h: 0, trazos: [], actual: null };
+  function padPreparar() {
+    var cv = $("pad"), r = cv.getBoundingClientRect();
+    if (!r.width) return;
+    var dpr = Math.min(window.devicePixelRatio || 1, 3);
+    pad.cv = cv; pad.w = r.width; pad.h = r.height;
+    cv.width = Math.round(r.width * dpr); cv.height = Math.round(r.height * dpr);
+    pad.ctx = cv.getContext("2d"); pad.ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    padRedibujar();
+  }
+  function estilo(ctx, k) { ctx.lineCap = "round"; ctx.lineJoin = "round"; ctx.strokeStyle = "#10131A"; ctx.fillStyle = "#10131A"; ctx.lineWidth = 2.7 * (k || 1); }
+  function padRedibujar() {
+    var ctx = pad.ctx; if (!ctx) return;
+    ctx.clearRect(0, 0, pad.w, pad.h); estilo(ctx);
+    pad.trazos.forEach(function (t) { dibujarTrazo(ctx, t, pad.w, pad.h, 0, 0); });
+    $("pad-texto").hidden = pad.trazos.length > 0;
+  }
+  function dibujarTrazo(ctx, t, w, h, dx, dy) {
+    if (t.length === 1) { ctx.beginPath(); ctx.arc(t[0][0] * w - dx, t[0][1] * h - dy, ctx.lineWidth / 2, 0, Math.PI * 2); ctx.fill(); return; }
+    ctx.beginPath(); ctx.moveTo(t[0][0] * w - dx, t[0][1] * h - dy);
+    for (var i = 1; i < t.length - 1; i++) {
+      var mx = (t[i][0] + t[i + 1][0]) / 2 * w - dx, my = (t[i][1] + t[i + 1][1]) / 2 * h - dy;
+      ctx.quadraticCurveTo(t[i][0] * w - dx, t[i][1] * h - dy, mx, my);
+    }
+    var u = t[t.length - 1]; ctx.lineTo(u[0] * w - dx, u[1] * h - dy); ctx.stroke();
+  }
+  function punto(e) { var r = pad.cv.getBoundingClientRect(); return [Math.min(1, Math.max(0, (e.clientX - r.left) / r.width)), Math.min(1, Math.max(0, (e.clientY - r.top) / r.height))]; }
+  $("pad").addEventListener("pointerdown", function (e) {
+    if (!pad.ctx) padPreparar();
+    if (!pad.ctx) return;
+    e.preventDefault();
+    try { this.setPointerCapture(e.pointerId); } catch (x) {}
+    pad.actual = [punto(e)]; pad.trazos.push(pad.actual);
+    $("pad-texto").hidden = true; $("e4").textContent = "";
+  });
+  $("pad").addEventListener("pointermove", function (e) {
+    if (!pad.actual) return;
+    e.preventDefault();
+    var evs = e.getCoalescedEvents ? e.getCoalescedEvents() : [e];
+    if (!evs.length) evs = [e];
+    var ctx = pad.ctx; estilo(ctx);
+    evs.forEach(function (ev) {
+      var p = punto(ev), a = pad.actual[pad.actual.length - 1];
+      if (Math.abs(p[0] - a[0]) * pad.w + Math.abs(p[1] - a[1]) * pad.h < 0.8) return;
+      pad.actual.push(p);
+      ctx.beginPath(); ctx.moveTo(a[0] * pad.w, a[1] * pad.h); ctx.lineTo(p[0] * pad.w, p[1] * pad.h); ctx.stroke();
+    });
+  });
+  function padFin() { if (pad.actual) { pad.actual = null; padRedibujar(); } }
+  $("pad").addEventListener("pointerup", padFin);
+  $("pad").addEventListener("pointercancel", padFin);
+  $("pad").addEventListener("lostpointercapture", padFin);
+  $("pad-borrar").addEventListener("click", function () { pad.trazos = []; pad.actual = null; padRedibujar(); });
+  window.addEventListener("resize", function () { if (paso === 4) { clearTimeout(padPreparar._t); padPreparar._t = setTimeout(padPreparar, 120); } });
+  function medidaFirma() {
+    var minx = 1e9, miny = 1e9, maxx = -1e9, maxy = -1e9, largo = 0;
+    pad.trazos.forEach(function (t) {
+      t.forEach(function (p, i) {
+        var x = p[0] * pad.w, y = p[1] * pad.h;
+        minx = Math.min(minx, x); maxx = Math.max(maxx, x); miny = Math.min(miny, y); maxy = Math.max(maxy, y);
+        if (i) largo += Math.hypot(x - t[i - 1][0] * pad.w, y - t[i - 1][1] * pad.h);
+      });
+    });
+    return { minx: minx, miny: miny, ancho: maxx - minx, alto: maxy - miny, largo: largo };
+  }
+  function firmaPng() {
+    var m = medidaFirma(), mg = 14;
+    var w = m.ancho + mg * 2, h = Math.max(m.alto, 20) + mg * 2;
+    var k = Math.min(3, 1200 / w);
+    var c = document.createElement("canvas"); c.width = Math.round(w * k); c.height = Math.round(h * k);
+    var ctx = c.getContext("2d"); ctx.setTransform(k, 0, 0, k, 0, 0); estilo(ctx);
+    pad.trazos.forEach(function (t) { dibujarTrazo(ctx, t, pad.w, pad.h, m.minx - mg, m.miny - (h - m.alto) / 2); });
+    return c.toDataURL("image/png").split(",")[1];
+  }
+  function entrarFirma() {
+    setTimeout(padPreparar, 40);
+    var d = E.datos || {};
+    var filas = [
+      ["Plan", "Plan " + E.plan + " · " + eur(E.precio) + " + IVA al mes"],
+      ["Firma", d.nombre + " · " + d.nif + (d.sociedad ? " · en nombre de " + d.sociedad : "")],
+      ["Email", d.email + " · confirmado"]
+    ];
+    if (E.exclusividad) filas.push(["Exclusividad", E.exclusividad]);
+    $("resumen").innerHTML = filas.map(function (f) { return "<div><dt>" + esc(f[0]) + "</dt><dd>" + esc(f[1]) + "</dd></div>"; }).join("");
+    if (!$("aceptaciones").children.length) {
+      $("aceptaciones").innerHTML = (E.aceptaciones || []).map(function (a) {
+        return '<label class="acepta"><input type="checkbox" data-a="' + esc(a.id) + '"><span>' + esc(a.texto) + "</span></label>";
+      }).join("");
+    }
+  }
+  $("b4").addEventListener("click", function () {
+    var acept = {}, falta = false;
+    Array.prototype.forEach.call(document.querySelectorAll("#aceptaciones input"), function (c) { acept[c.getAttribute("data-a")] = c.checked; if (!c.checked) falta = true; });
+    if (falta) { $("e4").textContent = "Marca todas las casillas para firmar."; return; }
+    if (!pad.trazos.length) { $("e4").textContent = "Dibuja tu firma en el recuadro."; return; }
+    var m = medidaFirma();
+    if (m.largo < 60 || m.ancho < 30) { $("e4").textContent = "La firma es demasiado pequeña. Bórrala y fírmala más grande."; return; }
+    $("e4").textContent = ""; ocupado("b4", true, "Firmando...");
+    api("firmar", { aceptaciones: acept, firma: firmaPng(), trazos: pad.trazos.length }).then(function () {
+      ocupado("b4", false); E.estado = "firmado"; E.firmado = true; ir(5);
+    }).catch(function (e) {
+      ocupado("b4", false);
+      if (e.code === "firmado") { iniciar(); return; }
+      if (e.code === "otro_dia" || e.code === "cambiado" || e.code === "sin_datos") { $("e4").textContent = ""; E.hoy = false; ir(1); $("e1").textContent = e.message; return; }
+      if (e.code === "sin_leer") { finVisto = false; ir(2); $("e2").textContent = e.message; return; }
+      if (e.code === "sin_email") { E.email_verificado = false; ir(3); $("e3").textContent = e.message; return; }
+      $("e4").textContent = e.message;
+    });
+  });
+
+  /* ---------- 5 · Pago ---------- */
+  function entrarPago() {
+    $("pago-plan").textContent = "Plan " + E.plan + " · cuota mensual";
+    $("pago-total").textContent = eur(E.precio_iva) + " al mes";
+    $("pago-base").textContent = eur(E.precio) + " + 21 % de IVA";
+    if (Q.get("pago") === "cancelado") $("e5").textContent = "No se ha completado el pago. Puedes intentarlo otra vez cuando quieras.";
+  }
+  $("b5").addEventListener("click", function () {
+    $("e5").textContent = ""; ocupado("b5", true, "Abriendo el pago seguro...");
+    api("pagar").then(function (r) {
+      if (r.pagado) { hecho(); return; }
+      if (r.url) { location.href = r.url; return; }
+      ocupado("b5", false); $("e5").textContent = "No se ha podido abrir el pago. Inténtalo otra vez.";
+    }).catch(function (e) { ocupado("b5", false); $("e5").textContent = e.message; });
+  });
+  function hecho() { $("hecho-plan").textContent = E.plan || ""; vista("v-hecho"); }
+  function confirmarPago(intento) {
+    $("carga-txt").textContent = "Confirmando tu pago...";
+    vista("v-carga");
+    api("confirmar", { s: Q.get("s") || "" }).then(function (r) {
+      if (r.pagado) { hecho(); return; }
+      if (intento < 6) { setTimeout(function () { confirmarPago(intento + 1); }, 2500); return; }
+      ir(5); $("e5").textContent = "Todavía no nos consta el pago. Si ya has pagado, espera un minuto y recarga la página; si no, vuelve a intentarlo.";
+    }).catch(function (e) { ir(5); $("e5").textContent = e.message; });
+  }
+
+  /* ---------- Volver ---------- */
+  Array.prototype.forEach.call(document.querySelectorAll("[data-volver]"), function (b) {
+    b.addEventListener("click", function () { var n = Number(b.getAttribute("data-volver")); if (n === 1) rellenar(); ir(n); });
+  });
+
+  /* ---------- Inicio ---------- */
+  function iniciar() {
+    vista("v-carga");
+    if (!/^[0-9a-f]{48}$/.test(T)) { fallo("Este enlace no es válido", "Comprueba que has abierto el enlace completo que te mandó CreceYa, o pídenos uno nuevo."); return; }
+    api("estado").then(function (r) {
+      E = r; cabecera();
+      if (r.estado === "anulado") { fallo("Este enlace se ha anulado", "Pide a CreceYa que te mande uno nuevo."); return; }
+      if (r.estado === "caducado") { fallo("Este enlace ha caducado", "Pide a CreceYa que te mande uno nuevo."); return; }
+      if (r.pagado) { hecho(); return; }
+      if (r.firmado) { if (Q.get("pago") === "ok") confirmarPago(0); else ir(5); return; }
+      rellenar();
+      // Si ya escribió sus datos hoy, sigue donde lo dejó; si fue otro día, el contrato se prepara otra vez con la fecha de hoy
+      if (r.datos && r.texto && r.hoy) {
+        sha = "";
+        if (!r.leido) { ir(2); return; }
+        huella(r.texto).then(function (h) { sha = h; finVisto = true; ir(r.email_verificado ? 4 : 3); });
+        return;
+      }
+      ir(1);
+    }).catch(function (e) {
+      if (e.red) { fallo("No hay conexión", e.message); return; }
+      fallo("Este enlace no es válido", "Comprueba que has abierto el enlace completo que te mandó CreceYa, o pídenos uno nuevo.");
+    });
+  }
+  iniciar();
+})();
+</script>
+</body>
+</html>

@@ -68,7 +68,7 @@ footer{border-top:1px solid var(--linea);padding:26px 0 40px;font-size:14px;colo
   <div class="env">
     <a class="marca" href="creceya-agencia.html" aria-label="CreceYa by OficioYa, volver a la web"><b>Crece<i>Ya</i></b><small>by <i>Oficio<u>Ya</u></i></small></a>
     <h1>Textos legales</h1>
-    <p class="version">Versión 1.0 · 3 de diciembre de 2026</p>
+    <p class="version">Versión 1.1 · 5 de diciembre de 2026</p>
     <nav class="indice" aria-label="Documentos">
       <a href="#aviso-legal">Aviso legal<span>Quién está detrás</span></a>
       <a href="#condiciones">Condiciones<span>Cómo contratamos</span></a>
@@ -110,7 +110,7 @@ footer{border-top:1px solid var(--linea);padding:26px 0 40px;font-size:14px;colo
     <h3>2. Precio y pago</h3>
     <ul>
       <li>El precio es mensual y se indica en la propuesta. Los precios que mostramos no incluyen IVA.</li>
-      <li>Se factura cada mes. La forma y el día de pago se fijan en el contrato.</li>
+      <li>Se factura cada mes. El pago es con tarjeta, por cargo automático cada mes en nuestra página de pago segura (Stripe), a partir del día del primer pago. El contrato lo detalla.</li>
       <li>Si un pago no se atiende en su fecha, el servicio se pausa automáticamente hasta que se regularice: dejamos de publicar y de responder por tu cuenta, y lo retomamos cuando esté pagado.</li>
       <li>La publicidad pagada en redes (anuncios), si la quieres, no está incluida salvo que el contrato diga otra cosa.</li>
     </ul>
@@ -144,10 +144,12 @@ footer{border-top:1px solid var(--linea);padding:26px 0 40px;font-size:14px;colo
     <p>Andrés Algora Marín, autónomo (empresario individual), que trabaja con los nombres comerciales CreceYa y OficioYa. NIF 77860535S, C/ Condes de Bustillo 5, Bajo D, 41010 Sevilla. Contacto: <a href="mailto:admin@algoracompound.com">admin@algoracompound.com</a>.</p>
     <h3>2. Qué datos tratamos</h3>
     <p>Si reservas una videollamada o pides una propuesta: tu nombre, tu teléfono, el tipo y el nombre de tu negocio, tu especialidad si nos la dices, la cuenta de Instagram que nos indiques, cuántas consultas te gustaría tener, el plan que te interesa, el día y la hora que reserves y el origen de la visita (por ejemplo, el anuncio desde el que llegas). Si después nos contratas, además los datos de facturación y los de la relación comercial, incluidas las notas de la videollamada.</p>
+    <p>Si firmas tu contrato en nuestra página de firma: tu nombre, tu NIF, los datos de tu despacho o sociedad, tu dirección, tu teléfono y tu email, la firma que dibujas y las pruebas de la firma (fecha y hora, dirección IP, navegador, confirmación de tu email con un código y la huella digital del documento). Los datos de tu tarjeta los escribes en la página de pago de Stripe: nosotros no los vemos ni los guardamos.</p>
     <h3>3. Para qué y con qué base</h3>
     <ul>
       <li><b>Atender lo que pides</b> (medidas precontractuales, artículo 6.1.b del RGPD): confirmarte la videollamada, hacerla, prepararte la propuesta y hacer su seguimiento.</li>
       <li><b>Prestarte el servicio y facturarlo</b> si nos contratas (ejecución del contrato, artículo 6.1.b, y obligaciones legales, artículo 6.1.c).</li>
+      <li><b>Firmar el contrato por vía electrónica, cobrar la cuota mensual y guardar la prueba de la firma</b> (ejecución del contrato, artículo 6.1.b, e interés legítimo en poder acreditar lo firmado, artículo 6.1.f).</li>
       <li><b>Medir nuestros anuncios</b> con cookies de publicidad, solo si lo aceptas (consentimiento, artículo 6.1.a).</li>
     </ul>
     <p>No tomamos decisiones automatizadas que te afecten de forma significativa. Te contactaremos por teléfono o WhatsApp solo para lo que has pedido.</p>
@@ -155,13 +157,16 @@ footer{border-top:1px solid var(--linea);padding:26px 0 40px;font-size:14px;colo
     <ul>
       <li>Reservas y solicitudes que no acaban en contrato: 2 años.</li>
       <li>Clientes: mientras dure el contrato y después los plazos legales (6 años los datos contables, según el Código de Comercio, y 4 años a efectos fiscales).</li>
+      <li>Contrato firmado y pruebas de la firma: mientras dure el contrato y 6 años más.</li>
     </ul>
     <h3>5. Quién más los trata</h3>
     <p>No vendemos ni cedemos tus datos. Los tratan por cuenta nuestra estos proveedores, con contrato de encargo del tratamiento:</p>
     <ul>
       <li><b>Supabase</b>: base de datos (infraestructura en la Unión Europea).</li>
       <li><b>Vercel</b>: alojamiento de las páginas.</li>
-      <li><b>Resend</b>: envío de los avisos internos por correo.</li>
+      <li><b>Resend</b>: envío de correos (avisos internos, el código para confirmar tu email y la copia de tu contrato firmado).</li>
+      <li><b>Stripe</b>: cobro con tarjeta de la cuota mensual. Stripe guarda los datos de tu tarjeta.</li>
+      <li><b>DigiCert</b>: sello de tiempo de la firma. Solo recibe la huella digital del documento, sin datos personales.</li>
       <li><b>Meta Platforms</b>: medición de anuncios, solo si aceptas las cookies de publicidad.</li>
     </ul>
     <p>Para confirmarte la cita y mandarte el enlace usamos WhatsApp, y la videollamada se hace en la plataforma que te indiquemos en el enlace; esos servicios tratan los datos según sus propias políticas. También podremos comunicar datos a administraciones y juzgados cuando la ley lo exija.</p>
@@ -185,6 +190,7 @@ footer{border-top:1px solid var(--linea);padding:26px 0 40px;font-size:14px;colo
         <tbody>
           <tr><td>oy_consent</td><td>Propia</td><td>Recordar si aceptas o rechazas las cookies de publicidad. Es técnica y no necesita permiso.</td><td>6 meses</td></tr>
           <tr><td>cy_origen, cy_v</td><td>Propia (almacenamiento de sesión)</td><td>Recordar durante la visita desde qué anuncio llegaste y qué versión de la página te corresponde.</td><td>Hasta cerrar el navegador</td></tr>
+          <tr><td>cy_firma_…</td><td>Propia (almacenamiento de sesión)</td><td>En la página de firma del contrato, guardar lo que vas escribiendo para que no lo pierdas si recargas.</td><td>Hasta cerrar el navegador</td></tr>
           <tr><td>_fbp, _fbc</td><td>Meta (píxel de CreceYa, ID 2204646790140842)</td><td>Medir y atribuir nuestros anuncios en Facebook e Instagram. Solo con tu permiso.</td><td>90 días</td></tr>
         </tbody>
       </table>
