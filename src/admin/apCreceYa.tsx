@@ -5,12 +5,14 @@
 // (se guarda solo en creceya_leads.diagnostico) y la presentación hecha con ese diagnóstico (apCreceYaLlamada.tsx).
 // Leads de /creceya-abogados y /creceya (tabla creceya_leads, campo sector) + historial (creceya_eventos). Solo admin.
 // Etapas: Nuevo → Contactado → Reunión → Propuesta → Ganado / Perdido.
+// 05/12/2026: «Contrato y pago mensual» en la ficha del abogado: enlace de firma y suscripción en Stripe (apCreceYaContrato.tsx).
 // Avisos: push + email al entrar un lead y recordatorio si sigue en Nuevo: al empezar su franja o a los 30 min (función creceya-aviso).
 // ============================================================
 import React, { useCallback, useEffect, useMemo, useState } from "react";
 import { db } from "../supabase";
 import { C, F, useAncho, Btn, Pill, Kpi, Grid, Titulo, Cabecera, Campo, Modal, Sel, eur, pct, ts, hace, fechaHora, mesDe, mesHoy, digitos } from "./apUi";
 import { Llamada, Presentacion, calcular, progreso, TOTAL_PASOS, PERFILES, PLANES, ESPECIALIDADES, type Diag } from "./apCreceYaLlamada";
+import { ContratoCreceYa } from "./apCreceYaContrato";
 
 type Estado = "nuevo" | "contactado" | "reunion" | "propuesta" | "ganado" | "perdido";
 interface CyLead {
@@ -123,6 +125,11 @@ function Ficha({ lead, onClose, onCambio, aviso }: { lead: CyLead; onClose: () =
     onCambio(data as CyLead); aviso(ok); cargarEventos();
     return true;
   };
+  // Tras crear el enlace de firma o al pagar, la etapa la cambia la base de datos: se vuelve a leer la ficha
+  const recargar = async () => {
+    const { data } = await db.from("creceya_leads").select("*").eq("id", lead.id).single();
+    if (data) { onCambio(data as CyLead); cargarEventos(); }
+  };
   // Diagnóstico de la llamada: se guarda solo, sin avisos
   const guardarDiag = async (d: Diag) => {
     const { data, error } = await db.from("creceya_leads").update({ diagnostico: d }).eq("id", lead.id).select("*").single();
@@ -177,6 +184,8 @@ function Ficha({ lead, onClose, onCambio, aviso }: { lead: CyLead; onClose: () =
     if (e.tipo === "recordatorio") return e.detalle === "empieza su franja" ? "Recordatorio: empezaba su franja para llamar" : e.detalle === "reunión en 15 min" ? "Recordatorio: reunión en 15 minutos" : "Recordatorio: seguía en Nuevo";
     if (e.tipo === "diagnostico") return "Llamada: " + (e.detalle || "diagnóstico actualizado");
     if (e.tipo === "presentacion") return "Presentación: " + (e.detalle || "");
+    if (e.tipo === "contrato") return "Contrato: " + (e.detalle || "");
+    if (e.tipo === "pago") return "Pago: " + (e.detalle || "");
     return e.detalle || e.tipo;
   };
 
@@ -224,6 +233,13 @@ function Ficha({ lead, onClose, onCambio, aviso }: { lead: CyLead; onClose: () =
           </div>
         );
       })()}
+
+      {esAbogado(lead) && (
+        <ContratoCreceYa
+          lead={lead}
+          planSugerido={(tieneDiag(lead) ? calcular((lead.diagnostico || {}) as Diag, lead as any).plan : lead.plan_recomendado === "Presencia" ? "Presencia" : "Completo") as any}
+          aviso={aviso} onRecargar={recargar} />
+      )}
 
       <div style={{ fontSize: 12, fontWeight: 800, color: C.mutedL, marginBottom: 8 }}>Etapa</div>
       <div style={{ display: "flex", gap: 6, flexWrap: "wrap", marginBottom: 12 }}>
