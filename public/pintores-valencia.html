@@ -4,30 +4,6 @@
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
   <!-- ── CONSENTIMIENTO Y COOKIES ── -->
-<script>
-/* TEST A/B/C pv_3v_v1 (01/12/2026, revisar el 20/12/2026). Lo pide Andrés: el mismo test de Madrid (pm_3v_v1), para que entren clientes de calidad y no por precio.
-   A = esta página (precios un 15 % más altos) · B = /pintores-valencia-b.html (mismos textos, precios un 35 % más altos)
-   C = /pintores-valencia-c.html (precios un 35 % más altos, diseño de la home y garantía del trabajo, sin hablar de precio)
-   Solo entran las visitas de Google Ads (gclid/gbraid/wbraid) sin #ancla, a partes iguales por visitante (se guarda en su navegador;
-   la misma versión en las landings del test). Los grupos de anuncios «de confianza» (utm_content=confianza) van siempre a la C y se cuentan aparte (pv_confianza_v1).
-   Forzar una versión: ?ab=a, ?ab=b o ?ab=c. Para cerrar el test, borra este bloque <script> entero. */
-(function(){
-  try{
-    var CLAVE = "oy_ab_pv_3v", q = location.search || "";
-    var forz = (q.match(/[?&]ab=([abc])(&|$)/i) || [])[1];
-    var ads = /[?&](gclid|gbraid|wbraid)=/.test(q);
-    if (!forz && (!ads || location.hash || /bot|crawl|spider|google-|lighthouse/i.test(navigator.userAgent))) return;
-    var DEST = { B: "/pintores-valencia-b.html", C: "/pintores-valencia-c.html" };
-    if (!forz && /[?&]utm_content=confianza(&|$)/.test(q)) { location.replace(DEST.C + q + location.hash); return; }
-    var v = forz ? forz.toUpperCase() : "";
-    if (!v) { try { v = localStorage.getItem(CLAVE) || ""; } catch(e){} }
-    if (v !== "A" && v !== "B" && v !== "C") { v = "ABC".charAt(Math.floor(Math.random() * 3)); }
-    try { localStorage.setItem(CLAVE, v); } catch(e){}
-    window.OYAB = { test: "pv_3v_v1", variante: v };
-    if (DEST[v]) location.replace(DEST[v] + q + location.hash);
-  }catch(e){}
-})();
-</script>
 <script src="/oy-consent.js"></script>
 <title>Pintores en Valencia: precio orientativo y presupuesto gratis | OficioYa</title>
 <meta name="description" content="Pintores en Valencia capital y alrededores. Mira el precio orientativo de pintar tu piso o varias habitaciones y te llama un solo pintor de tu zona. Gratis y sin compromiso."/>
@@ -59,7 +35,7 @@
 {"@context": "https://schema.org", "@type": "Service", "name": "Pintores en Valencia", "description": "Pintores en Valencia capital y alrededores. Mira el precio orientativo de pintar tu piso o varias habitaciones y te llama un solo pintor de tu zona. Gratis y sin compromiso.", "provider": {"@type": "LocalBusiness", "name": "OficioYa", "url": "https://www.aficioya.com", "telephone": "+34656398014"}, "areaServed": {"@type": "City", "name": "Valencia"}, "serviceType": "Pintores"}
 </script>
 <script type="application/ld+json">
-{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Cuánto cuesta pintar un piso en Valencia?", "acceptedAnswer": {"@type": "Answer", "text": "Un piso de 60 a 100 m² suele estar entre 780 € y 1.380 €; 2 o 3 habitaciones, entre 230 € y 480 €. Son rangos orientativos: el pintor confirma el precio exacto al ver la vivienda."}}, {"@type": "Question", "name": "¿Pintáis habitaciones sueltas?", "acceptedAnswer": {"@type": "Answer", "text": "Sí, a partir de 2 habitaciones: dormitorios, salón o pasillo, sin tener que pintar el piso entero."}}, {"@type": "Question", "name": "¿El precio de la web es el precio final?", "acceptedAnswer": {"@type": "Answer", "text": "No, es un rango orientativo según el tipo de trabajo y el tamaño. El pintor confirma el precio exacto al verlo, siempre antes de empezar."}}, {"@type": "Question", "name": "¿Cuánto se tarda en pintar un piso?", "acceptedAnswer": {"@type": "Answer", "text": "Un piso mediano en buen estado suele pintarse en 3-5 días laborables. Si hay que quitar gotelé o tratar humedades, el plazo sube."}}, {"@type": "Question", "name": "¿En qué zonas trabajáis?", "acceptedAnswer": {"@type": "Answer", "text": "En Valencia capital y los municipios de alrededor: Torrent, Paterna, Mislata, Burjassot, Manises, Aldaia, Alaquàs, Xirivella, Quart de Poblet, Catarroja, Paiporta, Alboraya, Moncada, Picassent y más."}}, {"@type": "Question", "name": "¿Me van a llamar varias empresas?", "acceptedAnswer": {"@type": "Answer", "text": "No. Tu solicitud va a un solo pintor que trabaja en tu zona. No repartimos tu teléfono entre empresas."}}, {"@type": "Question", "name": "¿Es gratis pedir presupuesto?", "acceptedAnswer": {"@type": "Answer", "text": "Sí. Pedir presupuesto es gratis y sin compromiso. Solo pagas el trabajo al pintor, y solo si decides contratarlo."}}]}
+{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Cuánto cuesta pintar un piso en Valencia?", "acceptedAnswer": {"@type": "Answer", "text": "Un piso de 60 a 100 m² suele estar entre 730 € y 1.300 €; 2 o 3 habitaciones, entre 220 € y 450 €. Son rangos orientativos: el pintor confirma el precio exacto al ver la vivienda."}}, {"@type": "Question", "name": "¿Pintáis habitaciones sueltas?", "acceptedAnswer": {"@type": "Answer", "text": "Sí, a partir de 2 habitaciones: dormitorios, salón o pasillo, sin tener que pintar el piso entero."}}, {"@type": "Question", "name": "¿El precio de la web es el precio final?", "acceptedAnswer": {"@type": "Answer", "text": "No, es un rango orientativo según el tipo de trabajo y el tamaño. El pintor confirma el precio exacto al verlo, siempre antes de empezar."}}, {"@type": "Question", "name": "¿Cuánto se tarda en pintar un piso?", "acceptedAnswer": {"@type": "Answer", "text": "Un piso mediano en buen estado suele pintarse en 3-5 días laborables. Si hay que quitar gotelé o tratar humedades, el plazo sube."}}, {"@type": "Question", "name": "¿En qué zonas trabajáis?", "acceptedAnswer": {"@type": "Answer", "text": "En Valencia capital y los municipios de alrededor: Torrent, Paterna, Mislata, Burjassot, Manises, Aldaia, Alaquàs, Xirivella, Quart de Poblet, Catarroja, Paiporta, Alboraya, Moncada, Picassent y más."}}, {"@type": "Question", "name": "¿Me van a llamar varias empresas?", "acceptedAnswer": {"@type": "Answer", "text": "No. Tu solicitud va a un solo pintor que trabaja en tu zona. No repartimos tu teléfono entre empresas."}}, {"@type": "Question", "name": "¿Es gratis pedir presupuesto?", "acceptedAnswer": {"@type": "Answer", "text": "Sí. Pedir presupuesto es gratis y sin compromiso. Solo pagas el trabajo al pintor, y solo si decides contratarlo."}}]}
 </script>
 
 <style>
@@ -438,27 +414,28 @@ section[id],div[id]{scroll-margin-top:90px}
     <div class="hero-grid">
       <div>
         <div class="eyebrow">🖌️ Valencia · Pintores</div>
-        <h1>Pintores en <em>Valencia</em> con visita y presupuesto cerrado</h1>
-        <p class="hero-sub">Cuéntanos qué hay que pintar y para cuándo. <strong>Un solo pintor de tu zona</strong> te llama, va a verlo y te da el presupuesto cerrado por escrito.</p>
+        <h1>Pintores en <em>Valencia</em> con precio claro desde el principio</h1>
+        <p class="hero-sub">Mira cuánto cuesta pintar tu piso o varias habitaciones <strong>antes de hablar con nadie</strong>. Te llama un solo pintor que trabaja en tu zona.</p>
         <div class="trust-row">
           <div class="trust-chip">📍 Valencia capital y alrededores</div>
-          <div class="trust-chip">📝 Presupuesto cerrado por escrito</div>
+          <div class="trust-chip">💰 Precio orientativo al momento</div>
           <div class="trust-chip">🛏️ Desde 2 habitaciones</div>
           <div class="trust-chip">📞 Te llama un solo pintor</div>
+          <div class="trust-chip">&#128737;&#65039; Garant&iacute;a del trabajo</div>
         </div>
         <div class="hero-ctas">
-          <a href="#presupuesto" class="btn-main" onclick="event.preventDefault();irAPresupuesto();">Pedir visita y presupuesto &rarr;</a>
+          <a href="#presupuesto" class="btn-main" onclick="event.preventDefault();irAPresupuesto();">Ver mi precio orientativo &rarr;</a>
         </div>
-        <p class="hero-note">Visita y presupuesto gratis &middot; Solo pagas si contratas al pintor</p>
+        <p class="hero-note">Gratis y sin compromiso &middot; No hace falta registrarse para ver el precio</p>
       </div>
 
       <div class="ticket-shell" id="presupuesto">
         <div class="ticket">
           <div class="ticket-head">
-            <span class="ticket-title">Pide presupuesto a un pintor</span>
+            <span class="ticket-title">Presupuesto orientativo</span>
             <span class="ticket-badge">30 seg</span>
           </div>
-          <p class="ticket-sub">Un pintor de tu zona va a verlo y te da el precio cerrado por escrito.</p>
+          <p class="ticket-sub">El precio final lo confirma el pintor al verlo. Sin compromiso y con garant&iacute;a del trabajo.</p>
 
           <p class="quiz-q">&iquest;Qu&eacute; necesitas?</p>
           <div class="opts" id="tipoOpts">
@@ -474,7 +451,7 @@ section[id],div[id]{scroll-margin-top:90px}
 
           <div class="price-box">
             <p class="price-label" id="priceLabel">Precio orientativo en Valencia</p>
-            <div class="price-big" id="priceValue">780 &euro; &ndash; 1.380 &euro;</div>
+            <div class="price-big" id="priceValue">730 &euro; &ndash; 1.300 &euro;</div>
             <p class="price-hint" id="priceHint">Incluye mano de obra y pintura plástica lisa</p>
           </div>
           <div class="ticket-color" id="ticketColor"><i></i><span></span></div>
@@ -543,7 +520,7 @@ section[id],div[id]{scroll-margin-top:90px}
     <div class="features" style="margin-top:26px">
       <div class="feat"><div class="feat-icon">&#128222;</div><h3>Un solo pintor, no cinco</h3><p>Tu solicitud va a un pintor de tu zona. No repartimos tu tel&eacute;fono entre empresas para que se peleen por llamarte.</p></div>
       <div class="feat"><div class="feat-icon">&#128176;</div><h3>Precio orientativo primero</h3><p>Ves un rango antes de hablar con nadie. El precio exacto te lo da el pintor al verlo, antes de empezar.</p></div>
-      <div class="feat"><div class="feat-icon">&#128203;</div><h3>Con acuerdo y seguro</h3><p>Los profesionales que trabajan con OficioYa firman un acuerdo y declaran seguro de responsabilidad civil en vigor.</p></div>
+      <div class="feat"><div class="feat-icon">&#128737;&#65039;</div><h3>Garant&iacute;a del trabajo</h3><p>El pintor responde de su trabajo. Los profesionales que trabajan con OficioYa firman un acuerdo y declaran seguro de responsabilidad civil en vigor.</p></div>
     </div>
   </section>
 
@@ -624,13 +601,13 @@ section[id],div[id]{scroll-margin-top:90px}
         <div class="compare-cell">Tama&ntilde;o</div>
         <div class="compare-cell">Precio orientativo</div>
       </div>
-      <div class="compare-row"><div class="compare-cell">El piso completo</div><div class="compare-cell">− de 60 m²</div><div class="compare-cell">440 &ndash; 780 &euro;</div></div>
-      <div class="compare-row"><div class="compare-cell">El piso completo</div><div class="compare-cell">60–100 m²</div><div class="compare-cell">780 &ndash; 1.380 &euro;</div></div>
-      <div class="compare-row"><div class="compare-cell">El piso completo</div><div class="compare-cell">+ de 100 m²</div><div class="compare-cell">1.380 &ndash; 2.240 &euro;</div></div>
-      <div class="compare-row"><div class="compare-cell">Habitaciones sueltas</div><div class="compare-cell">2-3 habitaciones</div><div class="compare-cell">230 &ndash; 480 &euro;</div></div>
-      <div class="compare-row"><div class="compare-cell">Habitaciones sueltas</div><div class="compare-cell">4 o más</div><div class="compare-cell">480 &ndash; 870 &euro;</div></div>
-      <div class="compare-row"><div class="compare-cell">Quitar gotelé</div><div class="compare-cell">2-3 habitaciones</div><div class="compare-cell">320 &ndash; 820 &euro;</div></div>
-      <div class="compare-row"><div class="compare-cell">Quitar gotelé</div><div class="compare-cell">4 o más</div><div class="compare-cell">680 &ndash; 1.480 &euro;</div></div>
+      <div class="compare-row"><div class="compare-cell">El piso completo</div><div class="compare-cell">− de 60 m²</div><div class="compare-cell">410 &ndash; 730 &euro;</div></div>
+      <div class="compare-row"><div class="compare-cell">El piso completo</div><div class="compare-cell">60–100 m²</div><div class="compare-cell">730 &ndash; 1.300 &euro;</div></div>
+      <div class="compare-row"><div class="compare-cell">El piso completo</div><div class="compare-cell">+ de 100 m²</div><div class="compare-cell">1.300 &ndash; 2.110 &euro;</div></div>
+      <div class="compare-row"><div class="compare-cell">Habitaciones sueltas</div><div class="compare-cell">2-3 habitaciones</div><div class="compare-cell">220 &ndash; 450 &euro;</div></div>
+      <div class="compare-row"><div class="compare-cell">Habitaciones sueltas</div><div class="compare-cell">4 o más</div><div class="compare-cell">450 &ndash; 820 &euro;</div></div>
+      <div class="compare-row"><div class="compare-cell">Quitar gotelé</div><div class="compare-cell">2-3 habitaciones</div><div class="compare-cell">300 &ndash; 770 &euro;</div></div>
+      <div class="compare-row"><div class="compare-cell">Quitar gotelé</div><div class="compare-cell">4 o más</div><div class="compare-cell">640 &ndash; 1.390 &euro;</div></div>
     </div>
     <div class="incl">
       <div class="incl-col">
@@ -706,7 +683,7 @@ section[id],div[id]{scroll-margin-top:90px}
     <p class="sec-label">Preguntas frecuentes</p>
     <h2 class="sec-h2">Lo que m&aacute;s nos preguntan</h2>
     <div class="faqs">
-      <div class="faq"><h3>¿Cuánto cuesta pintar un piso en Valencia?</h3><p>Un piso de 60 a 100 m² suele estar entre 780 € y 1.380 €; 2 o 3 habitaciones, entre 230 € y 480 €. Son rangos orientativos: el pintor confirma el precio exacto al ver la vivienda.</p></div>
+      <div class="faq"><h3>¿Cuánto cuesta pintar un piso en Valencia?</h3><p>Un piso de 60 a 100 m² suele estar entre 730 € y 1.300 €; 2 o 3 habitaciones, entre 220 € y 450 €. Son rangos orientativos: el pintor confirma el precio exacto al ver la vivienda.</p></div>
       <div class="faq"><h3>¿Pintáis habitaciones sueltas?</h3><p>Sí, a partir de 2 habitaciones: dormitorios, salón o pasillo, sin tener que pintar el piso entero.</p></div>
       <div class="faq"><h3>¿El precio de la web es el precio final?</h3><p>No, es un rango orientativo según el tipo de trabajo y el tamaño. El pintor confirma el precio exacto al verlo, siempre antes de empezar.</p></div>
       <div class="faq"><h3>¿Cuánto se tarda en pintar un piso?</h3><p>Un piso mediano en buen estado suele pintarse en 3-5 días laborables. Si hay que quitar gotelé o tratar humedades, el plazo sube.</p></div>
@@ -724,7 +701,7 @@ section[id],div[id]{scroll-margin-top:90px}
     <div class="cta-box">
       <h2>Tu presupuesto en Valencia, <em>sin compromiso</em></h2>
       <p>Precio orientativo al momento y un solo pintor de tu zona que te llama para verlo.</p>
-      <a href="#presupuesto" class="cta-btn" onclick="event.preventDefault();irAPresupuesto();">Pedir visita y presupuesto &rarr;</a>
+      <a href="#presupuesto" class="cta-btn" onclick="event.preventDefault();irAPresupuesto();">Ver mi precio orientativo &rarr;</a>
       <p class="cta-note">Gratis y sin compromiso para el cliente</p>
     </div>
   </section>
@@ -755,8 +732,8 @@ section[id],div[id]{scroll-margin-top:90px}
 </div>
 
 <div class="sticky-cta" id="stickyCta">
-  <div class="sticky-price"><span>Desde</span><b id="stickyPrice">780 &euro;</b></div>
-  <button type="button" onclick="irAPresupuesto()">Pedir visita y presupuesto</button>
+  <div class="sticky-price"><span>Desde</span><b id="stickyPrice">730 &euro;</b></div>
+  <button type="button" onclick="irAPresupuesto()">Ver mi precio orientativo</button>
 </div>
 
 <footer>
@@ -803,7 +780,7 @@ section[id],div[id]{scroll-margin-top:90px}
   /* ============================================================
      CALCULADORA · PRECIOS ORIENTATIVOS
      ============================================================ */
-  var RANGOS   = {"piso_completo": {"p1": [440, 780], "p2": [780, 1380], "p3": [1380, 2240]}, "habitaciones": {"p1": [110, 190], "p2": [230, 480], "p3": [480, 870]}, "gotele_hab": {"p1": [160, 320], "p2": [320, 820], "p3": [680, 1480]}};
+  var RANGOS   = {"piso_completo": {"p1": [410, 730], "p2": [730, 1300], "p3": [1300, 2110]}, "habitaciones": {"p1": [110, 180], "p2": [220, 450], "p3": [450, 820]}, "gotele_hab": {"p1": [150, 300], "p2": [300, 770], "p3": [640, 1390]}};
   var TAMANOS  = {"piso_completo": {"titulo": "¿De qué tamaño es el piso?", "opts": [["p1", "− de 60 m²"], ["p2", "60–100 m²"], ["p3", "+ de 100 m²"]]}, "habitaciones": {"titulo": "¿Cuántas habitaciones?", "opts": [["p2", "2-3 habitaciones"], ["p3", "4 o más"]]}, "gotele_hab": {"titulo": "¿Cuántas habitaciones?", "opts": [["p2", "2-3 habitaciones"], ["p3", "4 o más"]]}};
   var DESC_TIPO= {"piso_completo": "Pintar el piso completo", "habitaciones": "Pintar habitaciones sueltas", "gotele_hab": "Quitar gotelé, alisar y pintar habitaciones"};
   var HINTS    = {"piso_completo": "Incluye mano de obra y pintura plástica lisa", "habitaciones": "Incluye paredes, techos y rodapiés", "gotele_hab": "Quitar o tapar el gotelé, alisar y pintar"};
