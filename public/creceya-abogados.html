@@ -49,7 +49,7 @@
 html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 body{margin:0;background:var(--esp);color:var(--marfil);font:17px/1.55 "DM Sans",system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
-img{display:block;max-width:100%}
+img{display:block;max-width:100%;height:auto}
 a{color:inherit}
 em.s{font-family:var(--serif);font-style:italic;font-weight:400;letter-spacing:-.005em}
 .env{width:100%;max-width:1200px;margin:0 auto;padding-left:var(--gut);padding-right:max(20px,5vw,env(safe-area-inset-right,0px))}
@@ -68,7 +68,7 @@ em.s{font-family:var(--serif);font-style:italic;font-weight:400;letter-spacing:-
 /* Vista previa: elegir anuncio (no sale en aficioya.com) */
 .selector{display:none}
 .previa .selector{display:flex;position:sticky;top:0;z-index:30;gap:6px;align-items:center;flex-wrap:nowrap;overflow-x:auto;white-space:nowrap;padding:8px var(--gut);background:#0E0906;border-bottom:1px solid var(--linea-osc);font-size:13px;color:var(--texto-2)}
-.selector b{margin-right:4px;color:var(--marfil)}
+.selector b{flex:none;margin-right:4px;color:var(--marfil)}
 .selector button{flex:none}
 .selector button{min-height:34px;padding:4px 11px;border-radius:999px;border:1px solid var(--linea-osc);background:transparent;color:var(--texto-2);font:600 13px "DM Sans",sans-serif;cursor:pointer}
 .selector button[aria-pressed="true"]{background:var(--metal);color:var(--tinta);border-color:transparent}
@@ -84,21 +84,31 @@ em.s{font-family:var(--serif);font-style:italic;font-weight:400;letter-spacing:-
 .cabecera .boton{min-height:44px;padding:10px 18px;font-size:15px}
 
 /* Orden de secciones según el anuncio */
+/* 0 portada · 1 cifras · 2 lo que vio en el anuncio · 4 formulario · 5 ¿te suena? · 6 caso · 7 así de fácil · 8 CRM · 9 lo que hacemos · 10 planes · 11 preguntas · 12 cierre */
 main{display:flex;flex-direction:column}
 main>*{order:5}
 main>.portada{order:0}
+main>#cifras{order:1}
+main>#videos{order:1}
 .foco{display:none}
-[data-v=a1] #foco-a1,[data-v=a5] #foco-a5{display:block;order:1}
-[data-v=a2] #caso{order:1}
-[data-v=a3] #planes{order:1}
-[data-v=a4] #crm{order:1}
-[data-v=a5] #hacemos{order:2}
-main>#reservar{order:7}
-main>#preguntas{order:8}
-main>.cierre{order:9}
+[data-v=a1] #foco-a1,[data-v=a5] #foco-a5{display:block;order:2}
+main>#reservar{order:4}
+main>#suena{order:5}
+main>#caso{order:6}
+main>#facil{order:7}
+main>#crm{order:8}
+main>#hacemos{order:9}
+main>#planes{order:10}
+main>#preguntas{order:11}
+main>.cierre{order:12}
+[data-v=a2] main>#caso{order:2}
+[data-v=a3] main>#planes{order:2}
+[data-v=a4] main>#crm{order:2}
+[data-v=a5] main>#hacemos{order:3}
 
 /* Portada */
-.portada{position:relative;overflow:hidden;padding:112px 0 64px;background:var(--esp)}
+.portada{position:relative;overflow:hidden;padding:96px 0 48px;background:var(--esp)}
+@media (max-width:959px){.heroe{gap:28px}.portada .bajada{font-size:17px;margin-top:16px}.acciones{margin-top:22px}.sellos{margin-top:18px}.etiqueta-foto{right:10px;bottom:10px;padding:8px 12px;border-radius:12px}.etiqueta-foto b{font-size:18px}.sello-caso{left:8px;top:-14px;padding:8px 12px;border-radius:12px}.sello-caso b{font-size:17px}.mini-planes .mp{padding:16px 14px}.mini-planes .mp h3{font-size:30px}}
 .portada::before{content:"";position:absolute;inset:0;background:url("cy-abogados/despacho-fondo.webp") center 30%/cover no-repeat;opacity:.38}
 .portada::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(26,17,11,.55) 0%,rgba(26,17,11,.88) 45%,var(--esp) 100%)}
 .heroe{display:none;position:relative;z-index:1;gap:40px}
@@ -112,8 +122,9 @@ main>.cierre{order:9}
 .acciones{display:flex;flex-wrap:wrap;align-items:center;gap:14px 22px;margin-top:30px}
 .sellos{display:flex;flex-wrap:wrap;gap:10px 18px;margin:26px 0 0;padding:0;list-style:none;font-size:15px;font-weight:600;color:var(--plata-clara)}
 .sellos li{display:flex;align-items:center;gap:8px}
-.marco{position:relative;border-radius:26px;overflow:hidden;border:1.5px solid rgba(201,206,214,.5);box-shadow:0 34px 70px rgba(0,0,0,.55);background:var(--cafe)}
-.marco img{width:100%;aspect-ratio:4/3;object-fit:cover}
+.marco{position:relative;width:100%;max-width:340px;border-radius:22px;overflow:hidden;border:1.5px solid rgba(201,206,214,.5);box-shadow:0 34px 70px rgba(0,0,0,.55);background:var(--cafe)}
+.marco img{width:100%;height:auto;aspect-ratio:2/1;object-fit:cover}
+@media (min-width:960px){.marco{max-width:460px;margin-left:auto}}
 .etiqueta-foto{position:absolute;right:16px;bottom:16px;padding:12px 18px;border-radius:16px;background:rgba(26,17,11,.9);border:1.5px solid var(--plata);box-shadow:0 14px 30px rgba(0,0,0,.45)}
 .etiqueta-foto small{display:block;font-size:13px;font-weight:600;color:#BFC4CB}
 .etiqueta-foto b{display:block;font-size:24px;line-height:1.05}
@@ -253,7 +264,11 @@ main>.cierre{order:9}
 
 /* Reservar: la agenda */
 .reservar{background:radial-gradient(ellipse 80% 60% at 30% 20%,#4A2F1F 0%,#2A1B12 50%,var(--esp) 100%)}
-.reservar-grid{display:grid;gap:36px;align-items:start}
+.reservar-grid{display:grid;gap:28px;align-items:start;grid-template-areas:"intro" "form" "mas"}
+.r-intro{grid-area:intro}.r-mas{grid-area:mas}.reservar .libro{grid-area:form}
+.reservar .veremos{margin-top:0}
+#formulario{scroll-margin-top:16px}
+.previa #formulario{scroll-margin-top:64px}
 .veremos{display:grid;gap:12px;margin:26px 0 0;padding:0;list-style:none}
 .veremos li{display:flex;gap:12px;align-items:flex-start;color:var(--texto-2)}
 .veremos li b{color:var(--marfil)}
@@ -262,7 +277,7 @@ main>.cierre{order:9}
 .persona .inicial{flex:none;width:52px;height:52px;display:grid;place-items:center;border-radius:50%;background:var(--metal);color:var(--tinta);font-weight:900;font-size:22px}
 .persona p{margin:0;color:var(--texto-2);font-size:16px}
 .persona b{color:var(--marfil)}
-@media (min-width:960px){.reservar-grid{grid-template-columns:.85fr 1.15fr;gap:60px}}
+@media (min-width:960px){.reservar-grid{grid-template-columns:.85fr 1.15fr;grid-template-areas:"intro form" "mas form";grid-template-rows:auto 1fr;column-gap:60px;row-gap:26px}}
 
 .libro{position:relative;z-index:0;padding:14px;border-radius:24px;background:linear-gradient(155deg,#5a3a26 0%,#3a2518 45%,#22150d 100%);box-shadow:0 44px 90px rgba(0,0,0,.6),0 2px 0 rgba(255,255,255,.06) inset}
 .libro::before{content:"";position:absolute;inset:7px;border:1.5px dashed rgba(214,180,150,.42);border-radius:18px;pointer-events:none}
@@ -329,6 +344,99 @@ main>.cierre{order:9}
 .hecho .anadir{display:flex;justify-content:center;flex-wrap:wrap;gap:10px;margin-top:18px}
 .hecho .anadir a{display:inline-flex;align-items:center;min-height:44px;padding:8px 16px;border-radius:999px;border:1.5px solid var(--tinta);color:var(--tinta);font-weight:700;font-size:15px;text-decoration:none}
 .nota-previa{margin:14px 0 0;font-size:13px;color:var(--tinta-2)}
+.via-nota{margin:14px 0 0;max-width:520px;font-size:15px;color:var(--texto-2)}
+.via-nota b{color:var(--plata-clara);font-weight:700}
+
+
+/* Las preguntas */
+.progreso{height:5px;margin:6px 0 20px;border-radius:5px;background:rgba(35,22,14,.12);overflow:hidden}
+.progreso i{display:block;height:100%;width:16.66%;border-radius:5px;background:var(--tinta);transition:width .25s}
+.pregunta h3{margin:0 0 6px;font-size:25px;line-height:1.15;letter-spacing:-.02em}
+.pregunta .ayuda{margin:0 0 16px;font-size:15px;color:var(--tinta-2)}
+.ops{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;margin-top:14px}
+.ops.una{grid-template-columns:minmax(0,1fr)}
+.op{display:flex;justify-content:space-between;align-items:center;gap:10px;min-height:56px;padding:12px 14px;border-radius:12px;border:1.5px solid rgba(35,22,14,.2);background:#fff;color:var(--tinta);font:600 16px/1.25 "DM Sans",sans-serif;text-align:left;cursor:pointer}
+.op::after{content:"";flex:none;width:18px;height:18px;border-radius:50%;border:1.5px solid rgba(35,22,14,.35)}
+.op:hover{border-color:var(--tinta)}
+.op[aria-pressed="true"]{border-color:var(--tinta);background:var(--tinta);color:var(--plata-clara)}
+.op[aria-pressed="true"]::after{border-color:var(--plata-clara);background:radial-gradient(circle,var(--plata-clara) 38%,transparent 44%)}
+.op small{display:block;font-weight:500;font-size:13.5px;opacity:.75}
+.ops:not(.una) .op{padding:12px;font-size:15.5px}
+.ops:not(.una) .op::after{display:none}
+.ops.franjas .op{justify-content:center;font-variant-numeric:tabular-nums}
+.ops.franjas .op::after{display:none}
+.ops.franjas .op.ancha{grid-column:1/-1}
+.otra-via{display:block;width:100%;margin-top:14px;padding:12px 14px;border-radius:12px;border:1.5px dashed rgba(35,22,14,.3);background:transparent;color:var(--tinta);font:700 15px "DM Sans",sans-serif;cursor:pointer}
+
+/* Cifras */
+.cifras{padding:30px 0;background:#0F0A06;border-top:1px solid var(--linea-osc);border-bottom:1px solid var(--linea-osc)}
+.cifras ul{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 16px;margin:0;padding:0;list-style:none}
+.cifras li{display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center}
+.cifras b{font-size:clamp(30px,5vw,46px);line-height:1;font-weight:900;letter-spacing:-.045em;background:var(--metal);-webkit-background-clip:text;background-clip:text;color:transparent}
+.cifras span{max-width:200px;font-size:14.5px;line-height:1.35;color:var(--texto-2)}
+@media (min-width:860px){.cifras ul{grid-template-columns:repeat(4,minmax(0,1fr))}.cifras li+li{border-left:1px solid var(--linea-osc)}}
+
+/* Muro de vídeos */
+.muro-sec{position:relative;overflow:hidden;padding:64px 0 52px;background:radial-gradient(ellipse 80% 70% at 50% 45%,#3A2518 0%,var(--esp) 72%)}
+.muro-cab{display:flex;justify-content:space-between;align-items:flex-end;gap:20px}
+.muro-flechas{display:none;gap:8px}
+.muro-btn{width:46px;height:46px;display:grid;place-items:center;border-radius:50%;border:1.5px solid var(--plata);background:transparent;color:var(--plata-clara);cursor:pointer}
+@media (min-width:760px){.muro-flechas{display:flex}}
+.muro{display:flex;overflow-x:auto;scroll-snap-type:x proximity;padding:46px max(var(--gut),calc(50% - 107px)) 56px;scrollbar-width:none;perspective:1100px;perspective-origin:50% 40%}
+.muro::-webkit-scrollbar{display:none}
+.muro:focus-visible{outline-offset:-6px}
+.reel{position:relative;flex:none;width:clamp(160px,46vw,214px);margin:0 -30px 0 0;scroll-snap-align:center;border-radius:20px;overflow:hidden;border:2px solid rgba(233,235,238,.85);background:#0B0704;box-shadow:0 34px 60px rgba(0,0,0,.7),0 0 0 1px rgba(0,0,0,.4);transform-origin:50% 60%;will-change:transform}
+.reel::after{content:"";position:absolute;inset:0;background:#0B0704;opacity:var(--sombra,0);pointer-events:none;border-radius:inherit}
+.reel:last-child{margin-right:0}
+.reel img{width:100%;aspect-ratio:3/4;object-fit:cover}
+.reel .vistas{position:absolute;left:10px;bottom:10px;display:inline-flex;align-items:center;gap:6px;padding:6px 11px;border-radius:999px;background:rgba(11,7,4,.72);color:#fff;font-size:15px;font-weight:800;letter-spacing:-.01em;-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
+.reel.destacado{display:flex;align-items:flex-end;aspect-ratio:3/4;padding:18px 16px;background:var(--metal);color:var(--tinta);border-color:#fff}
+.reel.destacado figcaption{display:flex;flex-direction:column;gap:6px}
+.reel.destacado small{font-size:13px;font-weight:700;color:#3B2A1F}
+.reel.destacado b{font-size:clamp(40px,11vw,54px);line-height:.95;font-weight:900;letter-spacing:-.05em}
+.reel.destacado span{font-size:14.5px;line-height:1.3;font-weight:600}
+.muro-pie{margin:0;max-width:640px;color:var(--texto-2);font-size:16px}
+
+
+/* ¿Te suena? */
+.suena-lista{display:grid;gap:14px;margin:36px 0 0;padding:0;list-style:none}
+.suena-lista li{display:flex;gap:14px;align-items:flex-start;padding:22px;border-radius:20px;background:#fff;border:1px solid var(--linea-cl);box-shadow:0 18px 40px rgba(35,22,14,.07);font-size:19px;line-height:1.3;font-weight:700;letter-spacing:-.015em}
+.suena-lista li small{display:block;margin-top:6px;font-size:15.5px;font-weight:500;letter-spacing:0;color:var(--tinta-2)}
+.suena-lista .x{flex:none;width:34px;height:34px;display:grid;place-items:center;border-radius:50%;background:var(--tinta);color:var(--plata-clara)}
+@media (min-width:820px){.suena-lista{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* Así de fácil */
+.secuencia.cuatro li.ultimo{background:var(--tinta);color:var(--marfil);border-color:var(--tinta)}
+.secuencia.cuatro li.ultimo::before{background:var(--metal);color:var(--tinta)}
+.secuencia.cuatro li.ultimo p{color:var(--texto-2)}
+@media (min-width:820px){.secuencia.cuatro{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (min-width:1100px){.secuencia.cuatro{grid-template-columns:repeat(4,minmax(0,1fr))}}
+
+/* Tarjeta del caso */
+.tarjeta-caso{margin-top:40px;padding:26px 22px;border-radius:28px;background:linear-gradient(180deg,#24170F 0%,#150E09 100%);border:1.5px solid rgba(201,206,214,.32);box-shadow:0 40px 80px rgba(0,0,0,.5)}
+.tc-cab{display:flex;gap:14px;align-items:center;padding-bottom:20px;border-bottom:1px solid var(--linea-osc)}
+.tc-logo{flex:none;width:52px;height:52px;display:grid;place-items:center;border-radius:50%;background:var(--metal);color:var(--tinta);font-weight:900;font-size:17px;letter-spacing:-.03em}
+.tc-cab b{display:block;font-size:19px;letter-spacing:-.01em}
+.tc-cab small{display:block;font-size:14px;color:var(--texto-2)}
+.tc-titular{margin:24px 0 0;text-align:center;font-size:clamp(26px,4.2vw,40px);line-height:1.08;font-weight:800;letter-spacing:-.035em}
+.tc-titular em.s{color:var(--plata)}
+.tc-datos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:20px 0 0;padding:0 0 24px;list-style:none;border-bottom:1px solid var(--linea-osc)}
+.tc-datos li{display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center}
+.tc-datos b{font-size:clamp(26px,4.4vw,40px);line-height:1;font-weight:900;letter-spacing:-.04em;color:var(--plata-clara)}
+.tc-datos span{font-size:13.5px;line-height:1.3;color:var(--texto-2)}
+.tc-cuerpo{display:grid;gap:22px;margin-top:24px;align-items:center}
+.tc-moviles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-items:start}
+.tc-movil{width:100%;max-width:300px;margin:0 auto}
+.tc-pantalla{padding:8px;border-radius:30px;background:#0B0704;border:1.5px solid rgba(201,206,214,.45);box-shadow:0 30px 60px rgba(0,0,0,.5)}
+.tc-perfil{display:flex;justify-content:space-between;align-items:baseline;gap:6px;padding:10px 8px 8px}
+@media (max-width:520px){.tc-perfil small{display:none}.tc-pantalla{padding:5px;border-radius:22px}.tc-pantalla img{border-radius:0 0 17px 17px}}
+.tc-perfil b{font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tc-perfil small{display:none}
+.tc-pantalla img{width:100%;height:auto;aspect-ratio:600/954;object-fit:cover;object-position:top;border-radius:0 0 22px 22px}
+.tc-movil figcaption{margin-top:12px;text-align:center;font-size:14px;color:var(--texto-2)}
+.tc-como{margin:22px 0 0;color:var(--texto-2)}
+.tc-como b{color:var(--marfil)}
+@media (min-width:960px){.tarjeta-caso{padding:32px 40px}.tc-cuerpo{grid-template-columns:minmax(0,420px) minmax(0,1fr);gap:32px}.tc-moviles{gap:16px}}
 
 /* Preguntas */
 .lista{margin-top:30px;border-top:1px solid var(--linea-cl)}
@@ -373,10 +481,49 @@ footer a,.pie-cookies{min-height:44px;display:inline-flex;align-items:center}
 .cfg-caja .fila{display:flex;gap:8px;margin-top:14px}
 .cfg-caja .fila button{flex:1}
 @media (max-width:420px){.hoja{padding:20px 14px}.dia{min-height:46px;font-size:23px}.franja{grid-template-columns:1fr}.franja>span{padding-top:0}.mes h3{font-size:32px}.mini-planes{grid-template-columns:1fr}}
+/* Móvil: menos aire, menos scroll */
+@media (max-width:600px){
+  .bloque{padding:52px 0}
+  .titulo{font-size:30px}
+  .bloque .bajada{font-size:16.5px;margin-top:12px}
+  .muro-sec{padding:40px 0 26px}
+  .muro{padding:22px max(var(--gut),calc(50% - 76px)) 30px}
+  .reel{width:152px;margin-right:-22px;border-radius:16px}
+  .reel .vistas{left:8px;bottom:8px;padding:4px 9px;font-size:13.5px}
+  .reel.destacado{padding:14px 12px}
+  .reel.destacado b{font-size:38px}
+  .reel.destacado span{font-size:13px}
+  .muro-pie{font-size:14.5px}
+  .tarjeta-caso{margin-top:24px;padding:18px 14px;border-radius:22px}
+  .tc-cab{padding-bottom:14px}
+  .tc-datos{margin-top:14px;padding-bottom:16px}
+  .tc-datos b{font-size:26px}
+  .tc-cuerpo{margin-top:16px;gap:16px}
+  .tc-moviles{max-width:330px;margin:0 auto;gap:10px}
+  .tc-movil figcaption{margin-top:6px;font-size:13px}
+  .tc-como{margin-top:16px;font-size:15.5px}
+  .suena-lista{margin-top:24px;gap:10px}
+  .suena-lista li{padding:16px;font-size:17px;border-radius:16px}
+  .suena-lista li small{font-size:14.5px;margin-top:4px}
+  .secuencia{margin-top:26px;gap:10px}
+  .secuencia li{padding:18px;border-radius:18px}
+  .secuencia li::before{width:34px;height:34px}
+  .cifras{padding:22px 0}
+  .cifras ul{gap:18px 12px}
+  .cifras span{font-size:13.5px}
+  .bento{margin-top:26px;gap:12px}
+  .pieza{padding:18px}
+  .planes{margin-top:26px}
+  .plan{padding:24px 20px}
+  .plan h3{font-size:42px}
+  .reservar-grid{gap:20px}
+  .remate{margin-top:22px}
+  .cierre{padding:64px 0}
+}
 </style>
 </head>
 <body>
-<a class="salta" href="#reservar">Ir a reservar</a>
+<a class="salta" href="#formulario">Ir al formulario</a>
 
 <div class="selector" role="group" aria-label="Vista previa: qué anuncio ha visto">
   <b>Vista previa · anuncio:</b>
@@ -390,7 +537,7 @@ footer a,.pie-cookies{min-height:44px;display:inline-flex;align-items:center}
 <header class="cabecera">
   <div class="env">
     <a class="marca" href="#arriba" aria-label="CreceYa by OficioYa"><b>Crece<i>Ya</i></b><small>by <i>Oficio<u>Ya</u></i></small></a>
-    <a class="boton" href="#reservar" data-ir>Reservar videollamada</a>
+    <a class="boton" href="#formulario" data-ir>Que me llamen</a>
   </div>
 </header>
 
@@ -403,7 +550,8 @@ footer a,.pie-cookies{min-height:44px;display:inline-flex;align-items:center}
         <span class="pastilla">Para despachos y abogados de <em class="s">Sevilla</em></span>
         <h1>Antes de llamarte, te buscan en <em class="s">Instagram.</em></h1>
         <p class="bajada">Si el perfil de tu despacho lleva meses parado, esa consulta se va a otro. Llevamos tus redes: grabamos en tu despacho, editamos, publicamos y te mandamos un informe con los datos.</p>
-        <div class="acciones"><a class="boton cta-portada" href="#reservar" data-ir>Reservar videollamada <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg></a><a class="enlace" href="#caso">Ver un caso real</a></div>
+        <div class="acciones"><a class="boton cta-portada" href="#formulario" data-ir>Quiero que me llaméis <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg></a><a class="enlace" href="#caso">Ver un caso real</a></div>
+        <p class="via-nota"><b>Te llamamos y vemos en qué punto te encuentras.</b> Tres preguntas rápidas, gratis y sin compromiso.</p>
         <ul class="sellos"><li>✓ Sin permanencia</li><li>✓ Grabación en tu despacho</li><li>✓ Garantía de 30 consultas (plan Completo)</li></ul>
       </div>
       <div class="visual">
@@ -417,7 +565,8 @@ footer a,.pie-cookies{min-height:44px;display:inline-flex;align-items:center}
         <span class="pastilla">Resultado real de un <em class="s">cliente</em></span>
         <h1><span class="cifra-h">+60</span>reuniones al mes con potenciales clientes. Desde el <em class="s">primer mes.</em></h1>
         <p class="bajada">Llevando las redes de un cliente del sector legal, con abogados de distintas especialidades. Ahora hacemos lo mismo con despachos y abogados de Sevilla.</p>
-        <div class="acciones"><a class="boton cta-portada" href="#reservar" data-ir>Quiero lo mismo para mi despacho</a><a class="enlace" href="#caso">Cómo lo hicimos</a></div>
+        <div class="acciones"><a class="boton cta-portada" href="#formulario" data-ir>Quiero lo mismo para mi despacho</a><a class="enlace" href="#caso">Cómo lo hicimos</a></div>
+        <p class="via-nota"><b>Te llamamos y vemos en qué punto te encuentras.</b> Tres preguntas rápidas, gratis y sin compromiso.</p>
       </div>
       <figure class="visual" style="margin:0">
         <div class="ventana"><div class="dentro"><div class="barra" aria-hidden="true"><i></i><i></i><i></i><span>Agenda · noviembre de 2026</span></div><img src="cy-abogados/agenda-noviembre.webp" width="1466" height="886" alt="Calendario de noviembre con varias videollamadas con potenciales clientes casi todos los días laborables"></div></div>
@@ -430,11 +579,12 @@ footer a,.pie-cookies{min-height:44px;display:inline-flex;align-items:center}
         <span class="pastilla">Para despachos y abogados de <em class="s">Sevilla</em></span>
         <h1>Dos planes. Un objetivo: más <em class="s">consultas.</em></h1>
         <p class="bajada">En los dos grabamos en tu despacho, editamos, publicamos y contestamos por ti. El Completo suma el doble de contenido, un CRM para tus consultas y la garantía de 30 consultas en 60 días. Sin permanencia.</p>
-        <div class="acciones"><a class="boton cta-portada" href="#reservar" data-ir>Ver cuál me encaja</a><a class="enlace" href="#planes">Comparar los planes</a></div>
+        <div class="acciones"><a class="boton cta-portada" href="#formulario" data-ir>Ver cuál me encaja</a><a class="enlace" href="#planes">Comparar los planes</a></div>
+        <p class="via-nota"><b>Te llamamos y vemos en qué punto te encuentras.</b> Tres preguntas rápidas, gratis y sin compromiso.</p>
       </div>
       <div class="visual mini-planes">
-        <div class="mp"><h3>Presencia</h3><div class="p">290 € <span>+ IVA/mes</span></div><ul><li>8 reels al mes</li><li>1 carrusel y 8 historias</li><li>Grabación y edición</li><li>Informe mensual</li><li class="no">Sin CRM</li></ul></div>
-        <div class="mp top"><h3>Completo</h3><div class="p">450 € <span>+ IVA/mes</span></div><ul><li>15 reels al mes</li><li>2 carruseles y 15 historias</li><li>Grabación y edición</li><li>Informe semanal</li><li><b>CRM de consultas</b></li><li><b>30 consultas o mes gratis</b></li></ul></div>
+        <div class="mp"><h3>Presencia</h3><ul><li>8 reels al mes</li><li>1 carrusel y 8 historias</li><li>Grabación y edición</li><li>Informe mensual</li><li class="no">Sin CRM</li></ul></div>
+        <div class="mp top"><h3>Completo</h3><ul><li>15 reels al mes</li><li>2 carruseles y 15 historias</li><li>Grabación y edición</li><li>Informe semanal</li><li><b>CRM de consultas</b></li><li><b>30 consultas o mes gratis</b></li></ul></div>
       </div>
     </div>
     <!-- A4 · CRM -->
@@ -443,7 +593,8 @@ footer a,.pie-cookies{min-height:44px;display:inline-flex;align-items:center}
         <span class="pastilla">Para despachos y abogados de <em class="s">Sevilla</em></span>
         <h1>Sabrás qué consulta acaba siendo <em class="s">cliente.</em></h1>
         <p class="bajada">¿Cuántas consultas te llegaron este mes? ¿Cuántas acabaron firmando? Con el plan Completo, cada consulta entra en tu CRM y cada semana ves los datos de ventas. Las redes las llevamos nosotros.</p>
-        <div class="acciones"><a class="boton cta-portada" href="#reservar" data-ir>Reservar videollamada</a><a class="enlace" href="#crm">Cómo funciona</a></div>
+        <div class="acciones"><a class="boton cta-portada" href="#formulario" data-ir>Quiero que me llaméis</a><a class="enlace" href="#crm">Cómo funciona</a></div>
+        <p class="via-nota"><b>Te llamamos y vemos en qué punto te encuentras.</b> Tres preguntas rápidas, gratis y sin compromiso.</p>
       </div>
       <div class="visual">
         <div class="ventana panel" role="img" aria-label="Vista de ejemplo de un CRM de consultas con columnas Nueva, Reunión y Cliente">
@@ -465,13 +616,66 @@ footer a,.pie-cookies{min-height:44px;display:inline-flex;align-items:center}
         <span class="pastilla">Si las redes las llevas <em class="s">tú</em></span>
         <h1>Entre juicio y juicio no da tiempo a <em class="s">grabar.</em></h1>
         <p class="bajada">Lo hacemos nosotros: grabamos en tu despacho, editamos, publicamos y respondemos comentarios y mensajes. Tú, a lo tuyo.</p>
-        <div class="acciones"><a class="boton cta-portada" href="#reservar" data-ir>Reservar videollamada</a><a class="enlace" href="#foco-a5">Qué tendrías que hacer tú</a></div>
+        <div class="acciones"><a class="boton cta-portada" href="#formulario" data-ir>Quiero que me llaméis</a><a class="enlace" href="#foco-a5">Qué tendrías que hacer tú</a></div>
+        <p class="via-nota"><b>Te llamamos y vemos en qué punto te encuentras.</b> Tres preguntas rápidas, gratis y sin compromiso.</p>
         <ul class="sellos"><li>✓ Una mañana al mes</li><li>✓ Sin permanencia</li></ul>
       </div>
       <div class="visual">
         <div class="marco"><img src="cy-abogados/reloj.webp" width="1400" height="700" alt="Reloj de bolsillo de plata con cadena sobre un escritorio de cuero, junto a un expediente y una pluma"></div>
         <a class="sello-caso" href="#caso"><b>+60 reuniones/mes</b><small>Caso real de un cliente</small></a>
       </div>
+    </div>
+  </section>
+
+  <!-- ═════════ Cifras ═════════ -->
+  <section class="cifras" id="cifras" aria-label="Resultados de un cliente">
+    <div class="env">
+      <ul>
+        <li><b>+60</b><span>reuniones al mes con potenciales clientes, desde el primer mes</span></li>
+        <li><b>+2,6 M</b><span>de visualizaciones en 12 vídeos de un cliente</span></li>
+        <li><b>928 mil</b><span>visualizaciones en un solo vídeo</span></li>
+        <li><b>30</b><span>consultas en 60 días o el mes siguiente gratis (plan Completo)</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ═════════ Muro de vídeos ═════════ -->
+  <section class="muro-sec" id="videos" aria-labelledby="t-videos">
+    <div class="env muro-cab">
+      <div><p class="antetitulo">Vídeos de un cliente · Expediente 360</p>
+      <h2 class="titulo" id="t-videos">Más de 2,6 millones de <em class="s">visualizaciones.</em></h2></div>
+      <div class="muro-flechas"><button type="button" class="muro-btn" data-muro="-1" aria-label="Vídeos anteriores"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button><button type="button" class="muro-btn" data-muro="1" aria-label="Más vídeos"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button></div>
+    </div>
+    <div class="muro" id="muro" role="list" tabindex="0" aria-label="Vídeos de Expediente 360 con sus visualizaciones"><figure class="reel destacado" role="listitem"><figcaption><small>Su vídeo más visto</small><b>928 mil</b><span>visualizaciones con un solo vídeo</span></figcaption></figure><figure class="reel" role="listitem"><img src="cy-abogados/e360-video-1.webp" width="480" height="640" loading="lazy" alt="Vídeo «Mañana tienes que ingresar en prisión» de Expediente 360"><figcaption class="vistas"><svg width="12" height="12" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12-7.5z" fill="currentColor"/></svg>928 mil</figcaption></figure><figure class="reel" role="listitem"><img src="cy-abogados/e360-video-2.webp" width="480" height="640" loading="lazy" alt="Vídeo «10 días para ingresar en prisión» de Expediente 360"><figcaption class="vistas"><svg width="12" height="12" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12-7.5z" fill="currentColor"/></svg>397,2 mil</figcaption></figure><figure class="reel" role="listitem"><img src="cy-abogados/e360-video-3.webp" width="480" height="640" loading="lazy" alt="Vídeo «Si mañana entras en prisión» de Expediente 360"><figcaption class="vistas"><svg width="12" height="12" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12-7.5z" fill="currentColor"/></svg>252,1 mil</figcaption></figure><figure class="reel" role="listitem"><img src="cy-abogados/e360-video-4.webp" width="480" height="640" loading="lazy" alt="Vídeo «Hoy entras en prisión» de Expediente 360"><figcaption class="vistas"><svg width="12" height="12" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12-7.5z" fill="currentColor"/></svg>229,4 mil</figcaption></figure><figure class="reel" role="listitem"><img src="cy-abogados/e360-video-5.webp" width="480" height="640" loading="lazy" alt="Vídeo «Una multa impagada puede llevar a prisión» de Expediente 360"><figcaption class="vistas"><svg width="12" height="12" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12-7.5z" fill="currentColor"/></svg>157,8 mil</figcaption></figure><figure class="reel" role="listitem"><img src="cy-abogados/e360-video-6.webp" width="480" height="640" loading="lazy" alt="Vídeo «Cárcel o no cárcel: no pagar tus deudas» de Expediente 360"><figcaption class="vistas"><svg width="12" height="12" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12-7.5z" fill="currentColor"/></svg>146,1 mil</figcaption></figure><figure class="reel" role="listitem"><img src="cy-abogados/e360-video-7.webp" width="480" height="640" loading="lazy" alt="Vídeo «Lo que casi nadie sabe de la cárcel» de Expediente 360"><figcaption class="vistas"><svg width="12" height="12" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12-7.5z" fill="currentColor"/></svg>128,2 mil</figcaption></figure><figure class="reel" role="listitem"><img src="cy-abogados/e360-video-8.webp" width="480" height="640" loading="lazy" alt="Vídeo «Un solo puñetazo» de Expediente 360"><figcaption class="vistas"><svg width="12" height="12" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12-7.5z" fill="currentColor"/></svg>122,6 mil</figcaption></figure><figure class="reel" role="listitem"><img src="cy-abogados/e360-video-9.webp" width="480" height="640" loading="lazy" alt="Vídeo «La libertad condicional» de Expediente 360"><figcaption class="vistas"><svg width="12" height="12" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12-7.5z" fill="currentColor"/></svg>110,8 mil</figcaption></figure><figure class="reel" role="listitem"><img src="cy-abogados/e360-video-10.webp" width="480" height="640" loading="lazy" alt="Vídeo «Si es tu primera condena y no pasa de tres años» de Expediente 360"><figcaption class="vistas"><svg width="12" height="12" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12-7.5z" fill="currentColor"/></svg>102 mil</figcaption></figure></div>
+    <div class="env"><p class="muro-pie">Sus 10 vídeos más vistos en TikTok, con las visualizaciones de cada uno. Lo mismo que haremos con tu especialidad.</p></div>
+  </section>
+
+  <!-- ═════════ ¿Te suena? ═════════ -->
+  <section class="bloque claro" id="suena" aria-labelledby="t-suena">
+    <div class="env">
+      <p class="antetitulo">Lo que nos cuentan los abogados</p>
+      <h2 class="titulo" id="t-suena">¿Te <em class="s">suena?</em></h2>
+      <ul class="suena-lista">
+        <li><span class="x" aria-hidden="true">✕</span><span>Te recomiendan, te buscan en Instagram y ven un perfil parado.<small>Y esa consulta acaba en el despacho que sí publica.</small></span></li>
+        <li><span class="x" aria-hidden="true">✕</span><span>Entre juicio y juicio no hay tiempo para grabar.<small>Las redes quedan para «cuando pueda», y ese momento no llega.</small></span></li>
+        <li><span class="x" aria-hidden="true">✕</span><span>Publicas de vez en cuando y no te escribe nadie.<small>Sin un plan, el contenido no se convierte en consultas.</small></span></li>
+        <li><span class="x" aria-hidden="true">✕</span><span>No sabes cuántas consultas te llegan ni cuántas firmas.<small>Sin datos no se puede mejorar nada.</small></span></li>
+      </ul>
+      <div class="acciones"><a class="boton oscuro" href="#formulario" data-ir>Quiero que me llaméis</a></div>
+    </div>
+  </section>
+
+  <!-- ═════════ Así de fácil ═════════ -->
+  <section class="bloque claro" id="facil" aria-labelledby="t-facil">
+    <div class="env">
+      <p class="antetitulo">Así de fácil</p>
+      <h2 class="titulo" id="t-facil">De una llamada a tu plan, <em class="s">sin rodeos.</em></h2>
+      <ol class="secuencia cuatro">
+        <li><h3>Respondes 3 preguntas</h3><p>Tu especialidad, si trabajas solo o con más abogados y quién lleva hoy tus redes. Un minuto.</p></li>
+        <li><h3>Te llamamos</h3><p>Vemos en qué punto te encuentras y cómo te llegan hoy los clientes.</p></li>
+        <li><h3>Te mando tu plan</h3><p>Qué cambiar en tu perfil, qué vídeos grabar y qué plan te encaja, con el precio cerrado.</p></li>
+        <li class="ultimo"><h3>Si te encaja, me encargo de todo</h3><p>Grabo en tu despacho, edito, publico y respondo. Y cada mes ves los números.</p></li>
+      </ol>
     </div>
   </section>
 
@@ -512,20 +716,25 @@ footer a,.pie-cookies{min-height:44px;display:inline-flex;align-items:center}
   <!-- ═════════ Caso real ═════════ -->
   <section class="bloque caso" id="caso" aria-labelledby="t-caso">
     <div class="env">
-      <p class="antetitulo">Caso real · Expediente 360</p>
-      <h2 class="titulo" id="t-caso"><span class="cifra">+60</span>reuniones al mes con potenciales clientes. <em class="s">Desde el primer mes.</em></h2>
-      <p class="bajada">Llevamos las redes de Expediente 360, que trabaja con abogados de distintas especialidades: vídeos que explican su especialidad con claridad, cada comentario y mensaje atendido y un sistema para no perder ninguna consulta.</p>
-      <div class="caso-grid">
-        <ul class="antes-hoy">
-          <li><small>ANTES</small><b>1 cliente</b><span>cada tres meses</span></li>
-          <li class="hoy"><small>HOY</small><b>+60 reuniones</b><span>al mes con potenciales clientes</span></li>
+      <p class="antetitulo">Caso real</p>
+      <h2 class="titulo" id="t-caso">De 1 cliente cada tres meses a <em class="s">+60 reuniones al mes.</em></h2>
+      <article class="tarjeta-caso">
+        <header class="tc-cab"><span class="tc-logo" aria-hidden="true">E360</span><div><b>Expediente 360</b><small>Derecho penitenciario · abogados de varias especialidades</small></div></header>
+        <ul class="tc-datos">
+          <li><b>+60</b><span>reuniones al mes</span></li>
+          <li><b>+2,6 M</b><span>visualizaciones en 12 vídeos</span></li>
+          <li><b>10 de 12</b><span>vídeos por encima de 100 mil</span></li>
         </ul>
-        <figure style="margin:0">
-          <div class="ventana"><div class="dentro"><div class="barra" aria-hidden="true"><i></i><i></i><i></i><span>Agenda · noviembre de 2026</span></div><img src="cy-abogados/agenda-noviembre.webp" width="1466" height="886" loading="lazy" alt="Calendario de noviembre de 2026 con varias videollamadas casi todos los días laborables"></div></div>
-          <figcaption class="pie-foto">Su agenda de noviembre: videollamadas con potenciales clientes.</figcaption>
-        </figure>
-      </div>
-      <div class="acciones"><a class="boton" href="#reservar" data-ir>Quiero lo mismo para mi despacho</a></div>
+        <div class="tc-cuerpo">
+          <div class="tc-moviles"><figure class="tc-movil"><div class="tc-pantalla"><div class="tc-perfil"><b>Expediente360 | Abogado</b><small>TikTok</small></div><img src="cy-abogados/tiktok-expediente360.webp" width="600" height="954" loading="lazy" alt="Perfil de TikTok de Expediente 360 con 12 vídeos: 928 mil, 397 mil, 252 mil, 229 mil, 128 mil, 123 mil, 111 mil, 146 mil, 158 mil, 102 mil, 46 mil y 67 mil visualizaciones"></div><figcaption>TikTok</figcaption></figure><figure class="tc-movil"><div class="tc-pantalla"><div class="tc-perfil"><b>@expediente360.abogado</b><small>Instagram</small></div><img src="cy-abogados/instagram-expediente360.webp" width="600" height="1052" loading="lazy" alt="Reels de Instagram de Expediente 360 con 24,3 mil, 51,2 mil, 7.716, 3.348, 5.053, 5.796, 6.539, 4.048 y 15 mil reproducciones"></div><figcaption>Instagram</figcaption></figure></div>
+          <figure style="margin:0">
+            <div class="ventana"><div class="dentro"><div class="barra" aria-hidden="true"><i></i><i></i><i></i><span>Agenda · noviembre de 2026</span></div><img src="cy-abogados/agenda-noviembre.webp" width="1466" height="886" loading="lazy" alt="Calendario de noviembre de 2026 con varias videollamadas casi todos los días laborables"></div></div>
+            <figcaption class="pie-foto">Su agenda de noviembre: videollamadas con potenciales clientes.</figcaption>
+          </figure>
+        </div>
+        <p class="tc-como"><b>Qué hicimos:</b> vídeos cortos para TikTok e Instagram que resuelven las dudas que la gente busca (qué pasa si mañana entras en prisión, la libertad condicional, una multa impagada…), cada comentario y mensaje atendido y un sistema para no perder ninguna consulta. Lo mismo que haremos con tu especialidad.</p>
+      </article>
+      <div class="acciones"><a class="boton" href="#formulario" data-ir>Quiero lo mismo para mi despacho</a></div>
     </div>
   </section>
 
@@ -580,91 +789,69 @@ footer a,.pie-cookies{min-height:44px;display:inline-flex;align-items:center}
       <div class="planes">
         <article class="plan">
           <span class="marquita">Para empezar</span><h3>Presencia</h3>
-          <p class="precio"><b>290 €</b><span>+ IVA al mes</span></p>
           <ul>
             <li>✓ Creación de marca del despacho</li><li>✓ 8 reels al mes</li><li>✓ 1 carrusel y 8 historias</li><li>✓ Grabación en tu despacho y edición</li><li>✓ Comentarios y mensajes</li><li>✓ Informe mensual</li><li class="no">— Sin CRM de consultas</li>
           </ul>
-          <a class="boton" href="#reservar" data-ir data-plan="Presencia">Me interesa Presencia</a>
+          <a class="boton" href="#formulario" data-ir data-plan="Presencia">Me interesa Presencia</a>
         </article>
         <article class="plan top">
           <span class="marquita">Más completo</span><h3>Completo</h3>
-          <p class="precio"><b>450 €</b><span>+ IVA al mes</span></p>
           <ul>
             <li>✓ Creación de marca del despacho</li><li>✓ 15 reels al mes</li><li>✓ 2 carruseles y 15 historias</li><li>✓ Grabación en tu despacho y edición</li><li>✓ Comentarios y mensajes</li><li>✓ Informe semanal con datos</li><li class="fuerte">✓ CRM de consultas y datos de ventas cada semana</li><li class="fuerte">✓ Garantía: 30 consultas en 60 días desde tu primer vídeo o el mes siguiente gratis</li>
           </ul>
-          <a class="boton" href="#reservar" data-ir data-plan="Completo">Me interesa Completo</a>
+          <a class="boton" href="#formulario" data-ir data-plan="Completo">Me interesa Completo</a>
         </article>
       </div>
-      <p class="nota">Sin permanencia: mes a mes. La garantía del plan Completo va por escrito en el contrato. En la videollamada te decimos qué plan te encaja.</p>
+      <p class="nota">Sin permanencia: mes a mes. El precio te lo damos cerrado después de la llamada, según lo que necesite tu despacho. La garantía del plan Completo va por escrito en el contrato.</p>
     </div>
   </section>
 
-  <!-- ═════════ Reservar videollamada ═════════ -->
+  <!-- ═════════ Formulario: 3 preguntas y te llamamos ═════════ -->
   <section class="bloque reservar" id="reservar" aria-labelledby="t-reservar">
     <div class="env reservar-grid">
-      <div>
+      <div class="r-intro">
         <p class="antetitulo">Gratis y sin compromiso</p>
-        <h2 class="titulo" id="t-reservar">Reserva tu <em class="s">videollamada.</em></h2>
-        <p class="bajada">30 minutos. Elige el día y la hora que te vengan bien.</p>
+        <h2 class="titulo" id="t-reservar">Cuéntame tu <em class="s">despacho.</em></h2>
+        <p class="bajada">Tres preguntas rápidas y te llamamos para ver en qué punto te encuentras.</p>
+      </div>
+      <div class="r-mas">
         <ul class="veremos">
-          <li><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#C9CED6" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7"/></svg><span><b>Cómo te llegan hoy los clientes</b> y cuántas consultas tienes al mes.</span></li>
-          <li><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#C9CED6" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7"/></svg><span><b>Qué haríamos con tus redes</b>, con ejemplos de tu especialidad.</span></li>
-          <li><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#C9CED6" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7"/></svg><span><b>Qué plan te encaja.</b> Y si no lo vemos para ti, te lo decimos sin rodeos.</span></li>
+          <li><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#C9CED6" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7"/></svg><span><b>Cómo te llegan hoy los clientes</b> y qué está funcionando.</span></li>
+          <li><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#C9CED6" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7"/></svg><span><b>Qué haríamos con tus redes</b>, con vídeos pensados para tu especialidad.</span></li>
+          <li><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#C9CED6" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7"/></svg><span><b>Qué plan te encaja, con el precio cerrado.</b> Y si no lo vemos para ti, te lo decimos sin rodeos.</span></li>
         </ul>
-        <div class="persona"><span class="inicial" aria-hidden="true">A</span><p><b>Te atiende Andrés</b>, que lleva las redes de Expediente 360.</p></div>
+        <div class="persona"><span class="inicial" aria-hidden="true">A</span><p><b>Te llama Andrés</b>, que lleva las redes de Expediente 360.</p></div>
       </div>
 
-      <div class="libro">
+      <div class="libro" id="formulario">
         <span class="cinta" aria-hidden="true"></span>
         <div class="hoja" id="hoja">
           <form id="form" novalidate>
-            <!-- Paso 1: día y hora -->
-            <div id="paso1">
-              <div class="hoja-cab"><span class="paso-n">Paso 1 de 2 · Elige día y hora</span><small>Hora de Sevilla</small></div>
-              <div class="mes">
-                <button type="button" class="flecha" id="mes-ant" aria-label="Mes anterior"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
-                <h3 id="mes-titulo" aria-live="polite">diciembre</h3>
-                <button type="button" class="flecha" id="mes-sig" aria-label="Mes siguiente"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
-              </div>
-              <div class="semana" aria-hidden="true"><span>L</span><span>M</span><span>X</span><span>J</span><span>V</span></div>
-              <div class="dias" id="dias" role="group" aria-label="Días disponibles"></div>
-              <div class="horas" id="horas"></div>
-              <div class="elegido" id="elegido" hidden>
-                <p id="elegido-txt"></p>
-                <button type="button" class="boton oscuro" id="seguir">Continuar</button>
-              </div>
-            </div>
-
-            <!-- Paso 2: datos -->
-            <div id="paso2" hidden>
-              <div class="hoja-cab"><span class="paso-n">Paso 2 de 2 · Tus datos</span></div>
-              <div class="cita-chip"><span id="cita-txt"></span><button type="button" class="cambiar" id="cambiar">Cambiar</button></div>
-              <div class="campo"><label for="nombre">Nombre completo</label><input id="nombre" autocomplete="name" maxlength="80" required><div class="error-campo" id="e-nombre">Escribe tu nombre completo.</div></div>
-              <div class="campo"><label for="telefono">Teléfono</label><input id="telefono" type="tel" inputmode="tel" autocomplete="tel" maxlength="20" placeholder="600 000 000" required><div class="error-campo" id="e-telefono">Escribe un teléfono de 9 cifras.</div></div>
-              <div class="campo"><label for="especialidad">Especialidad <span>(opcional)</span></label>
-                <select id="especialidad"><option value="">Elige una</option><option>Familia y divorcios</option><option>Penal</option><option>Laboral</option><option>Civil, herencias y contratos</option><option>Extranjería</option><option>Tráfico y accidentes</option><option>Mercantil y empresa</option><option>Penitenciario</option><option>Varias especialidades</option><option>Otra</option></select></div>
-              <div class="campo"><span class="lbl" id="l-reu">¿Cuántas consultas te gustaría al mes?</span>
-                <div class="dos" role="group" aria-labelledby="l-reu" id="op-reu">
-                  <button type="button" class="opcion" data-v="Menos de 20" aria-pressed="false">Menos de 20</button>
-                  <button type="button" class="opcion" data-v="Más de 20" aria-pressed="false">Más de 20</button>
-                </div></div>
+            <div class="hoja-cab"><span class="paso-n" id="paso-n">Pregunta 1 de 4</span><button type="button" class="cambiar" id="atras" hidden>Atrás</button></div>
+            <div class="progreso" aria-hidden="true"><i id="barra"></i></div>
+            <div class="pregunta" data-p="1"><h3>¿En qué te especializas?</h3><div class="ops" role="group" data-campo="especialidad"><button type="button" class="op" data-v="Familia y divorcios" aria-pressed="false">Familia y divorcios</button><button type="button" class="op" data-v="Penal" aria-pressed="false">Penal</button><button type="button" class="op" data-v="Laboral" aria-pressed="false">Laboral</button><button type="button" class="op" data-v="Civil, herencias y contratos" aria-pressed="false">Civil y herencias</button><button type="button" class="op" data-v="Extranjería" aria-pressed="false">Extranjería</button><button type="button" class="op" data-v="Tráfico y accidentes" aria-pressed="false">Tráfico y accidentes</button><button type="button" class="op" data-v="Mercantil y empresa" aria-pressed="false">Mercantil y empresa</button><button type="button" class="op" data-v="Penitenciario" aria-pressed="false">Penitenciario</button><button type="button" class="op" data-v="Varias especialidades" aria-pressed="false">Varias especialidades</button><button type="button" class="op" data-v="Otra" aria-pressed="false">Otra</button></div></div>
+            <div class="pregunta" data-p="2" hidden><h3>¿Trabajas solo o con más abogados?</h3><div class="ops una" role="group" data-campo="despacho"><button type="button" class="op" data-v="Abogado independiente" aria-pressed="false">Abogado independiente</button><button type="button" class="op" data-v="Despacho de 2 a 5 abogados" aria-pressed="false">Despacho de 2 a 5 abogados</button><button type="button" class="op" data-v="Despacho de más de 5 abogados" aria-pressed="false">Despacho de más de 5 abogados</button></div></div>
+            <div class="pregunta" data-p="3" hidden><h3>¿Quién lleva hoy las redes del despacho?</h3><div class="ops una" role="group" data-campo="redes"><button type="button" class="op" data-v="Nadie, están paradas" data-g="nadie" aria-pressed="false">Nadie, están paradas</button><button type="button" class="op" data-v="Yo, cuando puedo" data-g="equipo" aria-pressed="false">Yo, cuando puedo</button><button type="button" class="op" data-v="Alguien del despacho" data-g="equipo" aria-pressed="false">Alguien del despacho</button><button type="button" class="op" data-v="Una agencia" data-g="agencia" aria-pressed="false">Una agencia</button></div></div>
+            <div class="pregunta" data-p="4" hidden><h3>¿Dónde te contactamos?</h3><p class="ayuda">Te llamamos para ver en qué punto te encuentras. Sin compromiso.</p>
+              <div class="campo"><label for="nombre">Nombre completo</label><input id="nombre" autocomplete="name" maxlength="80"><div class="error-campo" id="e-nombre">Escribe tu nombre completo.</div></div>
+              <div class="campo"><label for="email">Correo electrónico</label><input id="email" type="email" inputmode="email" autocomplete="email" maxlength="160" placeholder="tu@despacho.com"><div class="error-campo" id="e-email">Escribe un correo válido.</div></div>
+              <div class="campo"><label for="telefono">Teléfono</label><input id="telefono" type="tel" inputmode="tel" autocomplete="tel" maxlength="20" placeholder="600 000 000"><div class="error-campo" id="e-telefono">Escribe un teléfono de 9 cifras.</div></div>
               <div class="campo"><label for="instagram">Instagram del despacho <span>(opcional)</span></label><input id="instagram" autocomplete="off" maxlength="80" placeholder="@tudespacho"></div>
               <div class="oculto-bot" aria-hidden="true"><label for="web">Web</label><input id="web" tabindex="-1" autocomplete="off"></div>
-              <label class="acepto"><input type="checkbox" id="acepto"><span>Acepto que CreceYa me contacte para la videollamada y he leído la <a href="creceya-legal.html#privacidad" target="_blank" rel="noopener">política de privacidad</a>.</span></label>
-              <div class="error-campo" id="e-acepto" style="margin:-6px 0 12px">Marca la casilla para poder reservar.</div>
-              <p class="capa-legal">Responsable: Andrés Algora Marín (OficioYa y CreceYa). Finalidad: hacer la videollamada y prepararte la propuesta. Derechos: acceso, rectificación, supresión y los demás que te reconoce la ley, en admin@algoracompound.com.</p>
-              <button type="submit" class="boton oscuro" id="enviar" style="width:100%">Confirmar videollamada</button>
+              <label class="acepto"><input type="checkbox" id="acepto"><span>Acepto que CreceYa me llame y he leído la <a href="creceya-legal.html#privacidad" target="_blank" rel="noopener">política de privacidad</a>.</span></label>
+              <div class="error-campo" id="e-acepto" style="margin:-6px 0 12px">Marca la casilla para que podamos llamarte.</div>
+              <p class="capa-legal">Responsable: Andrés Algora Marín (OficioYa y CreceYa). Finalidad: llamarte y prepararte la propuesta. Derechos: acceso, rectificación, supresión y los demás que te reconoce la ley, en admin@algoracompound.com.</p>
+              <button type="submit" class="boton oscuro" id="enviar" style="width:100%">Que me llamen</button>
               <p class="error-envio" id="error-envio" role="alert"></p>
             </div>
           </form>
 
           <div class="hecho" id="hecho" hidden tabindex="-1">
             <span class="sello" aria-hidden="true"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#23160E" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
-            <h3 id="hecho-titulo">Reservado</h3>
+            <h3 id="hecho-titulo">Hecho</h3>
             <p class="cuando" id="hecho-cuando"></p>
-            <p>Andrés te escribe por WhatsApp para confirmarla y mandarte el enlace.</p>
-            <div class="anadir"><a id="cal-google" href="#" target="_blank" rel="noopener">Añadir a Google Calendar</a><a id="cal-ics" href="#" download="videollamada-creceya.ics">Añadir a otro calendario</a></div>
-            <p class="nota-previa" id="nota-previa" hidden>Vista previa: no se ha guardado ninguna reserva.</p>
+            <p>Te llama Andrés para ver en qué punto te encuentras y qué podemos hacer con tus redes.</p>
+            <p class="nota-previa" id="nota-previa" hidden>Vista previa: no se ha guardado ninguna solicitud.</p>
           </div>
         </div>
       </div>
@@ -677,9 +864,10 @@ footer a,.pie-cookies{min-height:44px;display:inline-flex;align-items:center}
       <h2 class="titulo" id="t-preguntas">Preguntas <em class="s">frecuentes.</em></h2>
       <div class="lista">
         <details><summary>¿Puedo anunciarme siendo abogado?</summary><p>Sí. El Estatuto General de la Abogacía (artículos 19 y 20) permite la publicidad de los servicios profesionales, respetando la dignidad de la profesión y el secreto profesional. Por eso hacemos contenido divulgativo: resolvemos dudas reales, no hablamos de casos ni de clientes y no prometemos resultados.</p></details>
-        <details><summary>¿Qué pasa en la videollamada?</summary><p>Son 30 minutos. Vemos cómo te llegan hoy los clientes, qué haríamos con tus redes y qué plan te encaja. Si no lo vemos para ti, te lo decimos sin rodeos.</p></details>
+        <details><summary>¿Qué pasa cuando dejo mis datos?</summary><p>Te llamamos lo antes posible. Vemos en qué punto te encuentras, cómo te llegan hoy los clientes y qué haríamos con tus redes. Después te mandamos el plan con el precio cerrado. Es gratis y, si no lo vemos para ti, te lo decimos sin rodeos.</p></details>
+        <details><summary>¿Qué trae el plan?</summary><p>Qué cambiar en el perfil de tu despacho para que quien te busque te escriba, qué vídeos grabar según tu especialidad, cuántas consultas puedes esperar y qué plan te encaja, con el precio cerrado.</p></details>
         <details><summary>¿Tengo que salir yo en los vídeos?</summary><p>Funciona mejor si sales tú, porque la gente contrata a personas. Te preparamos los guiones y te guiamos en la grabación. Si prefieres no salir, lo hablamos.</p></details>
-        <details><summary>¿Cuánto cuesta?</summary><p>Presencia, 290 € + IVA al mes. Completo, con el CRM de consultas y la garantía de 30 consultas, 450 € + IVA al mes. La grabación en tu despacho está incluida en los dos. La videollamada es gratis y no te compromete a nada.</p></details>
+        <details><summary>¿Cuánto cuesta?</summary><p>Depende de lo que necesite tu despacho: cuánto contenido y si quieres el CRM de consultas. Te damos el precio cerrado después de la llamada, sin letra pequeña. La grabación en tu despacho va incluida y no hay permanencia.</p></details>
         <details><summary>¿Qué garantía tenéis?</summary><p>En el plan Completo, si en los 60 días desde tu primer vídeo publicado no te llegan 30 consultas, el mes siguiente es gratis. Las consultas se cuentan en tu CRM, así que las ves tú también. Las condiciones van por escrito en el contrato.</p></details>
         <details><summary>¿Qué es el CRM de consultas?</summary><p>Un panel donde entra cada consulta que te llega, con su origen y en qué punto está: nueva, reunión o cliente. Cada semana ves cuántas consultas han llegado y cuántas se han convertido en clientes. Está incluido en el plan Completo.</p></details>
         <details><summary>¿Hay permanencia?</summary><p>No. Trabajamos mes a mes. Si quieres dejarlo, nos lo dices por escrito con al menos 7 días de antelación antes de que empiece el mes siguiente.</p></details>
@@ -692,8 +880,8 @@ footer a,.pie-cookies{min-height:44px;display:inline-flex;align-items:center}
   <section class="cierre" aria-labelledby="t-cierre">
     <div class="env">
       <h2 class="titulo" id="t-cierre">Tu próxima consulta ya te está buscando. Que te encuentre <em class="s">a ti.</em></h2>
-      <p class="bajada">Reserva 30 minutos y sal con un plan para las redes de tu despacho.</p>
-      <div class="acciones"><a class="boton" href="#reservar" data-ir>Reservar videollamada</a></div>
+      <p class="bajada">Déjanos tu teléfono y te llamamos para ver en qué punto te encuentras. Gratis y sin compromiso.</p>
+      <div class="acciones"><a class="boton" href="#formulario" data-ir>Quiero que me llaméis</a></div>
     </div>
   </section>
 </main>
@@ -705,7 +893,7 @@ footer a,.pie-cookies{min-height:44px;display:inline-flex;align-items:center}
   </div>
 </footer>
 
-<div class="fija" id="fija" aria-hidden="true"><a class="boton" href="#reservar" data-ir tabindex="-1">Reservar videollamada</a></div>
+<div class="fija" id="fija" aria-hidden="true"><a class="boton" href="#formulario" data-ir tabindex="-1">Quiero que me llaméis</a></div>
 
 <script>
 (function () {
@@ -715,11 +903,6 @@ footer a,.pie-cookies{min-height:44px;display:inline-flex;align-items:center}
   var SUPABASE = "https://rjwojxwrsbvwwshwwpvq.supabase.co";
   var KEY = "sb_publishable_ReA-g1IhCfbhwMfkei7naw_BgtOs9nv";
   var LANDING = "/creceya-abogados";
-  // Horas de videollamada (hora de Madrid). La base de datos solo acepta estas: lunes a viernes, y media.
-  var HORAS = { "Mañana": ["9:30", "10:30", "11:30", "12:30", "13:30"], "Tarde": ["16:30", "17:30", "18:30", "19:30"] };
-  var DIAS_VISTA = 21;             // días naturales que se pueden reservar desde hoy
-  var MARGEN_MIN = 120;            // no se puede reservar con menos de 2 h
-  var FESTIVOS = ["2026-12-08", "2026-12-24", "2026-12-25", "2026-12-31", "2027-01-01", "2027-01-06"];
   var PUBLICADA = /(^|\.)aficioya\.com$/.test(location.hostname);
   var html = document.documentElement;
   function v() { return html.getAttribute("data-v") || "a1"; }
@@ -789,183 +972,112 @@ footer a,.pie-cookies{min-height:44px;display:inline-flex;align-items:center}
     obsReserva.observe(document.getElementById("reservar"));
   }
 
-  // ── Fechas en hora de Madrid ─────────────────────────────
-  var fPartes = new Intl.DateTimeFormat("en-US", { timeZone: "Europe/Madrid", hourCycle: "h23", year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit" });
-  function partes(ms) { var o = {}; fPartes.formatToParts(new Date(ms)).forEach(function (p) { o[p.type] = p.value; }); return { y: +o.year, m: +o.month, d: +o.day, h: +o.hour, mi: +o.minute }; }
-  function madrid(y, m, d, h, mi) { // hora de Madrid → instante real
-    var g = Date.UTC(y, m - 1, d, h, mi), p = partes(g);
-    var off = Date.UTC(p.y, p.m - 1, p.d, p.h, p.mi) - g;
-    return new Date(g - off);
-  }
-  function clave(y, m, d) { return y + "-" + (m < 10 ? "0" : "") + m + "-" + (d < 10 ? "0" : "") + d; }
-  var MESES = ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"];
-  var SEMANA = ["domingo", "lunes", "martes", "miércoles", "jueves", "viernes", "sábado"];
-  function diaSemana(y, m, d) { return new Date(Date.UTC(y, m - 1, d)).getUTCDay(); }
-  function textoCita(c) { return SEMANA[diaSemana(c.y, c.m, c.d)] + " " + c.d + " de " + MESES[c.m - 1] + " a las " + c.hora; }
 
-  // Días que se pueden reservar
-  var hoyP = partes(Date.now());
-  var limite = Date.now() + MARGEN_MIN * 60000;
-  var dias = []; // {y,m,d,k,horas:[{h, inst}]}
-  for (var i = 0; i <= DIAS_VISTA; i++) {
-    var base = new Date(Date.UTC(hoyP.y, hoyP.m - 1, hoyP.d + i));
-    var y = base.getUTCFullYear(), m = base.getUTCMonth() + 1, d = base.getUTCDate(), ds = base.getUTCDay();
-    if (ds === 0 || ds === 6 || FESTIVOS.indexOf(clave(y, m, d)) !== -1) continue;
-    var hs = [];
-    Object.keys(HORAS).forEach(function (g) { HORAS[g].forEach(function (h) { var t = h.split(":"); var inst = madrid(y, m, d, +t[0], +t[1]); if (inst.getTime() >= limite) hs.push({ g: g, h: h, inst: inst }); }); });
-    if (hs.length) dias.push({ y: y, m: m, d: d, k: clave(y, m, d), horas: hs });
-  }
-  var ocupadas = {}; // ISO → true
-  var meses = []; dias.forEach(function (x) { var k = x.y + "-" + x.m; if (meses.indexOf(k) === -1) meses.push(k); });
-  var mesI = 0, diaSel = null, horaSel = null;
-
-  var elDias = document.getElementById("dias"), elHoras = document.getElementById("horas"), elMes = document.getElementById("mes-titulo");
-  var elAnt = document.getElementById("mes-ant"), elSig = document.getElementById("mes-sig"), elElegido = document.getElementById("elegido");
-  function iso(dt) { return dt.toISOString().replace(/\.\d{3}Z$/, "Z"); }
-  function libres(x) { return x.horas.filter(function (h) { return !ocupadas[iso(h.inst)]; }).length; }
-
-  function pintarMes() {
-    if (!meses.length) { elMes.textContent = "Sin huecos"; elDias.innerHTML = ""; elHoras.innerHTML = '<p class="sin-horas">Ahora mismo no quedan huecos. Escríbenos por WhatsApp al 656 398 014.</p>'; return; }
-    var pm = meses[mesI].split("-"), y = +pm[0], m = +pm[1];
-    elMes.innerHTML = MESES[m - 1] + "<span>" + y + "</span>";
-    elAnt.disabled = mesI === 0; elSig.disabled = mesI === meses.length - 1;
-    var ult = new Date(Date.UTC(y, m, 0)).getUTCDate(), celdas = [];
-    var primero = diaSemana(y, m, 1); // 0 domingo
-    var hueco = primero === 0 || primero === 6 ? 0 : primero - 1;
-    for (var h = 0; h < hueco; h++) celdas.push('<span class="dia vacio"></span>');
-    for (var d = 1; d <= ult; d++) {
-      var ds = diaSemana(y, m, d); if (ds === 0 || ds === 6) continue;
-      var k = clave(y, m, d), x = dias.filter(function (z) { return z.k === k; })[0];
-      var ok = x && libres(x) > 0, sel = diaSel && diaSel.k === k;
-      var esHoy = k === clave(hoyP.y, hoyP.m, hoyP.d);
-      var etiqueta = SEMANA[ds] + " " + d + " de " + MESES[m - 1] + (ok ? "" : ", sin huecos");
-      celdas.push('<button type="button" class="dia' + (esHoy ? " hoy" : "") + '" data-k="' + k + '" aria-pressed="' + (sel ? "true" : "false") + '" aria-label="' + etiqueta + '"' + (ok ? "" : " disabled") + ">" + d + "</button>");
-    }
-    elDias.innerHTML = celdas.join("");
-    elDias.querySelectorAll(".dia[data-k]:not([disabled])").forEach(function (b) { b.addEventListener("click", function () { elegirDia(b.getAttribute("data-k")); }); });
-    pintarHoras();
-  }
-  function elegirDia(k) { diaSel = dias.filter(function (z) { return z.k === k; })[0]; horaSel = null; pintarMes(); var p = elHoras.querySelector(".hora:not([disabled])"); if (p) p.focus({ preventScroll: true }); }
-  function pintarHoras() {
-    elElegido.hidden = !horaSel;
-    if (!diaSel) { elHoras.innerHTML = '<p class="sin-horas">Elige un día para ver las horas libres.</p>'; return; }
-    var grupos = {};
-    diaSel.horas.forEach(function (h) { (grupos[h.g] = grupos[h.g] || []).push(h); });
-    elHoras.innerHTML = "<h4>" + SEMANA[diaSemana(diaSel.y, diaSel.m, diaSel.d)].replace(/^./, function (c) { return c.toUpperCase(); }) + " " + diaSel.d + " de " + MESES[diaSel.m - 1] + "</h4>" +
-      Object.keys(grupos).map(function (g) {
-        return '<div class="franja"><span>' + g + '</span><div class="botones-h">' + grupos[g].map(function (h) {
-          var oc = !!ocupadas[iso(h.inst)], sel = horaSel && horaSel.h === h.h;
-          return '<button type="button" class="hora" data-h="' + h.h + '" aria-pressed="' + (sel ? "true" : "false") + '"' + (oc ? ' disabled aria-label="' + h.h + ', ocupada"' : "") + ">" + h.h + "</button>";
-        }).join("") + "</div></div>";
-      }).join("");
-    elHoras.querySelectorAll(".hora:not([disabled])").forEach(function (b) {
-      b.addEventListener("click", function () {
-        horaSel = diaSel.horas.filter(function (h) { return h.h === b.getAttribute("data-h"); })[0];
-        elHoras.querySelectorAll(".hora").forEach(function (z) { z.setAttribute("aria-pressed", z === b ? "true" : "false"); });
-        document.getElementById("elegido-txt").innerHTML = "";
-        var t = document.createElement("span"); t.textContent = textoCita({ y: diaSel.y, m: diaSel.m, d: diaSel.d, hora: horaSel.h }).replace(/^./, function (c) { return c.toUpperCase(); });
-        var s = document.createElement("small"); s.textContent = "Videollamada de 30 minutos · hora de Sevilla";
-        document.getElementById("elegido-txt").appendChild(t); document.getElementById("elegido-txt").appendChild(s);
-        elElegido.hidden = false;
-      });
+  // ── Muro de vídeos: profundidad (el del centro delante; los de los lados giran, se alejan y se oscurecen) ──
+  var muro = document.getElementById("muro");
+  var reels = muro.querySelectorAll(".reel");
+  var quieto = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var pendiente = false;
+  function profundidad() {
+    pendiente = false;
+    var c = muro.getBoundingClientRect(), centro = c.left + c.width / 2, mitad = Math.max(c.width / 2, 1);
+    reels.forEach(function (el) {
+      var r = el.getBoundingClientRect(), d = (r.left + r.width / 2 - centro) / mitad, a = Math.min(Math.abs(d), 1.4);
+      var esc = 1.06 - a * 0.2, giro = Math.max(-1, Math.min(1, d)) * -24, z = -a * 140, y = a * 18;
+      el.style.transform = quieto ? "" : "translate3d(0," + y.toFixed(1) + "px," + z.toFixed(0) + "px) rotateY(" + giro.toFixed(1) + "deg) scale(" + esc.toFixed(3) + ")";
+      el.style.zIndex = String(100 - Math.round(a * 60));
+      el.style.setProperty("--sombra", (Math.min(a, 1) * 0.5).toFixed(2));
     });
   }
-  elAnt.addEventListener("click", function () { if (mesI > 0) { mesI--; pintarMes(); } });
-  elSig.addEventListener("click", function () { if (mesI < meses.length - 1) { mesI++; pintarMes(); } });
+  function pedir() { if (!pendiente) { pendiente = true; requestAnimationFrame(profundidad); } }
+  muro.addEventListener("scroll", pedir, { passive: true });
+  window.addEventListener("resize", pedir);
+  // Empieza centrado: en el móvil, el vídeo más visto; en pantallas anchas, uno del medio para que haya vídeos a los dos lados
+  requestAnimationFrame(function () { var dest = reels[muro.clientWidth > 700 ? Math.min(3, reels.length - 1) : 1]; if (dest) muro.scrollLeft = dest.offsetLeft + dest.offsetWidth / 2 - muro.clientWidth / 2; profundidad(); });
+  document.querySelectorAll("[data-muro]").forEach(function (b) { b.addEventListener("click", function () { muro.scrollBy({ left: +b.getAttribute("data-muro") * muro.clientWidth * 0.7, behavior: "smooth" }); }); });
+  muro.addEventListener("keydown", function (e) { if (e.key === "ArrowRight" || e.key === "ArrowLeft") { e.preventDefault(); muro.scrollBy({ left: (e.key === "ArrowRight" ? 1 : -1) * 220, behavior: "smooth" }); } });
 
-  // Horas ya cogidas (solo en aficioya.com; en la vista previa todas salen libres)
-  function cargarOcupadas() {
-    if (!PUBLICADA || !dias.length) return Promise.resolve();
-    var desde = dias[0].horas[0].inst.toISOString(), hasta = new Date(dias[dias.length - 1].horas.slice(-1)[0].inst.getTime() + 36e5).toISOString();
-    return fetch(SUPABASE + "/rest/v1/rpc/creceya_huecos", { method: "POST", headers: { "Content-Type": "application/json", apikey: KEY, Authorization: "Bearer " + KEY }, body: JSON.stringify({ p_desde: desde, p_hasta: hasta }) })
-      .then(function (r) { return r.ok ? r.json() : []; })
-      .then(function (a) { ocupadas = {}; (a || []).forEach(function (s) { ocupadas[iso(new Date(s))] = true; }); })
-      .catch(function () {});
+  // ── Formulario: 3 preguntas y contacto ───────────────────
+  var form = document.getElementById("form"), hecho = document.getElementById("hecho");
+  var TOTAL = 4, paso = 1;
+  var r = { especialidad: "", despacho: "", redes: "", gestion: "" };
+  var preguntas = form.querySelectorAll(".pregunta");
+  function alHoja() { var h = document.getElementById("hoja"), t = h.getBoundingClientRect().top; if (t < 0 || t > window.innerHeight * 0.6) h.scrollIntoView({ block: "start" }); }
+  function ir(n, mover) {
+    paso = n;
+    preguntas.forEach(function (q) { q.hidden = +q.getAttribute("data-p") !== n; });
+    document.getElementById("barra").style.width = (n / TOTAL * 100) + "%";
+    document.getElementById("paso-n").textContent = n === TOTAL ? "Último paso · 4 de 4" : "Pregunta " + n + " de " + TOTAL;
+    document.getElementById("atras").hidden = n === 1;
+    var actual = form.querySelector('.pregunta[data-p="' + n + '"]');
+    if (mover) { setTimeout(function () { var f = n === TOTAL ? document.getElementById("nombre") : (actual.querySelector('.op[aria-pressed="true"]') || actual.querySelector(".op")); if (f) f.focus({ preventScroll: true }); }, 30); alHoja(); }
   }
-  // Primer día con huecos, ya elegido
-  function arrancar() { var p = dias.filter(function (x) { return libres(x) > 0; })[0]; if (p) { mesI = meses.indexOf(p.y + "-" + p.m); diaSel = p; } pintarMes(); }
-  pintarMes();
-  cargarOcupadas().then(arrancar);
-
-  // ── Paso 2: datos ────────────────────────────────────────
-  var paso1 = document.getElementById("paso1"), paso2 = document.getElementById("paso2");
-  var reu = "";
-  function irPaso(n) {
-    paso1.hidden = n !== 1; paso2.hidden = n !== 2;
-    if (n === 2) { document.getElementById("cita-txt").textContent = textoCita({ y: diaSel.y, m: diaSel.m, d: diaSel.d, hora: horaSel.h }).replace(/^./, function (c) { return c.toUpperCase(); }); setTimeout(function () { document.getElementById("nombre").focus({ preventScroll: true }); }, 30); }
-    var t = document.getElementById("hoja").getBoundingClientRect().top; if (t < 0) document.getElementById("hoja").scrollIntoView({ block: "start" });
-  }
-  document.getElementById("seguir").addEventListener("click", function () { if (diaSel && horaSel) irPaso(2); });
-  document.getElementById("cambiar").addEventListener("click", function () { irPaso(1); });
-  document.querySelectorAll("#op-reu .opcion").forEach(function (b) { b.addEventListener("click", function () { reu = b.getAttribute("data-v"); document.querySelectorAll("#op-reu .opcion").forEach(function (z) { z.setAttribute("aria-pressed", z === b ? "true" : "false"); }); }); });
+  form.querySelectorAll(".ops").forEach(function (grupo) {
+    var campo = grupo.getAttribute("data-campo");
+    grupo.querySelectorAll(".op").forEach(function (b) {
+      b.addEventListener("click", function () {
+        grupo.querySelectorAll(".op").forEach(function (z) { z.setAttribute("aria-pressed", z === b ? "true" : "false"); });
+        r[campo] = b.getAttribute("data-v");
+        if (campo === "redes") r.gestion = b.getAttribute("data-g") || "";
+        var n = +b.closest(".pregunta").getAttribute("data-p");
+        setTimeout(function () { if (paso === n && n < TOTAL) ir(n + 1, true); }, 180);
+      });
+    });
+  });
+  document.getElementById("atras").addEventListener("click", function () { if (paso > 1) ir(paso - 1, true); });
   var planInteres = "";
   document.querySelectorAll("[data-plan]").forEach(function (a) { a.addEventListener("click", function () { planInteres = a.getAttribute("data-plan"); }); });
 
   function tel(x) { var d = String(x || "").replace(/\D/g, ""); if (d.length === 11 && d.indexOf("34") === 0) d = d.slice(2); if (d.length === 13 && d.indexOf("0034") === 0) d = d.slice(4); return d; }
   function marcar(id, mal) { var i = document.getElementById(id), e = document.getElementById("e-" + id); if (i && i.type !== "checkbox") i.setAttribute("aria-invalid", mal ? "true" : "false"); if (e) e.classList.toggle("ver", !!mal); return mal; }
-  ["nombre", "telefono"].forEach(function (id) { document.getElementById(id).addEventListener("input", function () { if (this.getAttribute("aria-invalid") === "true") marcar(id, false); }); });
+  ["nombre", "email", "telefono"].forEach(function (id) { document.getElementById(id).addEventListener("input", function () { if (this.getAttribute("aria-invalid") === "true") marcar(id, false); }); });
   document.getElementById("acepto").addEventListener("change", function () { if (this.checked) marcar("acepto", false); });
 
-  // Añadir al calendario
-  function enlacesCalendario(inst) {
-    var fin = new Date(inst.getTime() + 30 * 60000);
-    var f = function (dt) { return dt.toISOString().replace(/[-:]/g, "").replace(/\.\d{3}/, ""); };
-    var titulo = "Videollamada con CreceYa (Andrés)";
-    var det = "Redes para tu despacho. Andrés te manda el enlace por WhatsApp.";
-    document.getElementById("cal-google").href = "https://calendar.google.com/calendar/render?action=TEMPLATE&text=" + encodeURIComponent(titulo) + "&dates=" + f(inst) + "/" + f(fin) + "&details=" + encodeURIComponent(det);
-    var ics = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//CreceYa//ES", "BEGIN:VEVENT", "UID:" + f(inst) + "@creceya", "DTSTAMP:" + f(new Date()), "DTSTART:" + f(inst), "DTEND:" + f(fin), "SUMMARY:" + titulo, "DESCRIPTION:" + det, "END:VEVENT", "END:VCALENDAR"].join("\r\n");
-    document.getElementById("cal-ics").href = "data:text/calendar;charset=utf-8," + encodeURIComponent(ics);
-  }
   function terminado(nombre) {
-    document.getElementById("form").hidden = true;
+    form.hidden = true;
     var n1 = nombre.split(/\s+/)[0];
-    document.getElementById("hecho-titulo").textContent = "Reservado, " + n1.charAt(0).toUpperCase() + n1.slice(1);
-    document.getElementById("hecho-cuando").textContent = textoCita({ y: diaSel.y, m: diaSel.m, d: diaSel.d, hora: horaSel.h }).replace(/^./, function (c) { return c.toUpperCase(); });
-    enlacesCalendario(horaSel.inst);
-    var h = document.getElementById("hecho"); h.hidden = false; h.focus();
+    document.getElementById("hecho-titulo").textContent = "Hecho, " + n1.charAt(0).toUpperCase() + n1.slice(1);
+    document.getElementById("hecho-cuando").textContent = "Te llamamos lo antes posible.";
+    hecho.hidden = false; hecho.focus();
   }
 
   var enviando = false;
-  document.getElementById("form").addEventListener("submit", function (ev) {
+  form.addEventListener("submit", function (ev) {
     ev.preventDefault();
-    if (enviando || paso2.hidden) return;
+    if (enviando || paso !== TOTAL) return;
     var nombre = document.getElementById("nombre").value.trim();
+    var email = document.getElementById("email").value.trim().toLowerCase();
     var malN = marcar("nombre", nombre.length < 2);
+    var malE = marcar("email", !/^[^@\s]+@[^@\s]+\.[a-z]{2,}$/.test(email));
     var malT = marcar("telefono", !/^[6789]\d{8}$/.test(tel(document.getElementById("telefono").value)));
     var malA = marcar("acepto", !document.getElementById("acepto").checked);
     if (malN) { document.getElementById("nombre").focus(); return; }
+    if (malE) { document.getElementById("email").focus(); return; }
     if (malT) { document.getElementById("telefono").focus(); return; }
     if (malA) { document.getElementById("acepto").focus(); return; }
     var err = document.getElementById("error-envio"); err.classList.remove("ver");
     if (!PUBLICADA) { terminado(nombre); document.getElementById("nota-previa").hidden = false; return; }
 
-    var esp = document.getElementById("especialidad").value;
-    var plan = reu === "Más de 20" ? "Completo" : reu === "Menos de 20" ? "Presencia" : "";
-    var cita = textoCita({ y: diaSel.y, m: diaSel.m, d: diaSel.d, hora: horaSel.h });
-    var mensaje = ["Abogados", "Videollamada: " + cita, reu && "Consultas/mes: " + reu, planInteres && "Le interesa: " + planInteres, esp && "Especialidad: " + esp, "Anuncio: " + v().toUpperCase()].filter(Boolean).join(" · ");
-    var origen = Object.assign({}, ORIGEN, { landing: LANDING, variante: "abogados-v2-" + v() });
+    var mensaje = ["Abogados", "Quiere que le llamemos", r.despacho && "Trabaja: " + r.despacho, r.redes && "Redes hoy: " + r.redes, planInteres && "Le interesa: " + planInteres, "Anuncio: " + v().toUpperCase()].filter(Boolean).join(" · ");
+    var origen = Object.assign({}, ORIGEN, { landing: LANDING, variante: "abogados-v3-llamada-" + v() });
     var fbp = galleta("_fbp"), fbc = galleta("_fbc"); if (fbp) origen.fbp = fbp; if (fbc) origen.fbc = fbc; else if (ORIGEN.fbclid) origen.fbc = "fb.1." + Date.now() + "." + ORIGEN.fbclid;
-    var cuerpo = { nombre: nombre, telefono: tel(document.getElementById("telefono").value), instagram: document.getElementById("instagram").value.trim(), sector: "despacho_abogados", mensaje: mensaje, especialidad: esp, reuniones_mes: reu, plan_recomendado: plan, cita: iso(horaSel.inst), web: document.getElementById("web").value, origen: origen };
-    var boton = document.getElementById("enviar"); enviando = true; boton.disabled = true; boton.textContent = "Reservando…";
+    var cuerpo = { nombre: nombre, email: email, telefono: tel(document.getElementById("telefono").value), instagram: document.getElementById("instagram").value.trim(), sector: "despacho_abogados", mensaje: mensaje, especialidad: r.especialidad, gestion_actual: r.gestion, web: document.getElementById("web").value, origen: origen };
+    var boton = document.getElementById("enviar"); enviando = true; boton.disabled = true; boton.textContent = "Enviando…";
     fetch(SUPABASE + "/rest/v1/rpc/creceya_solicitar", { method: "POST", headers: { "Content-Type": "application/json", apikey: KEY, Authorization: "Bearer " + KEY }, body: JSON.stringify({ p: cuerpo }) })
-      .then(function (r) { return r.json().then(function (j) { return { ok: r.ok, j: j }; }); })
+      .then(function (res) { return res.json().then(function (j) { return { ok: res.ok, j: j }; }); })
       .then(function (res) {
         if (res.ok && res.j && res.j.ok === true) {
-          if (pixelListo && window.fbq) { try { window.fbq("track", "Lead", { content_name: "CreceYa abogados" }, res.j.id ? { eventID: "cy_" + res.j.id } : undefined); window.fbq("track", "Schedule"); } catch (e) {} }
+          if (pixelListo && window.fbq) { try { window.fbq("track", "Lead", { content_name: "CreceYa abogados" }, res.j.id ? { eventID: "cy_" + res.j.id } : undefined); } catch (e) {} }
           terminado(nombre); return;
         }
         var e = res.j && res.j.error;
         if (e === "telefono" || e === "nombre") { marcar(e, true); document.getElementById(e).focus(); return; }
-        if (e === "cita_ocupada" || e === "cita") {
-          ocupadas[iso(horaSel.inst)] = true; horaSel = null;
-          cargarOcupadas().then(function () { irPaso(1); pintarMes(); var t = document.createElement("p"); t.className = "sin-horas"; t.style.color = "var(--error)"; t.style.marginTop = "10px"; t.textContent = "Esa hora se acaba de ocupar. Elige otra, por favor."; elHoras.appendChild(t); });
-          return;
-        }
         throw new Error("envio");
       })
-      .catch(function () { err.textContent = "No se ha podido reservar. Revisa tu conexión y vuelve a pulsar «Confirmar videollamada»."; err.classList.add("ver"); })
-      .then(function () { enviando = false; boton.disabled = false; boton.textContent = "Confirmar videollamada"; });
+      .catch(function () { err.textContent = "No se ha podido enviar. Revisa tu conexión y vuelve a pulsar «Que me llamen»."; err.classList.add("ver"); })
+      .then(function () { enviando = false; boton.disabled = false; boton.textContent = "Que me llamen"; });
   });
+  ir(1, false);
 })();
 </script>
 </body>
