@@ -502,6 +502,14 @@ section[id],div[id]{scroll-margin-top:90px}
           <div class="ticket-color" id="ticketColor"><i></i><span></span></div>
 
           <div id="leadForm">
+          <div class="field" id="plazoField">
+            <label id="plazoLabel">&iquest;Para cu&aacute;ndo lo quieres?</label>
+            <div class="size-row" id="plazoOpts" role="group" aria-labelledby="plazoLabel">
+              <button type="button" class="size-pill" data-plazo="cuanto antes" data-clave="ya" aria-pressed="false" onclick="elegirPlazo(this)">Cuanto antes</button>
+              <button type="button" class="size-pill" data-plazo="en 2-4 semanas" data-clave="semanas" aria-pressed="false" onclick="elegirPlazo(this)">En 2-4 semanas</button>
+              <button type="button" class="size-pill" data-plazo="m&aacute;s adelante" data-clave="mas_adelante" aria-pressed="false" onclick="elegirPlazo(this)">M&aacute;s adelante</button>
+            </div>
+          </div>
           <div class="field">
             <label for="leadNombre">Tu nombre</label>
             <input id="leadNombre" type="text" placeholder="&iquest;C&oacute;mo te llamas?" autocomplete="name" maxlength="60">
@@ -791,7 +799,7 @@ section[id],div[id]{scroll-margin-top:90px}
   var OY_RPC = 'https://rjwojxwrsbvwwshwwpvq.supabase.co/rest/v1/rpc/oy_lead_contacto';
   var OY_KEY = 'sb_publishable_ReA-g1IhCfbhwMfkei7naw_BgtOs9nv';
   var enviando = false;
-  /* 10/12/2026 · Sin pregunta de plazo (la pidió quitar Andrés). plazoElegido queda vacío. */
+  /* 01/12/2026 · Para cuándo quiere el trabajo: obligatorio. Va al final de la descripción como «Lo quiere: …» */
   var plazoElegido = '', plazoClave = '';
   function elegirPlazo(btn){
     document.querySelectorAll('#plazoOpts .size-pill').forEach(function(o){ o.classList.remove('sel'); o.setAttribute('aria-pressed','false'); });
@@ -823,6 +831,12 @@ section[id],div[id]{scroll-margin-top:90px}
     var nombre = inNombre.value.trim(), tel = inTel.value.replace(/\D/g,'').slice(-9);
     errorForm('', null);
     document.getElementById('leadErr').removeAttribute('data-plazo');
+    if(!plazoElegido){
+      errorForm('Dinos para cu\u00e1ndo lo quieres y el pintor sabr\u00e1 cu\u00e1ndo llamarte.', null);
+      document.getElementById('leadErr').setAttribute('data-plazo','1');
+      var pf = document.getElementById('plazoField'); if(pf && pf.scrollIntoView){ try{ pf.scrollIntoView({block:'center', behavior:'smooth'}); }catch(e){ pf.scrollIntoView(); } }
+      return;
+    }
     if(nombre.length < 2){ errorForm('Escribe tu nombre para que el pintor sepa a qui\u00e9n llamar.', inNombre); return; }
     if(!/^[6789]\d{8}$/.test(tel)){ errorForm('Escribe un tel\u00e9fono de 9 cifras, por ejemplo 600 000 000.', inTel); return; }
     if(document.getElementById('leadWeb').value) return;
@@ -832,6 +846,7 @@ section[id],div[id]{scroll-margin-top:90px}
     var desc = DESC_TIPO[seleccion.tipo] + ' (' + seleccion.tamanoLabel + '). Rango orientativo mostrado: ' + fmt(r[0]) + '-' + fmt(r[1]) + ' EUR.';
     if(typeof m2Elegido !== 'undefined' && m2Elegido) desc += ' Metros indicados: ' + m2Elegido + ' m2.';
     if(typeof colorElegido !== 'undefined' && colorElegido) desc += ' Color que le gusta: ' + colorElegido + '.';
+    desc += ' Lo quiere: ' + plazoElegido + '.';
     var gclid = ORIGEN.gclid || gclidGuardado();
     try{ localStorage.setItem('oy_contacto_datos', JSON.stringify({nombre:nombre, telefono:inTel.value.trim()})); }catch(e){}
 
