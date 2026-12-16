@@ -5,10 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="claude:viewport-fit-sides" content="cover">
 <title>CreceYa Abogados Sevilla</title>
-<meta name="description" content="Llevamos las redes de tu despacho: grabamos en tu despacho, editamos, publicamos, contestamos y te mandamos un informe con los datos. Plan Completo con CRM de consultas y garantía: 30 consultas en 60 días o el mes siguiente gratis. Sin permanencia.">
+<meta name="description" content="Llevamos las redes de tu despacho: grabamos en tu despacho, editamos, publicamos, contestamos y te mandamos un informe con los datos. Plan Completo con CRM de consultas. Sin permanencia.">
 <link rel="canonical" href="https://creceya.aficioya.com/abogados">
 <meta property="og:title" content="CreceYa · Redes para despachos y abogados de Sevilla">
-<meta property="og:description" content="Antes de llamarte, te buscan en Instagram. Llevamos las redes de tu despacho. Plan Completo: 30 consultas en 60 días o el mes siguiente gratis. Sin permanencia.">
+<meta property="og:description" content="Antes de llamarte, te buscan en Instagram. Llevamos las redes de tu despacho. Sin permanencia.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://creceya.aficioya.com/abogados">
 <meta property="og:image" content="https://aficioya.com/cy-abogados/movil.webp">
@@ -17,6 +17,8 @@
 <script>
 // Qué anuncio ha visto (03/12/2026): cada anuncio tiene su versión de la página.
 // ?a=1…5, o utm_content con el nombre del anuncio (A1 Te buscan, A2 +60 reuniones, A3 Dos planes, A4 CRM, A5 Entre juicios).
+// 16/12/2026: anuncios nuevos «A1-N1 Invisible» … «A1-N6 Aqui te verian». La A elige la portada y la N cambia
+// el titular y la foto por los del anuncio (?n=1…6 o «-N1»…«-N6» en utm_content). Ver MAPA-WEB.md.
 (function () {
   var d = document.documentElement, v = "a1";
   try {
@@ -27,6 +29,10 @@
     else if (uc) v = "a" + uc[1];
     else { var g = sessionStorage.getItem("cy_v"); if (/^a[1-5]$/.test(g || "")) v = g; }
     sessionStorage.setItem("cy_v", v);
+    var n = (q.get("n") || "").replace(/\D/g, ""), un = (q.get("utm_content") || "").match(/-N([1-6])\b/i);
+    if (un) n = un[1];
+    else if (!(n >= 1 && n <= 6)) { n = ""; if (!a && !uc) { var gn = sessionStorage.getItem("cy_n"); if (/^[1-6]$/.test(gn || "")) n = gn; } }
+    if (n) { sessionStorage.setItem("cy_n", n); d.setAttribute("data-n", n); } else sessionStorage.removeItem("cy_n");
   } catch (e) {}
   d.setAttribute("data-v", v);
   d.classList.add("js");
@@ -552,7 +558,7 @@ footer a,.pie-cookies{min-height:44px;display:inline-flex;align-items:center}
         <p class="bajada">Si el perfil de tu despacho lleva meses parado, esa consulta se va a otro. Llevamos tus redes: grabamos en tu despacho, editamos, publicamos y te mandamos un informe con los datos.</p>
         <div class="acciones"><a class="boton cta-portada" href="#formulario" data-ir>Quiero que me llaméis <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg></a><a class="enlace" href="#caso">Ver un caso real</a></div>
         <p class="via-nota"><b>Te llamamos y vemos en qué punto te encuentras.</b> Tres preguntas rápidas, gratis y sin compromiso.</p>
-        <ul class="sellos"><li>✓ Sin permanencia</li><li>✓ Grabación en tu despacho</li><li>✓ Garantía de 30 consultas (plan Completo)</li></ul>
+        <ul class="sellos"><li>✓ Sin permanencia</li><li>✓ Grabación en tu despacho</li><li>✓ Informe con los datos</li></ul>
       </div>
       <div class="visual">
         <div class="marco"><img src="cy-abogados/movil.webp" width="1400" height="700" alt="Móvil con la pantalla apagada sobre el escritorio de cuero de un despacho" fetchpriority="high"><div class="etiqueta-foto" aria-hidden="true"><small><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true" style="vertical-align:-2px;margin-right:5px"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>Tu Instagram · última publicación</small><b>hace 7 meses</b></div></div>
@@ -577,13 +583,13 @@ footer a,.pie-cookies{min-height:44px;display:inline-flex;align-items:center}
       <div>
         <span class="pastilla">Para despachos y abogados de <em class="s">Sevilla</em></span>
         <h1>Dos planes. Un objetivo: más <em class="s">consultas.</em></h1>
-        <p class="bajada">En los dos grabamos en tu despacho, editamos, publicamos y contestamos por ti. El Completo suma el doble de contenido, un CRM para tus consultas y la garantía de 30 consultas en 60 días. Sin permanencia.</p>
+        <p class="bajada">En los dos grabamos en tu despacho, editamos, publicamos y contestamos por ti. El Completo suma el doble de contenido, un CRM para tus consultas y el informe semanal. Sin permanencia.</p>
         <div class="acciones"><a class="boton cta-portada" href="#formulario" data-ir>Ver cuál me encaja</a><a class="enlace" href="#planes">Comparar los planes</a></div>
         <p class="via-nota"><b>Te llamamos y vemos en qué punto te encuentras.</b> Tres preguntas rápidas, gratis y sin compromiso.</p>
       </div>
       <div class="visual mini-planes">
         <div class="mp"><h3>Presencia</h3><ul><li>8 reels al mes</li><li>1 carrusel y 8 historias</li><li>Grabación y edición</li><li>Informe mensual</li><li class="no">Sin CRM</li></ul></div>
-        <div class="mp top"><h3>Completo</h3><ul><li>15 reels al mes</li><li>2 carruseles y 15 historias</li><li>Grabación y edición</li><li>Informe semanal</li><li><b>CRM de consultas</b></li><li><b>30 consultas o mes gratis</b></li></ul></div>
+        <div class="mp top"><h3>Completo</h3><ul><li>15 reels al mes</li><li>2 carruseles y 15 historias</li><li>Grabación y edición</li><li>Informe semanal</li><li><b>CRM de consultas</b></li></ul></div>
       </div>
     </div>
     <!-- A4 · CRM -->
@@ -624,6 +630,29 @@ footer a,.pie-cookies{min-height:44px;display:inline-flex;align-items:center}
       </div>
     </div>
   </section>
+  <script>
+  // Anuncios nuevos (16/12/2026): la portada repite el titular y la foto del anuncio que ha visto. Ver MAPA-WEB.md.
+  (function () {
+    var d = document.documentElement, n = d.getAttribute("data-n"), v = d.getAttribute("data-v") || "a1";
+    var SEV = 'Para despachos y abogados de <em class="s">Sevilla</em>';
+    var T = {
+      "1": { p: SEV, h: 'Buen abogado. En redes, <em class="s">invisible.</em>', b: "Si no te ven, no te llaman. Llevamos las redes de tu despacho: grabamos en tu despacho, editamos, publicamos y te mandamos los datos.", f: "n1-sillones.webp", alt: "Sala de espera de un despacho con dos sillones de cuero vacíos", etq: true },
+      "2": { p: SEV, h: 'El boca a boca no llena <em class="s">la agenda.</em>', b: "Hay semanas sin una sola consulta nueva. Quien necesita abogado lo busca antes en el móvil: que te encuentre a ti.", f: "n2-agenda.webp", alt: "Agenda de cuero abierta con la semana en blanco y una pluma" },
+      "3": { h: 'No tienes tiempo para <em class="s">redes.</em>', b: "Tú a los juicios. Nosotros grabamos en tu despacho, editamos, publicamos y respondemos comentarios y mensajes.", f: "n3-toga.webp", alt: "Toga colgada junto a una mesa con un móvil y una pluma" },
+      "4": { p: SEV, h: 'Buscaba abogado. Entró en <em class="s">otro despacho.</em>', b: "El que sí aparecía en Instagram. Llevamos tus redes para que la próxima consulta entre en el tuyo.", f: "n4-portal.webp", alt: "Dos personas entrando por la puerta iluminada de un despacho en una calle de Sevilla" },
+      "5": { h: 'Su agenda, llena. ¿Y <em class="s">la tuya?</em>', b: "+60 reuniones al mes con potenciales clientes, en un caso real. Ahora hacemos lo mismo con despachos y abogados de Sevilla." },
+      "6": { p: SEV, h: 'Abogado: aquí podrían verte <em class="s">a ti.</em>', b: "Y escribirte para una consulta. Grabamos en tu despacho, editamos y publicamos para que, cuando te busquen, te encuentren.", f: "n6-movil.webp", alt: "Una persona en el sofá viendo en el móvil el vídeo de un abogado" }
+    };
+    var t = n && T[n], hero = document.querySelector('.heroe[data-h="' + v + '"]');
+    if (!t || !hero) return;
+    var h1 = hero.querySelector("h1"), b = hero.querySelector(".bajada"), p = hero.querySelector(".pastilla"), vis = hero.querySelector(".visual");
+    if (h1) h1.innerHTML = t.h;
+    if (b) b.textContent = t.b;
+    if (p && t.p) p.innerHTML = t.p;
+    if (vis && t.f) vis.innerHTML = '<div class="marco"><img src="cy-abogados/' + t.f + '" width="896" height="448" alt="' + t.alt + '" fetchpriority="high">' +
+      (t.etq ? '<div class="etiqueta-foto" aria-hidden="true"><small>Tu Instagram · última publicación</small><b>hace 7 meses</b></div>' : "") + "</div>";
+  })();
+  </script>
 
   <!-- ═════════ Cifras ═════════ -->
   <section class="cifras" id="cifras" aria-label="Resultados de un cliente">
@@ -632,7 +661,7 @@ footer a,.pie-cookies{min-height:44px;display:inline-flex;align-items:center}
         <li><b>+60</b><span>reuniones al mes con potenciales clientes, desde el primer mes</span></li>
         <li><b>+2,6 M</b><span>de visualizaciones en 12 vídeos de un cliente</span></li>
         <li><b>928 mil</b><span>visualizaciones en un solo vídeo</span></li>
-        <li><b>30</b><span>consultas en 60 días o el mes siguiente gratis (plan Completo)</span></li>
+        <li><b>10 de 12</b><span>vídeos por encima de 100 mil visualizaciones</span></li>
       </ul>
     </div>
   </section>
@@ -795,12 +824,12 @@ footer a,.pie-cookies{min-height:44px;display:inline-flex;align-items:center}
         <article class="plan top">
           <span class="marquita">Más completo</span><h3>Completo</h3>
           <ul>
-            <li>✓ Creación de marca del despacho</li><li>✓ 15 reels al mes</li><li>✓ 2 carruseles y 15 historias</li><li>✓ Grabación en tu despacho y edición</li><li>✓ Comentarios y mensajes</li><li>✓ Informe semanal con datos</li><li class="fuerte">✓ CRM de consultas y datos de ventas cada semana</li><li class="fuerte">✓ Garantía: 30 consultas en 60 días desde tu primer vídeo o el mes siguiente gratis</li>
+            <li>✓ Creación de marca del despacho</li><li>✓ 15 reels al mes</li><li>✓ 2 carruseles y 15 historias</li><li>✓ Grabación en tu despacho y edición</li><li>✓ Comentarios y mensajes</li><li>✓ Informe semanal con datos</li><li class="fuerte">✓ CRM de consultas y datos de ventas cada semana</li>
           </ul>
           <a class="boton" href="#formulario" data-ir data-plan="Completo">Me interesa Completo</a>
         </article>
       </div>
-      <p class="nota">Sin permanencia: mes a mes. El precio te lo damos cerrado después de la llamada, según lo que necesite tu despacho. La garantía del plan Completo va por escrito en el contrato.</p>
+      <p class="nota">Sin permanencia: mes a mes. El precio te lo damos cerrado después de la llamada, según lo que necesite tu despacho.</p>
     </div>
   </section>
 
@@ -866,8 +895,7 @@ footer a,.pie-cookies{min-height:44px;display:inline-flex;align-items:center}
         <details><summary>¿Qué trae el plan?</summary><p>Qué cambiar en el perfil de tu despacho para que quien te busque te escriba, qué vídeos grabar según tu especialidad, cuántas consultas puedes esperar y qué plan te encaja, con el precio cerrado.</p></details>
         <details><summary>¿Tengo que salir yo en los vídeos?</summary><p>Funciona mejor si sales tú, porque la gente contrata a personas. Te preparamos los guiones y te guiamos en la grabación. Si prefieres no salir, lo hablamos.</p></details>
         <details><summary>¿Cuánto cuesta?</summary><p>Depende de lo que necesite tu despacho: cuánto contenido y si quieres el CRM de consultas. Te damos el precio cerrado después de la llamada, sin letra pequeña. La grabación en tu despacho va incluida y no hay permanencia.</p></details>
-        <details><summary>¿Qué garantía tenéis?</summary><p>En el plan Completo, si en los 60 días desde tu primer vídeo publicado no te llegan 30 consultas, el mes siguiente es gratis. Las consultas se cuentan en tu CRM, así que las ves tú también. Las condiciones van por escrito en el contrato.</p></details>
-        <details><summary>¿Qué es el CRM de consultas?</summary><p>Un panel donde entra cada consulta que te llega, con su origen y en qué punto está: nueva, reunión o cliente. Cada semana ves cuántas consultas han llegado y cuántas se han convertido en clientes. Está incluido en el plan Completo.</p></details>
+                <details><summary>¿Qué es el CRM de consultas?</summary><p>Un panel donde entra cada consulta que te llega, con su origen y en qué punto está: nueva, reunión o cliente. Cada semana ves cuántas consultas han llegado y cuántas se han convertido en clientes. Está incluido en el plan Completo.</p></details>
         <details><summary>¿Hay permanencia?</summary><p>No. Trabajamos mes a mes. Si quieres dejarlo, nos lo dices por escrito con al menos 7 días de antelación antes de que empiece el mes siguiente.</p></details>
         <details><summary>¿Trabajáis fuera de Sevilla?</summary><p>Ahora mismo, solo con despachos y abogados de Sevilla y alrededores, porque grabamos en persona.</p></details>
       </div>
