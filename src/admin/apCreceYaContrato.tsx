@@ -96,7 +96,7 @@ export function ContratoCreceYa({ lead, planSugerido, aviso, onRecargar }: {
     <div style={{ marginTop: 12 }}>
       <label style={{ display: "block", fontSize: 12, color: C.mutedL, marginBottom: 5, fontWeight: 700 }}>Plan</label>
       <Sel value={plan} onChange={(v) => setPlan(v as Plan)} style={{ width: "100%", marginBottom: 10 }}
-        options={[{ v: "Completo", l: "Completo · 450 € + IVA al mes (con CRM y garantía)" }, { v: "Presencia", l: "Presencia · 290 € + IVA al mes" }]} />
+        options={[{ v: "Completo", l: "Completo · 450 € + IVA al mes (con CRM e informe semanal)" }, { v: "Presencia", l: "Presencia · 290 € + IVA al mes" }]} />
       <Campo label="Exclusividad por especialidad (opcional)" value={exclusiva} onChange={setExclusiva}
         placeholder="Ej.: Derecho de familia en Sevilla capital" ayuda="Si lo rellenas, sale en el Anexo I: no llevamos las redes de otro despacho de esa especialidad en ese ámbito." />
       <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>

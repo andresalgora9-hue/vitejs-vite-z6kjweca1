@@ -21,11 +21,10 @@ export const PLANES = {
   Completo: {
     precio: 450,
     lema: "Para llenar la agenda de consultas",
-    items: ["15 reels al mes", "2 carruseles y 15 historias", "Creación de marca del despacho", "Grabación en tu despacho y edición", "Comentarios y mensajes", "Informe semanal con datos", "CRM de consultas con datos de ventas cada semana", "Garantía de resultados"],
+    items: ["15 reels al mes", "2 carruseles y 15 historias", "Creación de marca del despacho", "Grabación en tu despacho y edición", "Comentarios y mensajes", "Informe semanal con datos", "CRM de consultas con datos de ventas cada semana"],
   },
 } as const;
 export type PlanId = keyof typeof PLANES;
-export const GARANTIA = { consultas: 30, dias: 60 };           // solo en el plan Completo
 // Caso real (Andrés, 03/12/2026): antes les llegaba un cliente cada tres meses; hoy, unas 80 reuniones al mes
 export const CASO = { cifra: "80", cifraTexto: "unas 80 reuniones", que: "reuniones al mes con potenciales clientes", antes: "un cliente cada tres meses", quien: "Expediente 360", sector: "consultoría de derecho penitenciario" };
 
@@ -58,7 +57,7 @@ const DOLOR: Record<string, (typeof DOLORES)[number]> = Object.fromEntries(DOLOR
 export const OBJECIONES: { id: string; l: string; r: (x: Calc) => string }[] = [
   { id: "precio", l: "Le parece caro", r: (x) => x.pagaCon ? `Con ${x.pagaCon} cliente${x.pagaCon === 1 ? "" : "s"} nuevo${x.pagaCon === 1 ? "" : "s"} al mes el plan está pagado. Pregúntale: «¿cuánto te deja un cliente?»` : "Pregúntale cuánto le deja un cliente de media: casi siempre con uno nuevo al mes el plan está pagado." },
   { id: "tiempo", l: "No tiene tiempo", r: () => "Solo le pedimos una mañana al mes para grabar en su despacho. Guion, edición, publicación y mensajes los hacemos nosotros." },
-  { id: "intento", l: "Ya lo intentó y no funcionó", r: (x) => x.plan === "Completo" ? `Por eso lleva informe y datos de ventas cada semana y la garantía: si en los ${GARANTIA.dias} días desde su primer vídeo publicado no le llegan ${GARANTIA.consultas} consultas, el mes siguiente es gratis.` : "Por eso cada mes le enseñamos con datos qué ha funcionado. Y si quiere garantía, el plan Completo la lleva." },
+  { id: "intento", l: "Ya lo intentó y no funcionó", r: (x) => x.plan === "Completo" ? "Por eso lleva el CRM y el informe con datos cada semana: ve de dónde llega cada consulta y qué cambiamos si algo no funciona." : "Por eso cada mes le enseñamos con datos qué ha funcionado y qué cambiamos." },
   { id: "serio", l: "Deontología o el Colegio", r: () => "El contenido es informativo y profesional: sin promesas de resultados ni captación agresiva. Lo revisa antes de que se publique." },
   { id: "pensar", l: "Lo tiene que pensar", r: () => "«Claro. Para pensarlo bien, ¿qué te falta ver: el precio, el tiempo que te va a llevar o si va a funcionar?» Resuelve eso y vuelve a cerrar." },
   { id: "socio", l: "Lo tiene que hablar con su socio", r: () => "Propón 15 minutos con el socio esta misma semana y preséntaselo tú. Deja la fecha puesta antes de colgar." },
@@ -158,8 +157,8 @@ const PASOS: { id: string; t: string; guion: Guion }[] = [
     const quiere = n(d.objetivo) ? `quieres llegar a unas ${n(d.objetivo)} consultas al mes de forma constante` : "quieres más clientes de forma constante";
     const p = PLANES[x.plan];
     return x.plan === "Completo"
-      ? [`«Por lo que me dices, ${quiere}. Para eso te recomiendo el plan Completo, de ${p.precio} € más IVA: el doble de contenido, la grabación, el CRM con tus consultas, el informe y los datos de ventas cada semana, y la garantía: si en los ${GARANTIA.dias} días desde tu primer vídeo publicado no te llegan ${GARANTIA.consultas} consultas, el mes siguiente es gratis.`, `Si prefieres empezar más tranquilo, tienes el de ${PLANES.Presencia.precio}, pero ese no lleva ni el CRM ni la garantía.»`, "Y te callas: espera a que hable él."]
-      : [`«Por lo que me dices, ${quiere}. Para empezar te recomiendo el plan Presencia, de ${p.precio} € más IVA: 8 reels al mes, la grabación en tu despacho, comentarios y mensajes e informe cada mes.`, `Si quieres ir a por más consultas, el Completo, de ${PLANES.Completo.precio}, lleva el doble de contenido, el CRM y la garantía.»`, "Y te callas: espera a que hable él."];
+      ? [`«Por lo que me dices, ${quiere}. Para eso te recomiendo el plan Completo, de ${p.precio} € más IVA: el doble de contenido, la grabación, el CRM con tus consultas, el informe y los datos de ventas cada semana.`, `Si prefieres empezar más tranquilo, tienes el de ${PLANES.Presencia.precio}, pero ese no lleva el CRM ni los datos de ventas cada semana.»`, "Y te callas: espera a que hable él."]
+      : [`«Por lo que me dices, ${quiere}. Para empezar te recomiendo el plan Presencia, de ${p.precio} € más IVA: 8 reels al mes, la grabación en tu despacho, comentarios y mensajes e informe cada mes.`, `Si quieres ir a por más consultas, el Completo, de ${PLANES.Completo.precio}, lleva el doble de contenido, el CRM y el informe cada semana.»`, "Y te callas: espera a que hable él."];
   } },
   { id: "objeciones", t: "Objeciones", guion: () => ["Si duda, pregunta directamente: «¿Qué te frena?». Marca lo que diga y usa la respuesta."] },
   { id: "cierre", t: "Cierre", guion: (d, x) => [
@@ -367,7 +366,7 @@ export function Llamada({ lead, onGuardar, onCerrar, onPresentar, onGanar }: {
               <div key={id} role="button" onClick={() => set("plan")(id)} style={{ textAlign: "left", cursor: "pointer", fontFamily: F, background: rec ? C.card : C.bg, border: "1px solid " + (rec ? C.green : C.border), borderRadius: 14, padding: 14, color: C.text }}>
                 <div style={{ display: "flex", justifyContent: "space-between", gap: 8 }}><b style={{ fontSize: 16 }}>{id}</b>{rec && <span style={{ fontSize: 11, fontWeight: 800, color: C.green }}>LE RECOMIENDAS ESTE</span>}</div>
                 <div style={{ fontSize: 22, fontWeight: 800, margin: "4px 0 8px" }}>{p.precio} € <span style={{ fontSize: 13, color: C.mutedL, fontWeight: 600 }}>+ IVA/mes</span></div>
-                {p.items.map((it) => <div key={it} style={{ fontSize: 13, color: C.mutedL, lineHeight: 1.6 }}>· {it === "Garantía de resultados" ? `Garantía: ${GARANTIA.consultas} consultas en ${GARANTIA.dias} días o el mes siguiente gratis` : it}</div>)}
+                {p.items.map((it) => <div key={it} style={{ fontSize: 13, color: C.mutedL, lineHeight: 1.6 }}>· {it}</div>)}
               </div>
             );
           })}
@@ -548,7 +547,7 @@ const Tarjeta = ({ children, style }: { children: React.ReactNode; style?: React
 );
 
 export type Lam = { id: string; f: (num: number, total: number) => React.ReactNode };
-const ORDEN = ["portada", "contado", "dolor", "coste", "caso", "solucion", "ideas", "planes", "garantia", "empezar", "cierre"];
+const ORDEN = ["portada", "contado", "dolor", "coste", "caso", "solucion", "ideas", "planes", "empezar", "cierre"];
 export function construirLaminas(lead: LeadBase, d: Diag): Lam[] {
   const x = calcular(d, lead);
   const per = PERFILES[x.perfil];
@@ -714,7 +713,7 @@ export function construirLaminas(lead: LeadBase, d: Diag): Lam[] {
               <div style={{ fontSize: 16, color: P_.plataOsc, marginTop: 2 }}>{p.lema}</div>
               <div style={{ fontSize: 46, fontWeight: 800, marginTop: 14, letterSpacing: "-0.02em" }}>{p.precio} € <span style={{ fontSize: 18, fontWeight: 500, color: P_.plata }}>+ IVA al mes</span></div>
               <div style={{ marginTop: 14, display: "flex", flexDirection: "column", gap: 7 }}>
-                {p.items.map((it) => <div key={it} style={{ fontSize: 17, display: "flex", gap: 10 }}><span style={{ color: P_.conac }}>—</span>{it === "Garantía de resultados" ? `Garantía: ${GARANTIA.consultas} consultas en ${GARANTIA.dias} días o el mes siguiente gratis` : it}</div>)}
+                {p.items.map((it) => <div key={it} style={{ fontSize: 17, display: "flex", gap: 10 }}><span style={{ color: P_.conac }}>—</span>{it}</div>)}
               </div>
             </div>
           );
@@ -724,18 +723,7 @@ export function construirLaminas(lead: LeadBase, d: Diag): Lam[] {
     </Lamina>
   ));
 
-  // 9 · Garantía (solo Completo)
-  if (x.plan === "Completo") add("garantia", (nm, t) => (
-    <Lamina num={nm} total={t}>
-      <Antetitulo>Nuestra garantía</Antetitulo>
-      <div style={{ flex: 1, display: "flex", flexDirection: "column", justifyContent: "center" }}>
-        <Titular a={`Si en los ${GARANTIA.dias} días desde tu primer vídeo publicado no te llegan ${GARANTIA.consultas} consultas,`} b="el mes siguiente es gratis." size={60} />
-        <div style={{ fontSize: 19, color: P_.plataOsc, marginTop: 30 }}>Las consultas se cuentan en tu CRM, así que las ves tú también. Las condiciones van por escrito en el contrato.</div>
-      </div>
-    </Lamina>
-  ));
-
-  // 10 · Cómo empezamos
+  // 9 · Cómo empezamos
   add("empezar", (nm, t) => (
     <Lamina num={nm} total={t}>
       <Antetitulo>Cómo empezamos</Antetitulo>
@@ -753,7 +741,7 @@ export function construirLaminas(lead: LeadBase, d: Diag): Lam[] {
     </Lamina>
   ));
 
-  // 11 · Cierre
+  // 10 · Cierre
   add("cierre", (nm, t) => (
     <Lamina num={nm} total={t}>
       <div style={{ flex: 1, display: "flex", flexDirection: "column", justifyContent: "center", alignItems: "center", textAlign: "center" }}>
