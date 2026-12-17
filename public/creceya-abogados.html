@@ -865,7 +865,7 @@ footer a,.pie-cookies{min-height:44px;display:inline-flex;align-items:center}
               <div class="campo"><label for="telefono">Teléfono</label><input id="telefono" type="tel" inputmode="tel" autocomplete="tel" maxlength="20" placeholder="600 000 000"><div class="error-campo" id="e-telefono">Escribe un teléfono de 9 cifras.</div></div>
               <div class="campo"><label for="instagram">Instagram del despacho <span>(opcional)</span></label><input id="instagram" autocomplete="off" maxlength="80" placeholder="@tudespacho"></div>
               <div class="oculto-bot" aria-hidden="true"><label for="web">Web</label><input id="web" tabindex="-1" autocomplete="off"></div>
-              <label class="acepto"><input type="checkbox" id="acepto"><span>Acepto que CreceYa me llame y he leído la <a href="creceya-legal.html#privacidad" target="_blank" rel="noopener">política de privacidad</a>.</span></label>
+              <label class="acepto"><input type="checkbox" id="acepto"><span>Acepto que CreceYa me llame y mida sus anuncios con Meta, y he leído la <a href="creceya-legal.html#privacidad" target="_blank" rel="noopener">política de privacidad</a>.</span></label>
               <div class="error-campo" id="e-acepto" style="margin:-6px 0 12px">Marca la casilla para que podamos llamarte.</div>
               <p class="capa-legal">Responsable: Andrés Algora Marín (OficioYa y CreceYa). Finalidad: llamarte y prepararte la propuesta. Derechos: acceso, rectificación, supresión y los demás que te reconoce la ley, en admin@algoracompound.com.</p>
               <button type="submit" class="boton oscuro" id="enviar" style="width:100%">Que me llamen</button>
@@ -1085,7 +1085,7 @@ footer a,.pie-cookies{min-height:44px;display:inline-flex;align-items:center}
     if (!PUBLICADA) { terminado(nombre); document.getElementById("nota-previa").hidden = false; return; }
 
     var mensaje = ["Abogados", "Quiere que le llamemos", r.despacho && "Trabaja: " + r.despacho, r.redes && "Redes hoy: " + r.redes, planInteres && "Le interesa: " + planInteres, "Anuncio: " + v().toUpperCase()].filter(Boolean).join(" · ");
-    var origen = Object.assign({}, ORIGEN, { landing: LANDING, variante: "abogados-v3-llamada-" + v() });
+    var origen = Object.assign({}, ORIGEN, { landing: LANDING, variante: "abogados-v3-llamada-" + v(), cm: "1", ua: String(navigator.userAgent || "").slice(0, 300) });
     var fbp = galleta("_fbp"), fbc = galleta("_fbc"); if (fbp) origen.fbp = fbp; if (fbc) origen.fbc = fbc; else if (ORIGEN.fbclid) origen.fbc = "fb.1." + Date.now() + "." + ORIGEN.fbclid;
     var cuerpo = { nombre: nombre, email: email, telefono: tel(document.getElementById("telefono").value), instagram: document.getElementById("instagram").value.trim(), sector: "despacho_abogados", mensaje: mensaje, especialidad: r.especialidad, gestion_actual: r.gestion, web: document.getElementById("web").value, origen: origen };
     var boton = document.getElementById("enviar"); enviando = true; boton.disabled = true; boton.textContent = "Enviando…";
