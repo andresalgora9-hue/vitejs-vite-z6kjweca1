@@ -1,7 +1,7 @@
 # MAPA DE LA WEB · aficioya.com
 
 **Léelo antes de tocar cualquier página o anuncio.** Dice qué página es cada cosa, en qué archivo está, qué campaña le manda gente y a dónde van los datos.
-Última revisión: 16/12/2026.
+Última revisión: 17/12/2026.
 
 ---
 
@@ -13,7 +13,7 @@
 | Landings y páginas sueltas | `public/<nombre>.html` → se ven en `aficioya.com/<nombre>.html` (y sin `.html` si tienen regla en `vercel.json`). |
 | App (portada, clientes, profesionales, admin) | `src/` (React). Admin: `src/admin/AdminPanel.tsx` y `src/admin/ap*.tsx`. |
 | Web propia de cada profesional | `aficioya.com/pro/<slug>` → `api/pro.js`. |
-| Subdominio de CreceYa | `creceya.aficioya.com` → `/agencia` (general), `/abogados`, `/clinicas`, `/legal`. Reglas en `vercel.json`. |
+| Subdominio de CreceYa | `creceya.aficioya.com` → `/agencia` (general), `/abogados`, `/agenda` (Agenda llena: anuncios + redes, Sevilla), `/clinicas`, `/legal`. Reglas en `vercel.json`. |
 | Imágenes de CreceYa abogados | `public/cy-abogados/` |
 | Scripts comunes de las landings | `public/oy-consent.js` (cookies y píxeles), `oy-contacto.js` (llamar o WhatsApp solo tras dejar datos), `oy-sesion.js`, `oy-geo.js` (Córdoba: ciudad según dónde está quien hace clic), `oy-guia.js` (guías), `oy-ab.js` y `oy-ab-fondo.js` (tests antiguos). |
 | Base de datos y funciones | Supabase `rjwojxwrsbvwwshwwpvq`. Código de funciones en `supabase/functions/`. |
@@ -55,6 +55,15 @@ Lo primero que hay que mirar: **qué anuncio manda a qué página**. Datos sacad
 | A1 Te buscan, A3 Dos planes, A4 CRM, A5 Entre juicios | pausados | | | |
 
 **Regla para anuncios nuevos de CreceYa:** el nombre empieza por la portada que les toca (`A1`…`A5`); si el creativo es nuevo, se añade `-N7`, `-N8`… y su titular y foto en el bloque «Anuncios nuevos» de `creceya-abogados.html`.
+
+### Meta · CreceYa — Agenda llena · Negocios con cita Sevilla (Browser 3) · PREPARADA, SIN PUBLICAR (17/12/2026)
+
+- Página: `aficioya.com/creceya-agenda` = `creceya.aficioya.com/agenda` → **`public/creceya-agenda.html`**
+- Oferta: anuncios + redes para cualquier negocio con cita de Sevilla. Alta y primer mes 980 € + IVA, después 800 € + IVA/mes, sin permanencia; inversión en anuncios aparte, del cliente, mínimo 400 €/mes; CRM completo para el cliente si se queda 3 meses (si se va antes, vista de solo lectura). **La página no enseña el precio**: todo a llamada.
+- URL del anuncio: `https://www.aficioya.com/creceya-agenda?utm_source=meta&utm_medium=paid&utm_campaign=creceya_agenda&utm_content={{ad.name}}`
+- Los leads van a `creceya_solicitar` → CRM de CreceYa con `origen.variante = agenda-sevilla-v1-a1…a5`, `especialidad` = tipo de negocio, `presupuesto` = inversión en anuncios (`menos_200` · `200_400` · `400_700` · `mas_700`) y `mensaje` empezando por «Agenda llena».
+- **El nombre del anuncio elige la portada** (`A1`…`A5` al principio): A1 Huecos libres · A2 Anuncios y redes · A3 Preguntan y no reservan · A4 Sin tiempo · A5 Caso real. Para verlo sin anuncio: `?a=1…5`.
+- Imágenes de los anuncios: `CreceYa-Agenda-A1-Huecos-libres.jpg` … `A5-Caso-real.jpg` (1080×1350), enviadas por Claude en el chat del 17/12/2026 (el proyecto de Claude está lleno).
 
 ### Google Ads · Clientes_Valencia_Pintura · ACTIVA
 
@@ -123,12 +132,13 @@ Las `-b` y `-c` de Córdoba (`pintores-cordoba-b`, `quitar-gotele-cordoba-c`…)
 ## 4. Índice completo de páginas
 
 <!-- INDICE:INICIO -->
-_Generado con `python3 scripts/mapa-web.py`: 496 páginas en `public/`. Ruta = lo que va detrás de aficioya.com; archivo = `public/` + nombre + `.html`._
+_Generado con `python3 scripts/mapa-web.py`: 497 páginas en `public/`. Ruta = lo que va detrás de aficioya.com; archivo = `public/` + nombre + `.html`._
 
-### CreceYa (agencia de redes) (6)
+### CreceYa (agencia de redes) (7)
 
 - `/creceya-abogados` · CreceYa Abogados Sevilla · → creceya_solicitar
 - `/creceya-agencia` · CreceYa Agencia · → creceya_huecos, creceya_solicitar
+- `/creceya-agenda` · CreceYa · Te llenamos la agenda · Sevilla · → creceya_solicitar
 - `/creceya-firmar` · CreceYa · Firma tu contrato · → función creceya-contrato · _noindex_
 - `/creceya-legal` · CreceYa Textos legales
 - `/creceya` · CreceYa · Redes sociales para clínicas estéticas en Sevilla · → creceya_solicitar

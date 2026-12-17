@@ -76,6 +76,16 @@
       "destination": "/creceya-legal.html"
     },
     {
+      "source": "/agenda",
+      "has": [
+        {
+          "type": "host",
+          "value": "creceya.aficioya.com"
+        }
+      ],
+      "destination": "/creceya-agenda.html"
+    },
+    {
       "source": "/((?!creceya).*)",
       "has": [
         {
@@ -96,6 +106,10 @@
     {
       "source": "/creceya-agencia",
       "destination": "/creceya-agencia.html"
+    },
+    {
+      "source": "/creceya-agenda",
+      "destination": "/creceya-agenda.html"
     },
     {
       "source": "/creceya-legal",
