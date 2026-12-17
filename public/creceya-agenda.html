@@ -1,0 +1,889 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="claude:viewport-fit-sides" content="cover">
+<title>CreceYa · Te llenamos la agenda · Sevilla</title>
+<meta name="description" content="Anuncios y redes para negocios con cita de Sevilla, con un solo objetivo: que te reserven. Grabamos en tu local, gestionamos tus anuncios y cada contacto entra en tu CRM. Sin permanencia.">
+<link rel="canonical" href="https://creceya.aficioya.com/agenda">
+<meta property="og:title" content="CreceYa · Te llenamos la agenda">
+<meta property="og:description" content="Anuncios que traen citas y redes que dan confianza. Para negocios con cita de Sevilla. Sin permanencia.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://creceya.aficioya.com/agenda">
+<meta property="og:image" content="https://aficioya.com/cy-abogados/agenda-noviembre.webp">
+<meta name="theme-color" content="#F4F1EC">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2315120E'/%3E%3Cpath d='M9 21l5-5 3 3 6-7' stroke='%23E8862A' stroke-width='3' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<script>
+// CreceYa · Agenda llena (17/12/2026): anuncios + redes para negocios con cita de Sevilla.
+// Cada anuncio tiene su portada: ?a=1…5, o utm_content que empiece por A1…A5
+// (A1 Huecos libres, A2 Anuncios y redes, A3 Preguntan y no reservan, A4 Sin tiempo, A5 Caso real). Ver MAPA-WEB.md.
+(function () {
+  var d = document.documentElement, v = "a1";
+  try {
+    var q = new URLSearchParams(location.search);
+    var a = (q.get("a") || "").replace(/\D/g, "");
+    var uc = (q.get("utm_content") || "").match(/^\s*A([1-5])/i);
+    if (a >= 1 && a <= 5) v = "a" + a;
+    else if (uc) v = "a" + uc[1];
+    else { var g = sessionStorage.getItem("cy_ag_v"); if (/^a[1-5]$/.test(g || "")) v = g; }
+    sessionStorage.setItem("cy_ag_v", v);
+  } catch (e) {}
+  d.setAttribute("data-v", v);
+  d.classList.add("js");
+  if (!/(^|\.)aficioya\.com$/.test(location.hostname)) d.classList.add("previa");
+})();
+</script>
+<style>
+/* VOICE  directo y cercano, de negocio de barrio: hablamos de citas, no de "presencia digital"
+   IDEA   la agenda de la semana: huecos libres que se llenan (anuncios + redes + seguimiento)
+   COLOUR arena #F4F1EC de fondo con brillo, tinta #15120E, naranja OficioYa #E8862A como único acento
+   TYPE   DM Sans para todo; Instrument Serif cursiva solo en la palabra clave (como en los anuncios) */
+@font-face{font-family:"DM Sans";src:url("cy-fuentes/dm-sans.woff2") format("woff2");font-weight:100 1000;font-style:normal;font-display:swap}
+@font-face{font-family:"Instrument Serif";src:url("cy-fuentes/instrument-serif-italic.woff2") format("woff2");font-weight:400;font-style:italic;font-display:swap}
+:root{color-scheme:light;--tinta:#15120E;--tinta-2:#5B544C;--tinta-3:#8A8279;--blanco:#FFFFFF;--arena:#F4F1EC;--arena-2:#EAE4DB;--naranja:#E8862A;--naranja-hondo:#B4600F;--naranja-suave:#FDEBD8;--noche:#15120E;--noche-2:#221D17;--linea:rgba(21,18,14,.12);--linea-osc:rgba(255,255,255,.14);--claro-2:#CFC8BF;--verde:#1F8A4C;--error:#B3261E;--serif:"Instrument Serif",Georgia,serif;--gut:max(20px,5vw,env(safe-area-inset-left,0px))}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+body{margin:0;background:var(--arena);color:var(--tinta);font:17px/1.55 "DM Sans",system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+em.s{font-family:var(--serif);font-style:italic;font-weight:400;letter-spacing:-.005em}
+.env{width:100%;max-width:1200px;margin:0 auto;padding-left:var(--gut);padding-right:max(20px,5vw,env(safe-area-inset-right,0px))}
+:focus-visible{outline:3px solid var(--naranja-hondo);outline-offset:3px}
+.noche :focus-visible{outline-color:var(--naranja)}
+.salta{position:absolute;left:-9999px;top:8px;background:var(--tinta);color:#fff;padding:10px 16px;border-radius:10px;z-index:60}
+.salta:focus{left:12px}
+
+/* Botones */
+.boton{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:54px;padding:14px 26px;border:0;border-radius:999px;background:var(--naranja);color:var(--tinta);font:800 17px/1.2 "DM Sans",system-ui,sans-serif;text-decoration:none;cursor:pointer;box-shadow:0 14px 30px rgba(232,134,42,.35),inset 0 1px 0 rgba(255,255,255,.45);transition:transform .15s,box-shadow .15s}
+.boton:hover{transform:translateY(-1px);box-shadow:0 18px 36px rgba(232,134,42,.42),inset 0 1px 0 rgba(255,255,255,.45)}
+.boton.oscuro{background:var(--tinta);color:#fff;box-shadow:0 12px 26px rgba(21,18,14,.25)}
+.boton[disabled]{opacity:.55;cursor:not-allowed;transform:none}
+
+/* Vista previa: elegir anuncio (no sale en aficioya.com) */
+.selector{display:none}
+.previa .selector{display:flex;position:sticky;top:0;z-index:30;gap:6px;align-items:center;overflow-x:auto;white-space:nowrap;padding:8px var(--gut);background:var(--tinta);font-size:13px;color:var(--claro-2)}
+.selector b{flex:none;margin-right:4px;color:#fff}
+.selector button{flex:none;min-height:34px;padding:4px 11px;border-radius:999px;border:1px solid var(--linea-osc);background:transparent;color:var(--claro-2);font:600 13px "DM Sans",sans-serif;cursor:pointer}
+.selector button[aria-pressed="true"]{background:var(--naranja);color:var(--tinta);border-color:transparent}
+
+/* Cabecera */
+.cabecera{position:absolute;left:0;right:0;z-index:5}
+.cabecera .env{display:flex;justify-content:space-between;align-items:center;gap:16px;padding-top:18px}
+.marca{display:flex;flex-direction:column;text-decoration:none;line-height:1}
+.marca b{font-size:26px;font-weight:900;letter-spacing:-.02em}
+.marca b i,.marca small u{font-style:normal;text-decoration:none;color:var(--naranja)}
+.marca small{margin-top:4px;font-size:13px;font-weight:500;color:var(--tinta-2)}
+.marca small i{font-style:normal;font-weight:900;color:var(--tinta)}
+.cabecera .boton{min-height:44px;padding:10px 18px;font-size:15px;box-shadow:0 8px 18px rgba(232,134,42,.3)}
+
+/* Orden de secciones según el anuncio */
+main{display:flex;flex-direction:column}
+main>*{order:5}
+main>.portada{order:0}
+main>#sistema{order:1}
+main>#reservar{order:3}
+main>#caso{order:4}
+main>#suena{order:5}
+main>#tuparte{order:6}
+main>#incluye{order:7}
+main>#crm{order:8}
+main>#preguntas{order:10}
+main>.cierre{order:11}
+[data-v=a3] main>#crm{order:2}
+[data-v=a4] main>#tuparte{order:2}
+[data-v=a5] main>#caso{order:2}
+
+/* Portada */
+.portada{position:relative;overflow:hidden;padding:92px 0 40px;background:radial-gradient(ellipse 80% 60% at 85% 10%,#FFF6EC 0%,rgba(255,246,236,0) 60%),linear-gradient(180deg,#FBF8F4 0%,var(--arena) 100%)}
+.portada::before{content:"";position:absolute;right:-180px;top:-140px;width:520px;height:520px;border-radius:50%;background:radial-gradient(circle,rgba(232,134,42,.22) 0%,rgba(232,134,42,0) 65%);pointer-events:none}
+.heroe{display:none;position:relative;z-index:1;gap:30px}
+[data-v=a1] .heroe[data-h=a1],[data-v=a2] .heroe[data-h=a2],[data-v=a3] .heroe[data-h=a3],[data-v=a4] .heroe[data-h=a4],[data-v=a5] .heroe[data-h=a5]{display:grid}
+.pastilla{display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border-radius:999px;background:#fff;border:1.5px solid var(--linea);color:var(--tinta);font-size:14.5px;font-weight:700;box-shadow:0 6px 16px rgba(21,18,14,.06)}
+.pastilla i{width:9px;height:9px;border-radius:50%;background:var(--naranja);box-shadow:0 0 0 4px rgba(232,134,42,.2)}
+.portada h1{margin:16px 0 0;font-size:clamp(38px,7.4vw,72px);line-height:1.02;font-weight:850;letter-spacing:-.04em}
+.portada h1 em.s{font-size:1.12em;color:var(--naranja-hondo)}
+.cifra-h{display:block;font-size:clamp(92px,17vw,168px);line-height:.88;font-weight:900;letter-spacing:-.06em;color:var(--naranja)}
+.portada .bajada{margin:18px 0 0;max-width:560px;font-size:18.5px;color:var(--tinta-2)}
+.acciones{display:flex;flex-wrap:wrap;align-items:center;gap:14px 22px;margin-top:26px}
+.sellos{display:flex;flex-wrap:wrap;gap:8px 16px;margin:20px 0 0;padding:0;list-style:none;font-size:15px;font-weight:700;color:var(--tinta)}
+.sellos li{display:flex;align-items:center;gap:7px}
+.visual{position:relative}
+.caso-mini{display:inline-flex;align-items:center;gap:12px;margin-top:18px;padding:10px 16px 10px 12px;border-radius:16px;background:#fff;border:1px solid var(--linea);box-shadow:0 8px 20px rgba(21,18,14,.06);text-decoration:none;font-size:14.5px;font-weight:600;color:var(--tinta-2)}
+.caso-mini b{font-size:24px;font-weight:900;letter-spacing:-.03em;color:var(--naranja-hondo)}
+.caso-mini u{text-decoration:none;font-weight:800;color:var(--tinta)}
+@media (max-width:959px){.heroe{gap:26px}.portada .bajada{font-size:17px}}
+@media (min-width:960px){.portada{padding:140px 0 96px}.heroe{grid-template-columns:1.05fr .95fr;align-items:center;gap:56px}}
+
+/* La agenda de la semana */
+.agenda{position:relative;max-width:470px;margin:0 auto;padding:18px 16px 16px;border-radius:24px;background:#fff;border:1px solid var(--linea);box-shadow:0 40px 80px rgba(21,18,14,.16),0 8px 20px rgba(21,18,14,.06)}
+@media (min-width:960px){.agenda{margin:0 0 0 auto}}
+.ag-cab{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px}
+.ag-cab b{font-size:17px;letter-spacing:-.01em}
+.ag-cab small{display:block;font-size:13px;font-weight:600;color:var(--tinta-3)}
+.estado{padding:6px 12px;border-radius:999px;font-size:13px;font-weight:800;white-space:nowrap;background:var(--naranja-suave);color:var(--naranja-hondo)}
+.ag-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+.ag-dia>span{display:block;text-align:center;font-size:12px;font-weight:800;letter-spacing:.06em;color:var(--tinta-3);padding-bottom:6px}
+.ag-dia{display:flex;flex-direction:column;gap:6px}
+.hueco{min-height:42px;padding:7px 6px;border-radius:10px;background:var(--naranja-suave);border-left:3px solid var(--naranja);font-size:11px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;line-height:1.25;font-weight:700;color:var(--tinta)}
+.hueco small{display:block;font-weight:600;color:var(--tinta-2)}
+[data-v=a1] .agenda .hueco.x{background:repeating-linear-gradient(135deg,#FAF8F5 0 6px,#F2EEE8 6px 12px);border:1.5px dashed #D6CFC5;border-left-width:1.5px;color:var(--tinta-3)}
+[data-v=a1] .agenda .hueco.x small{color:transparent}
+[data-v=a1] .agenda .hueco.x b{font-size:0}
+[data-v=a1] .agenda .hueco.x b::after{content:"Libre";font-size:11px;color:#A79E92}
+@media (min-width:600px){.hueco{font-size:12.5px;padding:8px 8px}[data-v=a1] .agenda .hueco.x b::after{font-size:12.5px}}
+.sello-ag{position:absolute;padding:12px 16px;border-radius:16px;background:var(--tinta);color:#fff;box-shadow:0 18px 36px rgba(21,18,14,.3)}
+.sello-ag b{display:block;font-size:22px;line-height:1.05;font-weight:900;letter-spacing:-.02em}
+.sello-ag b em{font-style:normal;color:var(--naranja)}
+.sello-ag small{display:block;font-size:13px;font-weight:600;color:var(--claro-2)}
+.sello-ag.abajo{right:-8px;bottom:-22px}
+.sello-ag.arriba{left:-8px;top:-22px;background:var(--naranja);color:var(--tinta)}
+.sello-ag.arriba small{color:#4A2A0A}
+@media (min-width:960px){.sello-ag.abajo{right:-26px}.sello-ag.arriba{left:-30px}}
+.chips{position:absolute;inset:auto 0 -26px 0;display:flex;flex-direction:column;align-items:flex-start;gap:8px;padding-left:4px}
+.chip-flujo{display:inline-flex;align-items:center;gap:8px;padding:9px 13px;border-radius:999px;background:var(--tinta);color:#fff;font-size:13.5px;font-weight:700;box-shadow:0 12px 26px rgba(21,18,14,.28)}
+.chip-flujo i{font-style:normal;color:var(--naranja)}
+
+/* A3: el chat que se queda en visto */
+.chat{max-width:440px;margin:0 auto;padding:16px;border-radius:26px;background:#EDE7DE;border:1px solid var(--linea);box-shadow:0 40px 80px rgba(21,18,14,.16)}
+@media (min-width:960px){.chat{margin:0 0 0 auto}}
+.chat-cab{display:flex;align-items:center;gap:10px;padding:2px 4px 12px;border-bottom:1px solid var(--linea);margin-bottom:12px}
+.chat-cab .av{width:38px;height:38px;border-radius:50%;background:#CFC8BF;display:grid;place-items:center;font-weight:800;color:#fff}
+.chat-cab b{font-size:15px}.chat-cab small{display:block;font-size:12.5px;color:var(--tinta-3)}
+.burbuja{max-width:82%;margin:0 0 8px;padding:10px 13px;border-radius:16px;font-size:15px;line-height:1.35;box-shadow:0 1px 1px rgba(0,0,0,.06)}
+.burbuja.ella{background:#fff;border-top-left-radius:4px}
+.burbuja.yo{margin-left:auto;background:#DCF3D6;border-top-right-radius:4px}
+.burbuja small{display:block;margin-top:3px;font-size:11.5px;color:var(--tinta-3);text-align:right}
+.silencio{display:flex;align-items:center;gap:10px;margin:12px 0;font-size:13px;font-weight:700;color:var(--tinta-3)}
+.silencio::before,.silencio::after{content:"";flex:1;height:1px;background:var(--linea)}
+.rescate{display:flex;gap:12px;align-items:center;margin-top:12px;padding:12px 14px;border-radius:16px;background:var(--tinta);color:#fff}
+.rescate .ico{flex:none;width:36px;height:36px;border-radius:10px;display:grid;place-items:center;background:var(--naranja)}
+.rescate b{display:block;font-size:15px}.rescate small{display:block;font-size:13px;color:var(--claro-2)}
+
+/* A5: la agenda real */
+.ventana{padding:2px;border-radius:22px;background:linear-gradient(135deg,#fff 0%,#D9D2C8 50%,#fff 100%);box-shadow:0 40px 80px rgba(21,18,14,.18)}
+.ventana .dentro{border-radius:20px;overflow:hidden;background:#fff}
+.barra{display:flex;align-items:center;gap:8px;padding:11px 16px;background:var(--tinta);color:var(--claro-2);font-size:13.5px;font-weight:600}
+.barra i{width:10px;height:10px;border-radius:50%;background:#3A332B}
+.barra span{margin-left:6px}
+.pie-foto{margin:12px 0 0;font-size:15px;color:var(--tinta-2)}
+
+/* Bloques */
+.bloque{position:relative;padding:60px 0}
+@media (min-width:860px){.bloque{padding:84px 0}}
+.blanco{background:#fff}
+.noche{background:var(--noche);color:#fff}
+.antetitulo{margin:0 0 12px;font-size:16px;font-weight:800;color:var(--naranja-hondo)}
+.noche .antetitulo{color:var(--naranja)}
+.titulo{margin:0;font-size:clamp(31px,5.2vw,52px);line-height:1.05;font-weight:850;letter-spacing:-.035em}
+.titulo em.s{font-size:1.12em;color:var(--naranja-hondo)}
+.noche .titulo em.s{color:var(--naranja)}
+.bloque .bajada{margin:16px 0 0;max-width:680px;font-size:18px;color:var(--tinta-2)}
+.noche .bajada{color:var(--claro-2)}
+
+/* El sistema: 3 pasos */
+.pasos{display:grid;gap:10px;margin:30px 0 0;padding:0;list-style:none;counter-reset:p}
+.pasos li{counter-increment:p;position:relative;display:grid;grid-template-columns:40px minmax(0,1fr);column-gap:14px;row-gap:4px;align-content:start;padding:20px 18px;border-radius:22px;background:#fff;border:1px solid var(--linea);box-shadow:0 18px 40px rgba(21,18,14,.06)}
+.pasos li::before{grid-row:1/span 3;content:counter(p);width:40px;height:40px;display:grid;place-items:center;border-radius:50%;background:var(--tinta);color:#fff;font-weight:900}
+.pasos li.meta{background:var(--tinta);color:#fff;border-color:var(--tinta)}
+.pasos li.meta::before{background:var(--naranja);color:var(--tinta)}
+.pasos h3{margin:0;font-size:21px;line-height:1.2;letter-spacing:-.02em}
+.pasos p{margin:0;color:var(--tinta-2)}
+.pasos li.meta p{color:var(--claro-2)}
+.pasos .que{font-size:13px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--naranja-hondo)}
+.pasos li.meta .que{color:var(--naranja)}
+@media (min-width:860px){.pasos{grid-template-columns:repeat(3,minmax(0,1fr))}.pasos li{display:flex;flex-direction:column;gap:8px;padding:24px 22px}.pasos h3{margin-top:4px}}
+
+/* ¿Te suena? */
+.suena-lista{display:grid;gap:12px;margin:32px 0 0;padding:0;list-style:none}
+.suena-lista li{display:flex;gap:14px;align-items:flex-start;padding:20px;border-radius:20px;background:#fff;border:1px solid var(--linea);font-size:19px;line-height:1.3;font-weight:800;letter-spacing:-.015em}
+.suena-lista li small{display:block;margin-top:6px;font-size:15.5px;font-weight:500;letter-spacing:0;color:var(--tinta-2)}
+.suena-lista .x{flex:none;width:34px;height:34px;display:grid;place-items:center;border-radius:50%;background:var(--naranja-suave);color:var(--naranja-hondo);font-weight:900}
+@media (min-width:820px){.suena-lista{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* Caso real */
+.caso{background:radial-gradient(ellipse 90% 70% at 50% 20%,#2E261E 0%,var(--noche) 70%);overflow:hidden}
+.caso-grid{display:grid;gap:30px;margin-top:36px;align-items:center}
+.datos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:0;padding:0;list-style:none}
+.datos li{display:flex;flex-direction:column;gap:4px;padding:16px 14px;border-radius:18px;border:1px solid var(--linea-osc);background:rgba(255,255,255,.04)}
+.datos b{font-size:clamp(26px,4.6vw,40px);line-height:1;font-weight:900;letter-spacing:-.03em;color:var(--naranja)}
+.datos span{font-size:14px;color:var(--claro-2)}
+.caso .como{margin:20px 0 0;color:var(--claro-2)}
+.caso .como b{color:#fff}
+.moviles{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:14px;align-items:center}
+.movil{margin:0;padding:6px;border-radius:24px;background:#2A231C;border:1px solid var(--linea-osc)}
+.movil img{border-radius:18px;width:100%;aspect-ratio:600/954;object-fit:cover}
+.movil figcaption,.pie-osc{margin-top:8px;font-size:13.5px;text-align:center;color:var(--claro-2)}
+@media (min-width:960px){.caso-grid{grid-template-columns:.9fr 1.1fr;gap:56px}}
+
+/* Tu parte */
+.reparto{display:grid;gap:16px;margin-top:36px}
+.lado{padding:26px 24px;border-radius:24px;background:#fff;border:1px solid var(--linea)}
+.lado.nos{background:var(--tinta);color:#fff;border-color:var(--tinta)}
+.lado h3{margin:0 0 4px;font-size:24px;letter-spacing:-.02em}
+.lado .cuanto{margin:0 0 16px;color:var(--tinta-2)}
+.lado.nos .cuanto{color:var(--claro-2)}
+.lado ul{margin:0;padding:0;list-style:none;display:grid;gap:10px;font-weight:700}
+.lado li{display:flex;gap:10px;align-items:flex-start}
+.lado li svg{flex:none;margin-top:3px}
+@media (min-width:820px){.reparto{grid-template-columns:.8fr 1.2fr}}
+
+/* Qué incluye */
+.bento{display:grid;gap:10px;margin-top:30px}
+.pieza{display:grid;grid-template-columns:44px minmax(0,1fr);column-gap:14px;row-gap:4px;align-content:start;padding:18px;border-radius:22px;background:var(--arena);border:1px solid var(--linea)}
+.pieza h3{margin:0;font-size:20px;line-height:1.2;letter-spacing:-.02em}
+.pieza p{margin:0;color:var(--tinta-2)}
+.pieza .icono{grid-row:1/span 2;width:44px;height:44px;display:grid;place-items:center;border-radius:12px;background:var(--tinta)}
+.pieza.top{background:var(--tinta);color:#fff;border-color:var(--tinta)}
+.pieza.top p{color:var(--claro-2)}
+.pieza.top .icono{background:var(--naranja)}
+@media (min-width:760px){.bento{grid-template-columns:repeat(2,1fr)}.pieza{display:flex;flex-direction:column;gap:10px;padding:22px}}
+@media (min-width:1040px){.bento{grid-template-columns:repeat(3,1fr)}}
+
+/* CRM */
+.crm-grid{display:grid;gap:36px;align-items:center}
+.puntos{display:grid;gap:12px;margin:24px 0 0;padding:0;list-style:none}
+.puntos li{display:flex;gap:12px;align-items:flex-start;color:var(--tinta-2)}
+.puntos li b{color:var(--tinta)}
+.puntos svg{flex:none;margin-top:3px}
+.tuyo{margin:22px 0 0;padding:16px 18px;border-radius:18px;background:var(--naranja-suave);border:1.5px solid rgba(232,134,42,.45);font-weight:700}
+.tuyo small{display:block;margin-top:4px;font-weight:500;color:var(--tinta-2)}
+.panel{padding:18px;border-radius:24px;background:var(--tinta);color:#fff;box-shadow:0 40px 80px rgba(21,18,14,.22)}
+.panel-cab{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.panel-cab b{font-size:16px}
+.etq{padding:4px 11px;border-radius:999px;border:1.5px solid #4A4239;color:var(--claro-2);font-size:12.5px;font-weight:700;white-space:nowrap}
+.columnas{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 8px}
+@media (min-width:520px){.columnas{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.col{display:flex;flex-direction:column;gap:7px}
+.col>span{font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--claro-2)}
+.ficha{display:flex;flex-direction:column;gap:2px;padding:9px 10px;border-radius:11px;background:#2A231C;border:1px solid #3A332B}
+.ficha b{font-size:13.5px}.ficha small{font-size:11.5px;color:var(--claro-2)}
+.ficha.ok{background:var(--naranja);border-color:var(--naranja);color:var(--tinta)}
+.ficha.ok small{color:#4A2A0A}
+.panel-pie{display:flex;gap:16px;flex-wrap:wrap;margin-top:14px;padding-top:12px;border-top:1px solid var(--linea-osc);font-size:13.5px;color:var(--claro-2)}
+.panel-pie b{color:#fff}
+@media (min-width:960px){.crm-grid{grid-template-columns:.95fr 1.05fr;gap:60px}}
+
+/* Reservar: el formulario */
+.reservar{background:linear-gradient(180deg,var(--arena) 0%,#F7E7D5 100%)}
+.reservar-grid{display:grid;gap:24px;align-items:start;grid-template-areas:"intro" "form" "mas"}
+.r-intro{grid-area:intro}.r-mas{grid-area:mas}.tarjeta-form{grid-area:form}
+#formulario{scroll-margin-top:16px}
+.previa #formulario{scroll-margin-top:64px}
+.veremos{display:grid;gap:12px;margin:0;padding:0;list-style:none}
+.veremos li{display:flex;gap:12px;align-items:flex-start;color:var(--tinta-2)}
+.veremos li b{color:var(--tinta)}
+.veremos svg{flex:none;margin-top:3px}
+.persona{display:flex;gap:14px;align-items:center;margin-top:22px;padding:16px;border-radius:18px;border:1px solid var(--linea);background:#fff}
+.persona .inicial{flex:none;width:50px;height:50px;display:grid;place-items:center;border-radius:50%;background:var(--naranja);color:var(--tinta);font-weight:900;font-size:22px}
+.persona p{margin:0;color:var(--tinta-2);font-size:16px}
+.persona b{color:var(--tinta)}
+@media (min-width:960px){.reservar-grid{grid-template-columns:.85fr 1.15fr;grid-template-areas:"intro form" "mas form";grid-template-rows:auto 1fr;column-gap:60px;row-gap:26px}}
+.tarjeta-form{position:relative;padding:22px 18px;border-radius:26px;background:#fff;border:1px solid var(--linea);box-shadow:0 40px 80px rgba(21,18,14,.14)}
+@media (min-width:600px){.tarjeta-form{padding:28px 26px}}
+.hoja-cab{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:6px}
+.paso-n{font-size:14px;font-weight:800;color:var(--tinta-2)}
+.cambiar{border:0;background:none;padding:0;min-height:40px;color:var(--naranja-hondo);font:800 15px "DM Sans",sans-serif;text-decoration:underline;cursor:pointer}
+.progreso{height:6px;margin:6px 0 20px;border-radius:6px;background:var(--arena-2);overflow:hidden}
+.progreso i{display:block;height:100%;width:25%;border-radius:6px;background:var(--naranja);transition:width .25s}
+.pregunta h3{margin:0 0 6px;font-size:25px;line-height:1.15;letter-spacing:-.02em}
+.pregunta .ayuda{margin:0 0 6px;font-size:15px;color:var(--tinta-2)}
+.ops{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;margin-top:14px}
+.ops.una{grid-template-columns:minmax(0,1fr)}
+.op{display:flex;justify-content:space-between;align-items:center;gap:10px;min-height:56px;padding:12px 14px;border-radius:14px;border:1.5px solid rgba(21,18,14,.18);background:#fff;color:var(--tinta);font:700 16px/1.25 "DM Sans",sans-serif;text-align:left;cursor:pointer}
+.op::after{content:"";flex:none;width:18px;height:18px;border-radius:50%;border:1.5px solid rgba(21,18,14,.3)}
+.op:hover{border-color:var(--tinta)}
+.op[aria-pressed="true"]{border-color:var(--tinta);background:var(--tinta);color:#fff}
+.op[aria-pressed="true"]::after{border-color:var(--naranja);background:radial-gradient(circle,var(--naranja) 38%,transparent 44%)}
+.op small{display:block;font-weight:500;font-size:13.5px;opacity:.75}
+.ops:not(.una) .op{padding:12px;font-size:15.5px}
+.ops:not(.una) .op::after{display:none}
+.campo{margin-bottom:14px}
+.campo label{display:block;margin-bottom:6px;font-size:15px;font-weight:800}
+.campo label span{font-weight:500;color:var(--tinta-2)}
+.campo input{width:100%;min-height:52px;padding:12px 14px;border-radius:12px;border:1.5px solid rgba(21,18,14,.2);background:#fff;color:var(--tinta);font:500 17px/1.3 "DM Sans",sans-serif}
+.campo input:focus{outline:none;border-color:var(--tinta);box-shadow:0 0 0 3px rgba(232,134,42,.3)}
+.campo input[aria-invalid="true"]{border-color:var(--error)}
+.error-campo{display:none;margin-top:6px;font-size:14px;font-weight:700;color:var(--error)}
+.error-campo.ver{display:block}
+.acepto{display:flex;gap:10px;align-items:flex-start;margin:6px 0 12px;font-size:14px;color:var(--tinta-2);cursor:pointer}
+.acepto input{flex:none;width:22px;height:22px;margin:1px 0 0;accent-color:var(--tinta)}
+.acepto a,.capa-legal a{color:var(--naranja-hondo)}
+.capa-legal{margin:0 0 14px;font-size:12.5px;line-height:1.45;color:var(--tinta-2)}
+.error-envio{display:none;margin:12px 0 0;font-size:15px;font-weight:700;color:var(--error)}
+.error-envio.ver{display:block}
+.oculto-bot{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.hecho{text-align:center;padding:16px 4px 6px}
+.hecho:focus{outline:none}
+.hecho .sello{width:64px;height:64px;display:grid;place-items:center;margin:0 auto 14px;border-radius:50%;background:var(--naranja);box-shadow:0 10px 20px rgba(232,134,42,.35)}
+.hecho h3{margin:0;font-size:27px;letter-spacing:-.02em}
+.hecho .cuando{margin:10px 0 0;font-family:var(--serif);font-style:italic;font-size:30px;line-height:1.15;color:var(--naranja-hondo)}
+.hecho p{margin:10px 0 0;color:var(--tinta-2)}
+.nota-previa{margin:14px 0 0;font-size:13px;color:var(--tinta-2)}
+
+/* Preguntas */
+.lista{display:grid;gap:10px;margin-top:32px;max-width:860px}
+.lista details{border-radius:16px;background:#fff;border:1px solid var(--linea)}
+.lista summary{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:18px 20px;font-size:18px;font-weight:800;letter-spacing:-.01em;cursor:pointer;list-style:none}
+.lista summary::-webkit-details-marker{display:none}
+.lista summary::after{content:"+";flex:none;width:30px;height:30px;display:grid;place-items:center;border-radius:50%;background:var(--arena);font-size:20px;font-weight:700}
+.lista details[open] summary::after{content:"–"}
+.lista details p{margin:0;padding:0 20px 18px;color:var(--tinta-2)}
+
+/* Cierre y pie */
+.cierre{padding:76px 0 96px;background:var(--noche);color:#fff;text-align:center}
+.cierre .titulo{max-width:860px;margin:0 auto}
+.cierre .titulo em.s{color:var(--naranja)}
+.cierre .bajada{margin:16px auto 0;max-width:600px;font-size:18px;color:var(--claro-2)}
+.cierre .acciones{justify-content:center}
+footer{padding:28px 0 110px;background:#0E0C09;color:var(--claro-2);font-size:14px}
+footer .env{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 24px;align-items:center}
+footer nav{display:flex;flex-wrap:wrap;gap:6px 18px}
+footer a,.pie-cookies{display:inline-flex;align-items:center;min-height:40px;color:var(--claro-2);text-decoration:none;border:0;background:none;padding:0;font:inherit;cursor:pointer}
+footer a:hover,.pie-cookies:hover{color:#fff}
+@media (min-width:960px){footer{padding-bottom:32px}}
+
+/* Barra fija en el móvil */
+.fija{position:fixed;left:0;right:0;bottom:0;z-index:20;padding:12px var(--gut) max(12px,env(safe-area-inset-bottom,0px));background:linear-gradient(180deg,rgba(244,241,236,0),rgba(244,241,236,.96) 30%);transform:translateY(110%);transition:transform .25s}
+.fija.ver{transform:none}
+.fija .boton{width:100%}
+@media (min-width:960px){.fija{display:none}}
+
+/* Cookies */
+.ck{position:fixed;left:12px;right:12px;bottom:max(12px,env(safe-area-inset-bottom,0px));z-index:40;max-width:640px;margin:0 auto;padding:18px;border-radius:18px;background:var(--tinta);color:#fff;box-shadow:0 20px 50px rgba(0,0,0,.35);font-size:15px}
+.ck p{margin:0 0 12px}
+.ck a{color:var(--naranja)}
+.ck-botones,.cfg-caja .fila{display:flex;flex-wrap:wrap;gap:8px}
+.ck button,.cfg-caja button{min-height:44px;padding:8px 14px;border-radius:999px;border:1.5px solid #fff;background:#fff;color:var(--tinta);font:800 15px "DM Sans",sans-serif;cursor:pointer}
+.ck button.sec,.cfg-caja button.sec{background:transparent;color:#fff}
+.cfg-fondo{position:fixed;inset:0;z-index:50;display:grid;place-items:center;padding:16px;background:rgba(21,18,14,.55)}
+.cfg-caja{width:100%;max-width:460px;padding:22px;border-radius:20px;background:var(--tinta);color:#fff}
+.cfg-caja h2{margin:0 0 14px;font-size:22px}
+.cfg-fila{display:flex;gap:12px;align-items:flex-start;margin-bottom:14px;font-size:15px;color:var(--claro-2)}
+.cfg-fila input{flex:none;width:22px;height:22px;margin-top:1px;accent-color:var(--naranja)}
+.cfg-fila b{display:block;color:#fff}
+
+/* Animación suave de los huecos al cargar (A2, A4) */
+@keyframes entra{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+[data-v=a2] .agenda .hueco.x,[data-v=a4] .agenda .hueco.x{animation:entra .5s both}
+[data-v=a2] .agenda .ag-dia:nth-child(2) .hueco.x,[data-v=a4] .agenda .ag-dia:nth-child(2) .hueco.x{animation-delay:.15s}
+[data-v=a2] .agenda .ag-dia:nth-child(3) .hueco.x,[data-v=a4] .agenda .ag-dia:nth-child(3) .hueco.x{animation-delay:.3s}
+[data-v=a2] .agenda .ag-dia:nth-child(4) .hueco.x,[data-v=a4] .agenda .ag-dia:nth-child(4) .hueco.x{animation-delay:.45s}
+[data-v=a2] .agenda .ag-dia:nth-child(5) .hueco.x,[data-v=a4] .agenda .ag-dia:nth-child(5) .hueco.x{animation-delay:.6s}
+</style>
+</head>
+<body id="arriba">
+<a class="salta" href="#formulario">Ir al formulario</a>
+
+<div class="selector" role="toolbar" aria-label="Vista previa: elegir anuncio">
+  <b>Vista previa · anuncio:</b>
+  <button type="button" data-ver="a1">A1 Huecos libres</button>
+  <button type="button" data-ver="a2">A2 Anuncios y redes</button>
+  <button type="button" data-ver="a3">A3 Preguntan y no reservan</button>
+  <button type="button" data-ver="a4">A4 Sin tiempo</button>
+  <button type="button" data-ver="a5">A5 Caso real</button>
+</div>
+
+<header class="cabecera">
+  <div class="env">
+    <a class="marca" href="#arriba" aria-label="CreceYa by OficioYa"><b>Crece<i>Ya</i></b><small>by <i>Oficio<u>Ya</u></i></small></a>
+    <a class="boton" href="#formulario" data-ir>Quiero más citas</a>
+  </div>
+</header>
+
+<main>
+  <!-- ═════════ Portada (una por anuncio) ═════════ -->
+  <section class="portada" aria-label="Portada">
+    <div class="env">
+
+      <!-- A1 · Huecos libres -->
+      <div class="heroe" data-h="a1">
+        <div>
+          <span class="pastilla"><i aria-hidden="true"></i>Negocios con cita · Sevilla</span>
+          <h1>Cada hueco libre en tu agenda es dinero que <em class="s">no vuelve.</em></h1>
+          <p class="bajada">Llevamos tus anuncios y tus redes con un solo objetivo: que te reserven. Tú atiendes; nosotros llenamos los huecos.</p>
+          <div class="acciones cta-portada"><a class="boton" href="#formulario" data-ir>Quiero llenar mi agenda</a></div>
+          <ul class="sellos"><li>✓ Anuncios + redes</li><li>✓ CRM de citas</li><li>✓ Sin permanencia</li></ul>
+          <a class="caso-mini" href="#caso"><b>+60</b><span>reuniones al mes con posibles clientes · <u>Caso real: Expediente 360</u></span></a>
+        </div>
+        <div class="visual" data-agenda></div>
+      </div>
+
+      <!-- A2 · Anuncios y redes -->
+      <div class="heroe" data-h="a2">
+        <div>
+          <span class="pastilla"><i aria-hidden="true"></i>Negocios con cita · Sevilla</span>
+          <h1>Anuncios que traen citas. Redes que dan <em class="s">confianza.</em></h1>
+          <p class="bajada">El anuncio hace que te descubran. Tus redes, que te elijan. Llevamos las dos cosas y medimos lo único que importa: cuántas citas llegan.</p>
+          <div class="acciones cta-portada"><a class="boton" href="#formulario" data-ir>Quiero más citas</a></div>
+          <ul class="sellos"><li>✓ Grabamos en tu local</li><li>✓ CRM de citas</li><li>✓ Sin permanencia</li></ul>
+          <a class="caso-mini" href="#caso"><b>+60</b><span>reuniones al mes con posibles clientes · <u>Caso real: Expediente 360</u></span></a>
+        </div>
+        <div class="visual" data-agenda style="padding-bottom:70px">
+          <div class="chips" aria-hidden="true"><span class="chip-flujo">Anuncio en Instagram <i>→</i> Cita reservada</span><span class="chip-flujo">Reel <i>→</i> Mensaje <i>→</i> Cita</span></div>
+        </div>
+      </div>
+
+      <!-- A3 · Preguntan y no reservan -->
+      <div class="heroe" data-h="a3">
+        <div>
+          <span class="pastilla"><i aria-hidden="true"></i>Negocios con cita · Sevilla</span>
+          <h1>Te preguntan el precio… y no vuelven a <em class="s">escribir.</em></h1>
+          <p class="bajada">Cada persona que te escribe entra en tu CRM: ves quién preguntó, de dónde viene y a quién te falta contestar. Y con anuncios y redes que traen gente que de verdad quiere cita.</p>
+          <div class="acciones cta-portada"><a class="boton" href="#formulario" data-ir>Quiero que reserven</a></div>
+          <ul class="sellos"><li>✓ Ni un mensaje perdido</li><li>✓ Anuncios + redes</li><li>✓ Sin permanencia</li></ul>
+          <a class="caso-mini" href="#caso"><b>+60</b><span>reuniones al mes con posibles clientes · <u>Caso real: Expediente 360</u></span></a>
+        </div>
+        <div class="visual">
+          <div class="chat" aria-label="Ejemplo: una clienta pregunta el precio y no vuelve a escribir">
+            <div class="chat-cab"><span class="av" aria-hidden="true">L</span><div><b>Laura</b><small>Vino por tu anuncio</small></div></div>
+            <p class="burbuja ella">Hola, ¿qué precio tiene la primera sesión?<small>10:42</small></p>
+            <p class="burbuja yo">¡Hola Laura! Son 45 €. ¿Te viene bien el jueves?<small>12:15 ✓✓</small></p>
+            <div class="silencio">3 días sin respuesta</div>
+            <div class="rescate"><span class="ico" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#15120E" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7"/></svg></span><div><b>Con tu CRM, no se te escapa</b><small>Laura, pendiente: sabes que tienes que escribirle.</small></div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- A4 · Sin tiempo -->
+      <div class="heroe" data-h="a4">
+        <div>
+          <span class="pastilla"><i aria-hidden="true"></i>Negocios con cita · Sevilla</span>
+          <h1>Tú atiendes a tus clientes. Nosotros llenamos tu <em class="s">agenda.</em></h1>
+          <p class="bajada">Tu parte: un par de horas cada dos semanas para grabar en tu local. Los anuncios, los vídeos y los mensajes de tus redes corren de nuestra cuenta.</p>
+          <div class="acciones cta-portada"><a class="boton" href="#formulario" data-ir>Quiero más citas</a></div>
+          <ul class="sellos"><li>✓ 2 horas cada 15 días</li><li>✓ CRM de citas</li><li>✓ Sin permanencia</li></ul>
+          <a class="caso-mini" href="#caso"><b>+60</b><span>reuniones al mes con posibles clientes · <u>Caso real: Expediente 360</u></span></a>
+        </div>
+        <div class="visual" data-agenda>
+          <div class="sello-ag arriba" aria-hidden="true"><b>2 horas cada 15 días</b><small>para grabar en tu local</small></div>
+        </div>
+      </div>
+
+      <!-- A5 · Caso real -->
+      <div class="heroe" data-h="a5">
+        <div>
+          <span class="pastilla"><i aria-hidden="true"></i>Caso real · Expediente 360</span>
+          <h1><span class="cifra-h">+60</span>reuniones al mes con posibles clientes. Para un cliente <em class="s">nuestro.</em></h1>
+          <p class="bajada">Vídeos que resuelven lo que la gente busca, cada mensaje atendido y un sistema para no perder ni un contacto. Lo mismo, para tu negocio.</p>
+          <div class="acciones cta-portada"><a class="boton" href="#formulario" data-ir>Quiero lo mismo</a></div>
+          <ul class="sellos"><li>✓ Anuncios + redes</li><li>✓ CRM de citas</li><li>✓ Sin permanencia</li></ul>
+        </div>
+        <div class="visual">
+          <figure style="margin:0">
+            <div class="ventana"><div class="dentro"><div class="barra" aria-hidden="true"><i></i><i></i><i></i><span>Agenda · noviembre de 2026</span></div><img src="cy-abogados/agenda-noviembre.webp" width="1466" height="886" alt="Calendario de noviembre de 2026 de Expediente 360, cliente de CreceYa, con varias videollamadas con posibles clientes casi todos los días laborables"></div></div>
+            <figcaption class="pie-foto">La agenda de noviembre de Expediente 360: videollamadas con posibles clientes.</figcaption>
+          </figure>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ═════════ El sistema ═════════ -->
+  <section class="bloque" id="sistema" aria-labelledby="t-sistema">
+    <div class="env">
+      <p class="antetitulo">Qué hacemos</p>
+      <h2 class="titulo" id="t-sistema">Te descubren. Te eligen. <em class="s">Reservan.</em></h2>
+      <p class="bajada">Te lo montamos de cero y lo llevamos cada mes: <b>anuncios en Instagram y Facebook, vídeos grabados en tu local cada dos semanas, mensajes y comentarios contestados, página para pedir cita, CRM con cada contacto e informe de citas.</b> Tú atiendes a tus clientes y das las citas.</p>
+      <ol class="pasos">
+        <li><span class="que">Anuncios</span><h3>Te descubre gente de tu zona</h3><p>Anuncios en Instagram y Facebook para quien vive o trabaja cerca y busca lo que haces. Los montamos, los medimos y los ajustamos cada semana.</p></li>
+        <li><span class="que">Redes</span><h3>Te eligen porque te ven de verdad</h3><p>Antes de reservar, miran tu Instagram. Grabamos en tu local vídeos que enseñan tu trabajo y resuelven las dudas de siempre.</p></li>
+        <li class="meta"><span class="que">CRM</span><h3>No se te escapa ni un contacto</h3><p>Todo el que escribe entra en tu CRM, con su origen y en qué punto está, para que sepas a quién escribir. Cada mes, cuántas citas han llegado y de dónde.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- ═════════ Formulario ═════════ -->
+  <section class="bloque reservar" id="reservar" aria-labelledby="t-reservar">
+    <div class="env reservar-grid">
+      <div class="r-intro">
+        <p class="antetitulo">Gratis y sin compromiso</p>
+        <h2 class="titulo" id="t-reservar">Cuéntanos tu <em class="s">negocio.</em></h2>
+        <p class="bajada">Tres preguntas rápidas y te llamamos para ver cómo te llegan hoy las citas y qué haríamos.</p>
+      </div>
+      <div class="r-mas">
+        <ul class="veremos">
+          <li><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#B4600F" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7"/></svg><span><b>Cómo te llegan hoy los clientes</b> y dónde se te escapan.</span></li>
+          <li><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#B4600F" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7"/></svg><span><b>Qué anuncios y qué vídeos haríamos</b> para tu negocio.</span></li>
+          <li><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#B4600F" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7"/></svg><span><b>El precio cerrado.</b> Y si no lo vemos para ti, te lo decimos sin rodeos.</span></li>
+        </ul>
+        <div class="persona"><span class="inicial" aria-hidden="true">A</span><p><b>Te llama Andrés</b>, que lleva los anuncios y las redes de nuestros clientes.</p></div>
+      </div>
+
+      <div class="tarjeta-form" id="formulario">
+        <form id="form" novalidate>
+          <div class="hoja-cab"><span class="paso-n" id="paso-n">Pregunta 1 de 4</span><button type="button" class="cambiar" id="atras" hidden>Atrás</button></div>
+          <div class="progreso" aria-hidden="true"><i id="barra"></i></div>
+          <div class="pregunta" data-p="1"><h3>¿Qué tipo de negocio tienes?</h3><div class="ops" role="group" data-campo="tipo">
+            <button type="button" class="op" data-v="Clínica estética" data-s="clinica_estetica" aria-pressed="false">Clínica estética</button>
+            <button type="button" class="op" data-v="Clínica dental" data-s="clinica_dental" aria-pressed="false">Clínica dental</button>
+            <button type="button" class="op" data-v="Fisioterapia" data-s="otro_negocio" aria-pressed="false">Fisioterapia</button>
+            <button type="button" class="op" data-v="Centro de estética o uñas" data-s="otro_negocio" aria-pressed="false">Estética o uñas</button>
+            <button type="button" class="op" data-v="Peluquería o barbería" data-s="otro_negocio" aria-pressed="false">Peluquería o barbería</button>
+            <button type="button" class="op" data-v="Psicología o nutrición" data-s="otro_negocio" aria-pressed="false">Psicología o nutrición</button>
+            <button type="button" class="op" data-v="Despacho de abogados" data-s="despacho_abogados" aria-pressed="false">Despacho de abogados</button>
+            <button type="button" class="op" data-v="Otro negocio con cita" data-s="otro_negocio" aria-pressed="false">Otro negocio</button>
+          </div></div>
+          <div class="pregunta" data-p="2" hidden><h3>¿Quién lleva hoy tus redes y tus anuncios?</h3><div class="ops una" role="group" data-campo="redes">
+            <button type="button" class="op" data-v="Nadie, están paradas" data-g="nadie" aria-pressed="false">Nadie, están paradas</button>
+            <button type="button" class="op" data-v="Yo, cuando puedo" data-g="equipo" aria-pressed="false">Yo, cuando puedo</button>
+            <button type="button" class="op" data-v="Alguien de mi equipo" data-g="equipo" aria-pressed="false">Alguien de mi equipo</button>
+            <button type="button" class="op" data-v="Una agencia" data-g="agencia" aria-pressed="false">Una agencia</button>
+          </div></div>
+          <div class="pregunta" data-p="3" hidden><h3>¿Cuánto puedes invertir al mes en anuncios?</h3><p class="ayuda">Es lo que pagas tú directamente a Instagram y Facebook, aparte de nuestro servicio. Para que funcione, trabajamos desde 400 € al mes.</p><div class="ops una" role="group" data-campo="inversion">
+            <button type="button" class="op" data-v="Menos de 200 €" data-p="menos_200" aria-pressed="false">Menos de 200 €</button>
+            <button type="button" class="op" data-v="Entre 200 y 400 €" data-p="200_400" aria-pressed="false">Entre 200 y 400 €</button>
+            <button type="button" class="op" data-v="Entre 400 y 700 €" data-p="400_700" aria-pressed="false">Entre 400 y 700 €</button>
+            <button type="button" class="op" data-v="Más de 700 €" data-p="mas_700" aria-pressed="false">Más de 700 €</button>
+          </div></div>
+          <div class="pregunta" data-p="4" hidden><h3>¿Dónde te contactamos?</h3><p class="ayuda" style="margin-bottom:16px">Te llamamos para ver cómo te llegan hoy las citas. Sin compromiso.</p>
+            <div class="campo"><label for="nombre">Nombre completo</label><input id="nombre" autocomplete="name" maxlength="80"><div class="error-campo" id="e-nombre">Escribe tu nombre completo.</div></div>
+            <div class="campo"><label for="negocio">Nombre del negocio</label><input id="negocio" autocomplete="organization" maxlength="120"><div class="error-campo" id="e-negocio">Escribe el nombre de tu negocio.</div></div>
+            <div class="campo"><label for="email">Correo electrónico</label><input id="email" type="email" inputmode="email" autocomplete="email" maxlength="160" placeholder="tu@negocio.com"><div class="error-campo" id="e-email">Escribe un correo válido.</div></div>
+            <div class="campo"><label for="telefono">Teléfono</label><input id="telefono" type="tel" inputmode="tel" autocomplete="tel" maxlength="20" placeholder="600 000 000"><div class="error-campo" id="e-telefono">Escribe un teléfono de 9 cifras.</div></div>
+            <div class="campo"><label for="instagram">Instagram del negocio <span>(opcional)</span></label><input id="instagram" autocomplete="off" maxlength="80" placeholder="@tunegocio"></div>
+            <div class="oculto-bot" aria-hidden="true"><label for="web">Web</label><input id="web" tabindex="-1" autocomplete="off"></div>
+            <label class="acepto"><input type="checkbox" id="acepto"><span>Acepto que CreceYa me llame y mida sus anuncios con Meta, y he leído la <a href="creceya-legal.html#privacidad" target="_blank" rel="noopener">política de privacidad</a>.</span></label>
+            <div class="error-campo" id="e-acepto" style="margin:-6px 0 12px">Marca la casilla para que podamos llamarte.</div>
+            <p class="capa-legal">Responsable: Andrés Algora Marín (OficioYa y CreceYa). Finalidad: llamarte y prepararte la propuesta. Derechos: acceso, rectificación, supresión y los demás que te reconoce la ley, en admin@algoracompound.com.</p>
+            <button type="submit" class="boton oscuro" id="enviar" style="width:100%">Que me llamen</button>
+            <p class="error-envio" id="error-envio" role="alert"></p>
+          </div>
+        </form>
+
+        <div class="hecho" id="hecho" hidden tabindex="-1">
+          <span class="sello" aria-hidden="true"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#15120E" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
+          <h3 id="hecho-titulo">Hecho</h3>
+          <p class="cuando">Te llamamos lo antes posible.</p>
+          <p>Te llama Andrés para ver cómo te llegan hoy las citas y qué podemos hacer.</p>
+          <p class="nota-previa" id="nota-previa" hidden>Vista previa: no se ha guardado ninguna solicitud.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═════════ ¿Te suena? ═════════ -->
+  <section class="bloque blanco" id="suena" aria-labelledby="t-suena">
+    <div class="env">
+      <h2 class="titulo" id="t-suena">¿Te <em class="s">suena?</em></h2>
+      <ul class="suena-lista">
+        <li><span class="x" aria-hidden="true">!</span><span>Tienes huecos libres entre semana.<small>Y cada hueco vacío es un servicio que ya no vas a cobrar.</small></span></li>
+        <li><span class="x" aria-hidden="true">!</span><span>Te escriben, preguntan el precio y desaparecen.<small>Nadie les vuelve a escribir y acaban reservando en otro sitio.</small></span></li>
+        <li><span class="x" aria-hidden="true">!</span><span>Publicas cuando puedes y no se nota en la agenda.<small>Entre cliente y cliente no da tiempo a grabar, editar y contestar.</small></span></li>
+        <li><span class="x" aria-hidden="true">!</span><span>Probaste anuncios y solo trajeron «me gusta».<small>Sin seguimiento ni datos, no sabes qué funciona y qué no.</small></span></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ═════════ Caso real ═════════ -->
+  <section class="bloque noche caso" id="caso" aria-labelledby="t-caso">
+    <div class="env">
+      <p class="antetitulo">Caso real · Expediente 360</p>
+      <h2 class="titulo" id="t-caso">De 1 cliente cada tres meses a <em class="s">+60 reuniones al mes.</em></h2>
+      <div class="caso-grid">
+        <div>
+          <ul class="datos">
+            <li><b>+60</b><span>reuniones al mes</span></li>
+            <li><b>+2,6 M</b><span>visualizaciones en 12 vídeos</span></li>
+            <li><b>10 de 12</b><span>vídeos por encima de 100 mil</span></li>
+          </ul>
+          <p class="como"><b>Qué hicimos:</b> vídeos cortos que resuelven las dudas que la gente busca, cada comentario y mensaje atendido y un sistema para no perder ningún contacto. Lo mismo que haremos con tu negocio, sumando anuncios para tu zona.</p>
+        </div>
+        <div class="moviles">
+          <figure class="movil"><img src="cy-abogados/tiktok-expediente360.webp" width="600" height="954" loading="lazy" alt="Perfil de TikTok de Expediente 360 con 12 vídeos, la mayoría por encima de 100 mil visualizaciones"><figcaption>Su TikTok</figcaption></figure>
+          <figure style="margin:0"><div class="ventana"><div class="dentro"><img src="cy-abogados/agenda-noviembre.webp" width="1466" height="886" loading="lazy" alt="Calendario de noviembre de 2026 de Expediente 360 con videollamadas casi todos los días laborables"></div></div><figcaption class="pie-osc">Su agenda de noviembre</figcaption></figure>
+        </div>
+      </div>
+      <div class="acciones"><a class="boton" href="#formulario" data-ir>Quiero lo mismo para mi negocio</a></div>
+    </div>
+  </section>
+
+  <!-- ═════════ Tu parte ═════════ -->
+  <section class="bloque" id="tuparte" aria-labelledby="t-tuparte">
+    <div class="env">
+      <p class="antetitulo">Quién hace qué</p>
+      <h2 class="titulo" id="t-tuparte">Tu parte: un par de horas <em class="s">cada 15 días.</em></h2>
+      <div class="reparto">
+        <div class="lado"><h3>Tú</h3><p class="cuanto">Lo que solo puedes hacer tú</p><ul>
+          <li><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#B4600F" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7"/></svg>Grabar en tu local cada dos semanas</li>
+          <li><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#B4600F" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7"/></svg>Escribir a los contactos y darles cita</li>
+          <li><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#B4600F" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7"/></svg>Decirnos qué servicios quieres llenar</li>
+        </ul></div>
+        <div class="lado nos"><h3>Nosotros</h3><p class="cuanto">Todo lo demás, cada semana</p><ul>
+          <li><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#E8862A" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7"/></svg>Montar y gestionar tus anuncios</li>
+          <li><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#E8862A" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7"/></svg>Guiones, grabación, edición y publicación</li>
+          <li><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#E8862A" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7"/></svg>Contestar comentarios y mensajes</li>
+          <li><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#E8862A" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7"/></svg>Cada contacto, apuntado en tu CRM</li>
+          <li><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#E8862A" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7"/></svg>Informe mensual: contactos, citas y de dónde vienen</li>
+        </ul></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═════════ Qué incluye ═════════ -->
+  <section class="bloque blanco" id="incluye" aria-labelledby="t-incluye">
+    <div class="env">
+      <p class="antetitulo">Todo en un mismo equipo</p>
+      <h2 class="titulo" id="t-incluye">Lo que hacemos <em class="s">cada mes.</em></h2>
+      <div class="bento">
+        <div class="pieza top"><span class="icono" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#15120E" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l18-8-8 18-2-8z"/></svg></span><h3>Anuncios que traen citas</h3><p>Campañas en Instagram y Facebook para gente de tu zona, con su página para pedir cita. Las ajustamos cada semana.</p></div>
+        <div class="pieza"><span class="icono" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="13" height="12" rx="2"/><path d="M16 10l5-3v10l-5-3"/></svg></span><h3>Vídeos grabados en tu local</h3><p>Grabamos cada dos semanas: guiones, grabación, edición, subtítulos y publicación. Tu trabajo, tu equipo y las dudas de siempre.</p></div>
+        <div class="pieza"><span class="icono" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.8 7L3 21l2-6.2A8 8 0 1 1 21 12z"/></svg></span><h3>Mensajes y comentarios</h3><p>Contestamos los comentarios y mensajes de tus redes y pasamos cada contacto a tu CRM.</p></div>
+        <div class="pieza"><span class="icono" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M8 2v4M16 2v4M3 10h18"/></svg></span><h3>CRM de citas</h3><p>Cada contacto con su origen y en qué punto está: nuevo, seguimiento, cita o cliente.</p></div>
+        <div class="pieza"><span class="icono" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></span><h3>Informe en citas, no en «me gusta»</h3><p>Cada mes: cuántos contactos, cuántas citas, cuánto cuesta cada una y qué cambiamos.</p></div>
+        <div class="pieza"><span class="icono" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 4v5c0 4.5-3 8-7 9-4-1-7-4.5-7-9V7z"/></svg></span><h3>Tus cuentas, siempre tuyas</h3><p>Los anuncios van en tu cuenta y la inversión la pagas tú directamente: ves cada euro.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═════════ CRM ═════════ -->
+  <section class="bloque" id="crm" aria-labelledby="t-crm">
+    <div class="env crm-grid">
+      <div>
+        <p class="antetitulo">Tu CRM de citas</p>
+        <h2 class="titulo" id="t-crm">Ni un contacto <em class="s">perdido.</em></h2>
+        <ul class="puntos">
+          <li><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#B4600F" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7"/></svg><span><b>Cada contacto, con su origen:</b> qué anuncio o qué vídeo le trajo.</span></li>
+          <li><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#B4600F" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7"/></svg><span><b>Sabes a quién escribir:</b> cada contacto con su estado, para que nadie se quede en «visto».</span></li>
+          <li><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#B4600F" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7"/></svg><span><b>Los números claros:</b> contactos, citas y clientes de cada mes.</span></li>
+        </ul>
+        <p class="tuyo">Si te quedas 3 meses, el CRM es tuyo aunque lo dejes.<small>Si lo dejas antes, conservas una vista con tus clientes.</small></p>
+      </div>
+      <div class="panel" aria-label="Ejemplo de CRM de citas">
+        <div class="panel-cab"><b>CRM de citas</b><span class="etq">Esta semana</span></div>
+        <div class="columnas">
+          <div class="col"><span>Nuevos</span><div class="ficha"><b>Marta R.</b><small>Anuncio · ayer</small></div><div class="ficha"><b>Javi P.</b><small>Instagram · hoy</small></div></div>
+          <div class="col"><span>Seguimiento</span><div class="ficha"><b>Laura G.</b><small>Preguntó precio</small></div><div class="ficha"><b>Ana M.</b><small>Llamar a las 17:00</small></div></div>
+          <div class="col"><span>Cita</span><div class="ficha"><b>Rocío S.</b><small>Jueves 10:30</small></div><div class="ficha"><b>Pablo D.</b><small>Viernes 18:00</small></div></div>
+          <div class="col"><span>Cliente</span><div class="ficha ok"><b>Carmen L.</b><small>Vino del anuncio</small></div></div>
+        </div>
+        <div class="panel-pie"><span>Ejemplo con datos inventados</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═════════ Preguntas ═════════ -->
+  <section class="bloque blanco" id="preguntas" aria-labelledby="t-preguntas">
+    <div class="env">
+      <h2 class="titulo" id="t-preguntas">Preguntas <em class="s">frecuentes.</em></h2>
+      <div class="lista">
+        <details><summary>¿Para qué negocios es?</summary><p>Para negocios de Sevilla que viven de que les reserven: clínicas, fisioterapia, centros de estética, peluquerías y barberías, psicología, nutrición, despachos… Si tu agenda es tu facturación, es para ti.</p></details>
+        <details><summary>¿Qué pasa cuando dejo mis datos?</summary><p>Te llamamos lo antes posible. Vemos cómo te llegan hoy los clientes, qué anuncios y qué vídeos haríamos y te damos el precio cerrado. Es gratis y, si no lo vemos para ti, te lo decimos sin rodeos.</p></details>
+        <details><summary>¿Cuánto cuesta?</summary><p>Una cuota mensual fija por llevar tus anuncios, tus redes y tu CRM. El primer mes incluye montarlo todo. Te damos el precio cerrado en la llamada, sin letra pequeña. La inversión en anuncios va aparte (ver la siguiente pregunta).</p></details>
+        <details><summary>¿Por qué la inversión en anuncios va aparte?</summary><p>Porque ese dinero va directo a Instagram y Facebook, desde tu propia cuenta y con tu tarjeta: ves cada euro que se gasta. Nosotros cobramos por gestionarlo, no por lo que inviertes. Para que funcione, trabajamos desde 400 € al mes de inversión.</p></details>
+        <details><summary>¿Me garantizáis un número de citas?</summary><p>No prometemos una cifra, porque también depende de tu servicio, tu precio y cómo atiendes. Lo que sí hacemos es medirlo todo: cada mes ves cuántos contactos y citas han llegado, de dónde y qué cambiamos para mejorar.</p></details>
+        <details><summary>¿Tengo que salir yo en los vídeos?</summary><p>Funciona mejor si sales tú o tu equipo, porque la gente reserva con personas. Grabamos en tu local cada dos semanas, un par de horas: te preparamos los guiones y te guiamos. Si prefieres no salir, lo hablamos.</p></details>
+        <details><summary>¿Hay permanencia?</summary><p>No. Trabajamos mes a mes y nos avisas por escrito al menos 7 días antes del mes siguiente. Si te quedas 3 meses o más, el CRM con tus clientes es tuyo aunque lo dejes; si lo dejas antes, conservas una vista con tus clientes.</p></details>
+        <details><summary>¿Trabajáis fuera de Sevilla?</summary><p>Este servicio, solo con negocios de Sevilla y alrededores, porque grabamos en persona en tu local.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═════════ Cierre ═════════ -->
+  <section class="cierre" aria-labelledby="t-cierre">
+    <div class="env">
+      <h2 class="titulo" id="t-cierre">Tus próximos clientes ya están buscando. Que reserven <em class="s">contigo.</em></h2>
+      <p class="bajada">Déjanos tu teléfono y te llamamos para ver cómo llenar tu agenda. Gratis y sin compromiso.</p>
+      <div class="acciones"><a class="boton" href="#formulario" data-ir>Quiero que me llaméis</a></div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="env">
+    <span>CreceYa es un servicio de OficioYa. Sevilla.</span>
+    <nav><a href="creceya-legal.html#aviso-legal">Aviso legal</a><a href="creceya-legal.html#condiciones">Condiciones</a><a href="creceya-legal.html#privacidad">Privacidad</a><a href="creceya-legal.html#cookies">Cookies</a><button type="button" class="pie-cookies" id="cfg-cookies">Configurar cookies</button></nav>
+  </div>
+</footer>
+
+<div class="fija" id="fija" aria-hidden="true"><a class="boton" href="#formulario" data-ir tabindex="-1">Quiero más citas</a></div>
+
+<template id="tpl-agenda">
+  <div class="agenda" aria-label="Agenda de una semana de un negocio con cita">
+    <div class="ag-cab"><div><b>Tu semana</b><small>Lunes a viernes</small></div><span class="estado" data-estado></span></div>
+    <div class="ag-grid">
+      <div class="ag-dia"><span>LUN</span><div class="hueco"><b>Marta</b><small>10:00</small></div><div class="hueco x"><b>Javi</b><small>11:30</small></div><div class="hueco x"><b>Rocío</b><small>17:00</small></div><div class="hueco"><b>Ana</b><small>18:30</small></div></div>
+      <div class="ag-dia"><span>MAR</span><div class="hueco x"><b>Laura</b><small>10:00</small></div><div class="hueco x"><b>Pablo</b><small>12:00</small></div><div class="hueco"><b>Lucía</b><small>17:30</small></div><div class="hueco x"><b>Leo</b><small>19:00</small></div></div>
+      <div class="ag-dia"><span>MIÉ</span><div class="hueco"><b>Rosa</b><small>09:30</small></div><div class="hueco x"><b>Elena</b><small>11:00</small></div><div class="hueco x"><b>Inés</b><small>16:30</small></div><div class="hueco x"><b>Raúl</b><small>18:00</small></div></div>
+      <div class="ag-dia"><span>JUE</span><div class="hueco x"><b>Eva</b><small>10:30</small></div><div class="hueco"><b>Iván</b><small>12:30</small></div><div class="hueco x"><b>Sara</b><small>17:00</small></div><div class="hueco"><b>Nuria</b><small>18:30</small></div></div>
+      <div class="ag-dia"><span>VIE</span><div class="hueco x"><b>Paula</b><small>10:00</small></div><div class="hueco x"><b>Diego</b><small>11:30</small></div><div class="hueco"><b>Belén</b><small>13:00</small></div><div class="hueco x"><b>Óscar</b><small>17:30</small></div></div>
+    </div>
+  </div>
+</template>
+
+<script>
+(function () {
+  "use strict";
+  // ── Ajustes ───────────────────────────────────────────────
+  var CY_PIXEL = "2204646790140842"; // Píxel de Meta de CreceYa. Solo se carga si se aceptan las cookies de publicidad.
+  var SUPABASE = "https://rjwojxwrsbvwwshwwpvq.supabase.co";
+  var KEY = "sb_publishable_ReA-g1IhCfbhwMfkei7naw_BgtOs9nv";
+  var LANDING = "/creceya-agenda";
+  var PUBLICADA = /(^|\.)aficioya\.com$/.test(location.hostname);
+  var html = document.documentElement;
+  function v() { return html.getAttribute("data-v") || "a1"; }
+
+  // ── La agenda de la portada (A1 con huecos libres; A2 y A4, llena) ──
+  var tpl = document.getElementById("tpl-agenda");
+  document.querySelectorAll("[data-agenda]").forEach(function (sitio) { sitio.insertBefore(tpl.content.cloneNode(true), sitio.firstChild); });
+  function pintarAgenda() {
+    var libres = v() === "a1";
+    document.querySelectorAll("[data-estado]").forEach(function (e) { e.textContent = libres ? e.closest(".agenda").querySelectorAll(".hueco.x").length + " huecos libres" : "Semana completa"; });
+  }
+  pintarAgenda();
+
+  // ── Vista previa: cambiar de anuncio ─────────────────────
+  var selBotones = document.querySelectorAll("[data-ver]");
+  function pintarSel() { selBotones.forEach(function (b) { b.setAttribute("aria-pressed", b.getAttribute("data-ver") === v() ? "true" : "false"); }); }
+  selBotones.forEach(function (b) { b.addEventListener("click", function () { html.setAttribute("data-v", b.getAttribute("data-ver")); try { sessionStorage.setItem("cy_ag_v", v()); } catch (e) {} pintarSel(); pintarAgenda(); window.scrollTo(0, 0); }); });
+  pintarSel();
+
+  // ── Origen de la visita ──────────────────────────────────
+  var ORIGEN = {};
+  try {
+    var guardado = JSON.parse(sessionStorage.getItem("cy_origen") || "null");
+    var q = new URLSearchParams(location.search), nuevo = {};
+    ["utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term", "fbclid", "gclid"].forEach(function (k) { var x = q.get(k); if (x) nuevo[k] = x.slice(0, 300); });
+    ORIGEN = Object.keys(nuevo).length ? nuevo : (guardado || {});
+    if (!ORIGEN.ref && document.referrer && document.referrer.indexOf(location.host) === -1) { try { ORIGEN.ref = new URL(document.referrer).host; } catch (e) {} }
+    sessionStorage.setItem("cy_origen", JSON.stringify(ORIGEN));
+  } catch (e) {}
+  function galleta(n) { var m = document.cookie.match(new RegExp("(?:^|; )" + n + "=([^;]*)")); return m ? decodeURIComponent(m[1]) : ""; }
+
+  // ── Cookies y píxel de Meta (misma cookie oy_consent que el resto de aficioya.com) ──
+  var pixelListo = false;
+  function leerConsent() { try { var m = document.cookie.match(/(?:^|;\s*)oy_consent=([^;]+)/); var raw = m ? decodeURIComponent(m[1]) : localStorage.getItem("oy_consent"); return raw ? JSON.parse(raw) : null; } catch (e) { return null; } }
+  function guardarConsent(c) {
+    c.v = "1.0"; c.t = new Date().toISOString(); var txt = JSON.stringify(c);
+    try { var d = new Date(Date.now() + 180 * 864e5); document.cookie = "oy_consent=" + encodeURIComponent(txt) + ";expires=" + d.toUTCString() + ";path=/;SameSite=Lax" + (PUBLICADA ? ";domain=.aficioya.com" : ""); } catch (e) {}
+    try { localStorage.setItem("oy_consent", txt); } catch (e) {}
+  }
+  function cargarPixel() {
+    if (!CY_PIXEL || pixelListo) return;
+    !function (f, b, e, u, n, t, s) { if (f.fbq) return; n = f.fbq = function () { n.callMethod ? n.callMethod.apply(n, arguments) : n.queue.push(arguments); }; if (!f._fbq) f._fbq = n; n.push = n; n.loaded = !0; n.version = "2.0"; n.queue = []; t = b.createElement(e); t.async = !0; t.src = u; s = b.getElementsByTagName(e)[0]; s.parentNode.insertBefore(t, s); }(window, document, "script", "https://connect.facebook.net/en_US/fbevents.js");
+    window.fbq("consent", "grant"); window.fbq("init", CY_PIXEL); window.fbq("track", "PageView"); pixelListo = true;
+  }
+  function aplicar(c) { if (c && c.ads) cargarPixel(); else if (pixelListo && window.fbq) { try { window.fbq("consent", "revoke"); } catch (e) {} } }
+  function cerrarAvisos() { ["cy-ck", "cy-cfg"].forEach(function (id) { var e = document.getElementById(id); if (e) e.remove(); }); }
+  function decidir(ads) { var prev = leerConsent() || {}; var c = { analytics: ads ? !!prev.analytics : false, ads: !!ads }; guardarConsent(c); aplicar(c); cerrarAvisos(); }
+  function banner() {
+    if (document.getElementById("cy-ck")) return;
+    var d = document.createElement("div"); d.id = "cy-ck"; d.className = "ck"; d.setAttribute("role", "dialog"); d.setAttribute("aria-label", "Cookies");
+    d.innerHTML = '<p>Usamos cookies propias necesarias y, si nos das permiso, cookies de Meta para medir nuestros anuncios. Más información en la <a href="creceya-legal.html#cookies">Política de Cookies</a>.</p><div class="ck-botones"><button type="button" data-ck="no">Rechazar</button><button type="button" data-ck="si">Aceptar</button><button type="button" class="sec" data-ck="cfg">Configurar</button></div>';
+    document.body.appendChild(d);
+    d.querySelector('[data-ck="si"]').onclick = function () { decidir(true); };
+    d.querySelector('[data-ck="no"]').onclick = function () { decidir(false); };
+    d.querySelector('[data-ck="cfg"]').onclick = panel;
+  }
+  function panel() {
+    if (document.getElementById("cy-cfg")) return;
+    var prev = leerConsent() || {}; var f = document.createElement("div"); f.id = "cy-cfg"; f.className = "cfg-fondo";
+    f.innerHTML = '<div class="cfg-caja" role="dialog" aria-modal="true" aria-labelledby="cfg-t"><h2 id="cfg-t">Configurar cookies</h2><label class="cfg-fila"><input type="checkbox" checked disabled><span><b>Necesarias</b>Para que la página y el formulario funcionen.</span></label><label class="cfg-fila"><input type="checkbox" id="cfg-ads"' + (prev.ads ? " checked" : "") + '><span><b>Publicidad</b>Miden nuestros anuncios en Facebook e Instagram (píxel de Meta).</span></label><div class="fila"><button type="button" class="sec" data-cfg="no">Cancelar</button><button type="button" data-cfg="si">Guardar</button></div></div>';
+    document.body.appendChild(f);
+    f.querySelector('[data-cfg="si"]').onclick = function () { decidir(document.getElementById("cfg-ads").checked); };
+    f.querySelector('[data-cfg="no"]').onclick = function () { f.remove(); };
+  }
+  document.getElementById("cfg-cookies").addEventListener("click", panel);
+  var decision = leerConsent();
+  if (decision) aplicar(decision); else if (CY_PIXEL) banner();
+
+  // ── Barra fija en el móvil ───────────────────────────────
+  var fija = document.getElementById("fija"), verArriba = true, verReserva = false;
+  function pintarFija() { var m = !verArriba && !verReserva; fija.classList.toggle("ver", m); fija.setAttribute("aria-hidden", m ? "false" : "true"); fija.querySelector("a").tabIndex = m ? 0 : -1; }
+  if ("IntersectionObserver" in window) {
+    var obsArriba = new IntersectionObserver(function (e) { verArriba = e.some(function (x) { return x.isIntersecting; }); pintarFija(); });
+    document.querySelectorAll(".cta-portada").forEach(function (b) { obsArriba.observe(b); });
+    var obsReserva = new IntersectionObserver(function (e) { verReserva = e[0].isIntersecting; pintarFija(); }, { threshold: 0.1 });
+    obsReserva.observe(document.getElementById("reservar"));
+  }
+
+  // ── Formulario: 3 preguntas y contacto ───────────────────
+  var form = document.getElementById("form"), hecho = document.getElementById("hecho");
+  var TOTAL = 4, paso = 1;
+  var r = { tipo: "", sector: "", redes: "", gestion: "", inversion: "", presupuesto: "" };
+  var preguntas = form.querySelectorAll(".pregunta");
+  function alForm() { var h = document.getElementById("formulario"), t = h.getBoundingClientRect().top; if (t < 0 || t > window.innerHeight * 0.6) h.scrollIntoView({ block: "start" }); }
+  function ir(n, mover) {
+    paso = n;
+    preguntas.forEach(function (q) { q.hidden = +q.getAttribute("data-p") !== n; });
+    document.getElementById("barra").style.width = (n / TOTAL * 100) + "%";
+    document.getElementById("paso-n").textContent = n === TOTAL ? "Último paso · 4 de 4" : "Pregunta " + n + " de " + TOTAL;
+    document.getElementById("atras").hidden = n === 1;
+    var actual = form.querySelector('.pregunta[data-p="' + n + '"]');
+    if (mover) { setTimeout(function () { var f = n === TOTAL ? document.getElementById("nombre") : (actual.querySelector('.op[aria-pressed="true"]') || actual.querySelector(".op")); if (f) f.focus({ preventScroll: true }); }, 30); alForm(); }
+  }
+  form.querySelectorAll(".ops").forEach(function (grupo) {
+    var campo = grupo.getAttribute("data-campo");
+    grupo.querySelectorAll(".op").forEach(function (b) {
+      b.addEventListener("click", function () {
+        grupo.querySelectorAll(".op").forEach(function (z) { z.setAttribute("aria-pressed", z === b ? "true" : "false"); });
+        r[campo] = b.getAttribute("data-v");
+        if (campo === "tipo") r.sector = b.getAttribute("data-s") || "otro_negocio";
+        if (campo === "redes") r.gestion = b.getAttribute("data-g") || "";
+        if (campo === "inversion") r.presupuesto = b.getAttribute("data-p") || "";
+        var n = +b.closest(".pregunta").getAttribute("data-p");
+        setTimeout(function () { if (paso === n && n < TOTAL) ir(n + 1, true); }, 180);
+      });
+    });
+  });
+  document.getElementById("atras").addEventListener("click", function () { if (paso > 1) ir(paso - 1, true); });
+
+  function tel(x) { var d = String(x || "").replace(/\D/g, ""); if (d.length === 11 && d.indexOf("34") === 0) d = d.slice(2); if (d.length === 13 && d.indexOf("0034") === 0) d = d.slice(4); return d; }
+  function marcar(id, mal) { var i = document.getElementById(id), e = document.getElementById("e-" + id); if (i && i.type !== "checkbox") i.setAttribute("aria-invalid", mal ? "true" : "false"); if (e) e.classList.toggle("ver", !!mal); return mal; }
+  ["nombre", "negocio", "email", "telefono"].forEach(function (id) { document.getElementById(id).addEventListener("input", function () { if (this.getAttribute("aria-invalid") === "true") marcar(id, false); }); });
+  document.getElementById("acepto").addEventListener("change", function () { if (this.checked) marcar("acepto", false); });
+
+  function terminado(nombre) {
+    form.hidden = true;
+    var n1 = nombre.split(/\s+/)[0];
+    document.getElementById("hecho-titulo").textContent = "Hecho, " + n1.charAt(0).toUpperCase() + n1.slice(1);
+    hecho.hidden = false; hecho.focus();
+  }
+
+  var enviando = false;
+  form.addEventListener("submit", function (ev) {
+    ev.preventDefault();
+    if (enviando || paso !== TOTAL) return;
+    var nombre = document.getElementById("nombre").value.trim();
+    var negocio = document.getElementById("negocio").value.trim();
+    var email = document.getElementById("email").value.trim().toLowerCase();
+    var malN = marcar("nombre", nombre.length < 2);
+    var malG = marcar("negocio", negocio.length < 2);
+    var malE = marcar("email", !/^[^@\s]+@[^@\s]+\.[a-z]{2,}$/.test(email));
+    var malT = marcar("telefono", !/^[6789]\d{8}$/.test(tel(document.getElementById("telefono").value)));
+    var malA = marcar("acepto", !document.getElementById("acepto").checked);
+    if (malN) { document.getElementById("nombre").focus(); return; }
+    if (malG) { document.getElementById("negocio").focus(); return; }
+    if (malE) { document.getElementById("email").focus(); return; }
+    if (malT) { document.getElementById("telefono").focus(); return; }
+    if (malA) { document.getElementById("acepto").focus(); return; }
+    var err = document.getElementById("error-envio"); err.classList.remove("ver");
+    if (!PUBLICADA) { terminado(nombre); document.getElementById("nota-previa").hidden = false; return; }
+
+    var mensaje = ["Agenda llena (anuncios + redes)", "Quiere que le llamemos", r.tipo && "Negocio: " + r.tipo, r.redes && "Redes y anuncios hoy: " + r.redes, r.inversion && "Inversión en anuncios: " + r.inversion, "Anuncio: " + v().toUpperCase()].filter(Boolean).join(" · ");
+    var origen = Object.assign({}, ORIGEN, { landing: LANDING, variante: "agenda-sevilla-v1-" + v(), cm: "1", ua: String(navigator.userAgent || "").slice(0, 300) });
+    var fbp = galleta("_fbp"), fbc = galleta("_fbc"); if (fbp) origen.fbp = fbp; if (fbc) origen.fbc = fbc; else if (ORIGEN.fbclid) origen.fbc = "fb.1." + Date.now() + "." + ORIGEN.fbclid;
+    var cuerpo = { nombre: nombre, negocio: negocio, email: email, telefono: tel(document.getElementById("telefono").value), instagram: document.getElementById("instagram").value.trim(), zona: "Sevilla", sector: r.sector || "otro_negocio", especialidad: r.tipo, presupuesto: r.presupuesto, gestion_actual: r.gestion, mensaje: mensaje, web: document.getElementById("web").value, origen: origen };
+    var boton = document.getElementById("enviar"); enviando = true; boton.disabled = true; boton.textContent = "Enviando…";
+    fetch(SUPABASE + "/rest/v1/rpc/creceya_solicitar", { method: "POST", headers: { "Content-Type": "application/json", apikey: KEY, Authorization: "Bearer " + KEY }, body: JSON.stringify({ p: cuerpo }) })
+      .then(function (res) { return res.json().then(function (j) { return { ok: res.ok, j: j }; }); })
+      .then(function (res) {
+        if (res.ok && res.j && res.j.ok === true) {
+          if (pixelListo && window.fbq) { try { window.fbq("track", "Lead", { content_name: "CreceYa agenda" }, res.j.id ? { eventID: "cy_" + res.j.id } : undefined); } catch (e) {} }
+          terminado(nombre); return;
+        }
+        var e = res.j && res.j.error;
+        if (e === "telefono" || e === "nombre") { marcar(e, true); document.getElementById(e).focus(); return; }
+        throw new Error("envio");
+      })
+      .catch(function () { err.textContent = "No se ha podido enviar. Revisa tu conexión y vuelve a pulsar «Que me llamen»."; err.classList.add("ver"); })
+      .then(function () { enviando = false; boton.disabled = false; boton.textContent = "Que me llamen"; });
+  });
+  ir(1, false);
+})();
+</script>
+</body>
+</html>
